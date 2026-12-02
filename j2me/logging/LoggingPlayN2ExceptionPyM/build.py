@@ -4,6 +4,7 @@ Usage: python build.py SourceDir OutputDir ImportCheck FailOnError [DependencySo
 """
 
 import importlib
+import os
 import py_compile
 import sys
 import traceback
@@ -68,12 +69,44 @@ def dependency_artifacts(pom):
     return artifacts
 
 
+# Folders whose poms are never used: root.rglob("pom.xml") went through every target folder of the four roots and the
+# filter dropped their poms afterwards, which took most of the build.
+PRUNED_DIRECTORIES = ("target", "archetype-resources")
+
+
+# The poms root.rglob("pom.xml") finds, in its order (Python 3.14 glob: a folder's pom.xml when the folder is found,
+# folders taken from a stack), without going into the pruned folders. The order matters: the first pom of an artifactId
+# wins (ImageHTMLJavaLibraryPy has a 1_1 and a 2_0 project).
+def project_poms(root):
+    if os.path.lexists(root / "pom.xml"):
+        yield root / "pom.xml"
+    stack = [root]
+    while stack:
+        path = stack.pop()
+        try:
+            with os.scandir(path) as scandir_it:
+                entries = list(scandir_it)
+        except OSError:
+            continue
+        for entry in entries:
+            try:
+                is_dir = entry.is_dir(follow_symlinks=False)
+            except OSError:
+                is_dir = False
+            if not is_dir or entry.name in PRUNED_DIRECTORIES:
+                continue
+            directory = path / entry.name
+            if os.path.lexists(directory / "pom.xml"):
+                yield directory / "pom.xml"
+            stack.append(directory)
+
+
 def project_index():
     index = {}
     for root in PROJECT_ROOTS:
         if not root.is_dir():
             continue
-        for pom in root.rglob("pom.xml"):
+        for pom in project_poms(root):
             if "target" in pom.parts or "archetype-resources" in pom.parts:
                 continue
             try:
