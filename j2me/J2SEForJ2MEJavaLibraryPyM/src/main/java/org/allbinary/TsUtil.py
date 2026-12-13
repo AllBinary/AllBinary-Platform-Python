@@ -105,7 +105,7 @@ class TsUtil:
     
 
     def gc(self) -> None:
-        gc.collect()
+        __import__("java.lang.System", fromlist=["System"]).System.gc()
 # from javax.microedition.lcdui.Displayable import Displayable
 # from javax.microedition.lcdui.Form import Form
 # from javax.microedition.rms.InvalidRecordIDException import InvalidRecordIDException
