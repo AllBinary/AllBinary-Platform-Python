@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaMonitor import java_monitor, java_wait
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -81,7 +83,7 @@ class ThreadPool:
                     if runnable.getPriority() > task.getPriority():
                         lowerPriorityRunnable = runnable
                         break
-                if lowerPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
+                if lowerPriorityRunnable is self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
                     self.taskQueue.add(task)
                 else:
                     index: int = self.taskQueue.indexOf(lowerPriorityRunnable)
@@ -159,7 +161,7 @@ class ThreadPool:
 
     def createName(self) -> str:
         from org.allbinary.logic.string.StringMaker import StringMaker
-        return str(StringMaker().append(self.poolName).append(ThreadPool.ROOT_NAME).appendint(((setattr(self, "threadID", self.threadID + 1) or self.threadID) - 1)))
+        return str(StringMaker().append(self.poolName).append(ThreadPool.ROOT_NAME).appendint((setattr(self, "threadID", _jo0 + 1 if (_jo0 := self.threadID) < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0)))
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.allbinary.string.CommonStrings import CommonStrings

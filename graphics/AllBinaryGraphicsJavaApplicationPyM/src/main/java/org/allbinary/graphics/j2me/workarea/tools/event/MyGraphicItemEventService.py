@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -66,15 +67,15 @@ class MyGraphicItemEventService:
         listeners: list[object] = MyGraphicItemEventService.listenerList.getListenerList()
         for i in range(0, len(listeners), 2):
             if listeners[i] == type(listeners[i + 1]):
-                if evt.getCommand().compareTo(MyGraphicItemEventService.SELECT) == 0:
+                if java_compare_to(evt.getCommand(), MyGraphicItemEventService.SELECT) == 0:
                     (listeners[i + 1]).highlight(evt)
-                elif evt.getCommand().compareTo(MyGraphicItemEventService.DESELECT) == 0:
+                elif java_compare_to(evt.getCommand(), MyGraphicItemEventService.DESELECT) == 0:
                     (listeners[i + 1]).deselect(evt)
-                elif evt.getCommand().compareTo(MyGraphicItemEventService.DELETE) == 0:
+                elif java_compare_to(evt.getCommand(), MyGraphicItemEventService.DELETE) == 0:
                     (listeners[i + 1]).delete(evt)
-                elif evt.getCommand().compareTo(MyGraphicItemEventService.DUPLICATE) == 0:
+                elif java_compare_to(evt.getCommand(), MyGraphicItemEventService.DUPLICATE) == 0:
                     (listeners[i + 1]).duplicate(evt)
-                elif evt.getCommand().compareTo(MyGraphicItemEventService.ROTATE) == 0:
+                elif java_compare_to(evt.getCommand(), MyGraphicItemEventService.ROTATE) == 0:
                     (listeners[i + 1]).rotate(evt)
 # from java.util.EventListener import EventListener
 # from javax.swing.event.EventListenerList import EventListenerList

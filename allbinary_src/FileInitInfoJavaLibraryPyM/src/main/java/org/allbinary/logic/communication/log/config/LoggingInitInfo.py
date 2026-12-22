@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -46,7 +48,7 @@ class LoggingInitInfo:
         from org.allbinary.logic.io.file.AbFile import AbFile
         from org.allbinary.logic.io.path.AbPath import AbPath
         from org.w3c.dom.Document import Document
-        path: str = URLGLOBALS.getWebappPath() + LoggingInitInfo.PACKAGE
+        path: str = (_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + (LoggingInitInfo.PACKAGE if LoggingInitInfo.PACKAGE is not None else "null")
         FILEABPATH: AbPath = AbPath(path, LoggingInitInfo.INITFILENAME)
         file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
         document: Document = DomDocumentHelper.create(AbFileLocalInputStream(file))

@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -52,7 +53,7 @@ class TouchButtonFactory:
     def _toggle_unlocked(self, save: bool, list_: BasicArrayList) -> None:
         from org.allbinary.util.BasicArrayList import BasicArrayList
         from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        if list_ != BasicArrayListUtil.getInstance().getImmutableInstance():
+        if list_ is not BasicArrayListUtil.getInstance().getImmutableInstance():
             self.savedList = list_
             if not (self.saved):
                 self.list_ = self.savedList

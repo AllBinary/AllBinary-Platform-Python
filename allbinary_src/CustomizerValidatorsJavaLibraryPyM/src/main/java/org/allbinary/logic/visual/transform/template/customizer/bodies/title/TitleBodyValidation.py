@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from org.allbinary.logic.control.validate.Validation import Validation
@@ -128,7 +130,7 @@ class TitleBodyValidation(*java_bases(Validation, DomNodeInterface)):
             if not (java_predicate(self.titleValidation, "isValid")):
                 isValid = False
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("TitleBodyValidation: " + str(isValid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("TitleBodyValidation: " + java_str(isValid), self, self.commonStrings.IS_VALID)
             return isValid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
@@ -146,9 +148,9 @@ class TitleBodyValidation(*java_bases(Validation, DomNodeInterface)):
             stringBuffer: StringMaker = StringMaker()
             if True:
                 stringBuffer.append("Error: Data submitted is < ")
-                stringBuffer.appendint(int(BodyData.getInstance().MIN))
+                stringBuffer.appendint(BodyData.getInstance().MIN)
                 stringBuffer.append(" or > ")
-                stringBuffer.appendint(int(AbSqlData.MAXBLOB))
+                stringBuffer.appendint(AbSqlData.MAXBLOB)
             return str(stringBuffer)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
@@ -176,7 +178,7 @@ class TitleBodyValidation(*java_bases(Validation, DomNodeInterface)):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Title Body: " + self.body, self, "toXmlNode(document)")
+            self.logUtil.putF("Title Body: " + (self.body if self.body is not None else "null"), self, "toXmlNode(document)")
         node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
         node.appendChild(self.titleValidation.toXmlNode(document))
         return node

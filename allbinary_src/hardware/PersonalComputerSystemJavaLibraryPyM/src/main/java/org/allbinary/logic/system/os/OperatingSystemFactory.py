@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.System import System
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -66,7 +68,7 @@ class OperatingSystemFactory:
             osArch: str = systemProperties.getArch()
             osVersion: str = systemProperties.getVersion()
             if not (self.hasDetected):
-                self.logUtil.putF("osName: " + osName, self, self.commonStrings.GET_INSTANCE)
+                self.logUtil.putF("osName: " + (osName if osName is not None else "null"), self, self.commonStrings.GET_INSTANCE)
                 self.hasDetected = True
                 if osName.find(operatingSystems.LINUX) >= 0:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):
@@ -83,7 +85,7 @@ class OperatingSystemFactory:
                 else:
                     raise Exception(str(StringMaker().append("OS Not Supported: ").append(osName)))
                 log: Log = LogFactory.getInstanceF(str(StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString(self.genericOperatingSystem))), self, self.commonStrings.GET_INSTANCE)
-                print(str(log))
+                print((_js if (_js := str(log)) is not None else "null"))
                 self.logUtil.putL(log)
             return self.genericOperatingSystem
         except Exception as e:

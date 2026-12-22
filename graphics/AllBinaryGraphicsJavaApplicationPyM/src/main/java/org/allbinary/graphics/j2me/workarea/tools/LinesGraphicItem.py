@@ -18,6 +18,8 @@ from __future__ import annotations
 import math
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
 
@@ -86,7 +88,7 @@ class LinesGraphicItem(GraphicItemInterface):
             pointNodes: BasicArrayList = DomHelper.getInstance().getWithoutTextNodes(lineNode.getChildNodes())
             pointOneNode: Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTONE, pointNodes)
             self.addPoint(pointOneNode.getChildNodes())
-            if index == numberOfLines - 1:
+            if index == (_jw if (_jw := numberOfLines - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 pointTwoNode: Node = DomHelper.getInstance().searchNodeList(PointsDomUtil.getInstance().POINTTWO, pointNodes)
                 self.addPoint(pointTwoNode.getChildNodes())
         if numberOfLines == 0:
@@ -98,8 +100,8 @@ class LinesGraphicItem(GraphicItemInterface):
         from org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil import PointsDomUtil
         from org.allbinary.util.BasicArrayListD import BasicArrayListD
         from org.allbinary.graphics.PointFactory import PointFactory
-        self.treeNode = DefaultMutableTreeNode(PointsDomUtil.getInstance().LINES + LinesGraphicItem.item)
-        LinesGraphicItem.item += 1
+        self.treeNode = DefaultMutableTreeNode((_js if (_js := PointsDomUtil.getInstance().LINES) is not None else "null") + str(LinesGraphicItem.item))
+        LinesGraphicItem.item = LinesGraphicItem.item + 1 if LinesGraphicItem.item != 2147483647 else -2147483648
         self.points.init()
         self.pointTreeNodeVector = BasicArrayListD()
         self.fulcrumPoint = PointFactory.getInstance().createXY(0, 0)
@@ -110,7 +112,7 @@ class LinesGraphicItem(GraphicItemInterface):
         from org.allbinary.graphics.j2me.workarea.tools.Points import Points
         from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from org.allbinary.graphics.pipeline.BasicGraphicsPipeline import BasicGraphicsPipeline
-        StatusFactory.getInstance().setStatus("Translating: " + str(self.points.getPoints()))
+        StatusFactory.getInstance().setStatus("Translating: " + java_str(self.points.getPoints()))
         basicGraphicsPipeline: BasicGraphicsPipeline = BasicGraphicsPipeline(self.points.getPoints())
         basicGraphicsPipeline.translate(x, y)
         self.points = Points()
@@ -186,7 +188,7 @@ class LinesGraphicItem(GraphicItemInterface):
         self.points.getPoints().add(point)
         self.logUtil.putF(str(point), self, "addPoint")
         self.pointTreeNodeVector.add(DefaultMutableTreeNode(str(point)))
-        self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
+        self.treeNode.add(self.pointTreeNodeVector.get((_jw if (_jw := self.pointTreeNodeVector.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
 
     def addPoint(self, *args):
         if len(args) == 1 and True and (args[0] is None or any(base.__name__ == "NodeList" for base in type(args[0]).__mro__)):
@@ -208,7 +210,7 @@ class LinesGraphicItem(GraphicItemInterface):
         if self.points.getSize() > 0:
             lastPoint: int = self.points.getSize() - 1
             point = self.points.getPoints().removeAt(lastPoint)
-            index: int = self.pointTreeNodeVector.size() - 1
+            index: int = (_jw if (_jw := self.pointTreeNodeVector.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if index > 0:
                 self.treeNode.remove(self.pointTreeNodeVector.get(index))
                 self.pointTreeNodeVector.remove(index)
@@ -239,7 +241,7 @@ class LinesGraphicItem(GraphicItemInterface):
             if point is not None:
                 self.points.getPoints().add(PointFactory.getInstance().createXY(point.getX(), point.getY()))
                 self.pointTreeNodeVector.add(DefaultMutableTreeNode(str(point)))
-                self.treeNode.add(self.pointTreeNodeVector.get(self.pointTreeNodeVector.size() - 1))
+                self.treeNode.add(self.pointTreeNodeVector.get((_jw if (_jw := self.pointTreeNodeVector.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     
 
     # throws Exception
@@ -281,7 +283,7 @@ class LinesGraphicItem(GraphicItemInterface):
                 firstPoint = tempPointVector.get(0)
             for index in range(1, size):
                 secondPoint: GPoint = tempPointVector.get(index)
-                graphics.drawLine((firstPoint.getX() * x) - (int(x / 4)), (firstPoint.getY() * y) - (int(y / 4)), (secondPoint.getX() * x) - (int(x / 4)), (secondPoint.getY() * y) - (int(y / 4)))
+                graphics.drawLine((firstPoint.getX() * x) - (java_idiv(x, 4)), (firstPoint.getY() * y) - (java_idiv(y, 4)), (secondPoint.getX() * x) - (java_idiv(x, 4)), (secondPoint.getY() * y) - (java_idiv(y, 4)))
                 firstPoint = secondPoint
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "mouseMoved", e)
@@ -323,7 +325,7 @@ class LinesGraphicItem(GraphicItemInterface):
             mousePoint: GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
             if (mouseEvent.getModifiers() & mouseEvent.BUTTON1_MASK) == mouseEvent.BUTTON1_MASK:
                 point: GPoint = PointFactory.getInstance().createXY(java_divide(mousePoint.getX(), x), java_divide(mousePoint.getY(), y))
-                StatusFactory.getInstance().setStatus("Line Point Added: " + str(point))
+                StatusFactory.getInstance().setStatus("Line Point Added: " + (_js if (_js := str(point)) is not None else "null"))
                 self.addPoint(point)
             elif (mouseEvent.getModifiers() & mouseEvent.BUTTON3_MASK) == mouseEvent.BUTTON3_MASK:
                 StatusFactory.getInstance().setStatus("Line Point Removed")

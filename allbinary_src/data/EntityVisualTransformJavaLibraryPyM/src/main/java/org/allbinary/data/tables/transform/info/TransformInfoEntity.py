@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from org.allbinary.data.tables.transform.info.TransformInfoEntityInterface import TransformInfoEntityInterface
@@ -98,11 +100,11 @@ class TransformInfoEntity(*java_bases(AbSqlBean, TransformInfoEntityInterface)):
             anyType: object = hashMap.get(transformInfoData.OBJECTCONFIG)
             if anyType is not None:
                 string: str = anyType
-                hashMap.put(transformInfoData.OBJECTCONFIG, str(Encoder.decode(string)))
+                hashMap.put(transformInfoData.OBJECTCONFIG, java_new_string(Encoder.decode(string)))
             objectData: object = hashMap.get(transformInfoData.DATA)
             if objectData is not None:
                 string: str = objectData
-                hashMap.put(transformInfoData.DATA, str(Encoder.decode(string)))
+                hashMap.put(transformInfoData.DATA, java_new_string(Encoder.decode(string)))
             return self.transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext)
         else:
             return None
@@ -122,7 +124,7 @@ class TransformInfoEntity(*java_bases(AbSqlBean, TransformInfoEntityInterface)):
         size: int = objectConfigColumnVector.size()
         for i in range(0, size):
             objectConfigString: str = objectConfigColumnVector.get(i)
-            objectConfigString = str(Encoder.decode(objectConfigString))
+            objectConfigString = java_new_string(Encoder.decode(objectConfigString))
             objectConfigVector.add(self.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(self.abeClientInformation, self, DomDocumentHelper.create(objectConfigString)))
         return objectConfigVector
     

@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -51,7 +52,7 @@ class LogConfigTypes:
             LogConfigTypeFactory.getInstance()
             loggingInitInfo: LoggingInitInfo = LoggingInitInfo()
             logConfigTypeVector: BasicArrayList = loggingInitInfo.getTypeList()
-            PreLogUtil.put("Number Of Log Configs: " + str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
+            PreLogUtil.put("Number Of Log Configs: " + java_str(loggingInitInfo.getNumberOfLogConfigs()), "LogConfigTypes", "init()")
             PreLogUtil.put("Number Of Log Config Type Names: " + str(logConfigTypeVector.size()), "LogConfigTypes", "init()")
             LogConfigTypes.LOGGING.addAllList(logConfigTypeVector)
             LogConfigTypes.LOGGING.add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
@@ -79,9 +80,9 @@ class LogConfigTypes:
         logConfigType: LogConfigType = None
         for index in range(0, size):
             logConfigType = availableLogConfigTypes.get(index)
-            if logConfigType.getName().compareTo(name) == 0:
+            if java_compare_to(logConfigType.getName(), name) == 0:
                 return logConfigType
-        raise Exception("No Such LogConfigType: " + name)
+        raise Exception("No Such LogConfigType: " + (name if name is not None else "null"))
 # from org.allbinary.data.tree.dom.DomNodeHelper import DomNodeHelper
 # from org.allbinary.data.tree.dom.DomSearchHelper import DomSearchHelper
 # from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil

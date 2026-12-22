@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.globals.UrlGlobalsInterface import UrlGlobalsInterface
@@ -54,7 +55,7 @@ class AppUrlGlobals(UrlGlobalsInterface):
     def _setWebappPath_unlocked(self, path: str) -> None:
         self.path = path
         if not (self.path.endswith("\\") or self.path.endswith("/")):
-            self.path = self.path + "\\"
+            self.path = (self.path if self.path is not None else "null") + "\\"
     
 
     def getTestHtmlPath(self) -> str:

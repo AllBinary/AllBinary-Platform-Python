@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class HelperFactory:
@@ -51,14 +53,14 @@ class HelperFactory:
             anyType: object = abeFactory.getInstance(abeClientInformation, className, classes, params)
             return anyType
         except LicensingException as e:
-            error: str = "Failed To Get Instance Args: HashMap=" + str(hashMap) + " HttpServletRequest=" + str(httpServletRequest)
+            error: str = "Failed To Get Instance Args: HashMap=" + (_js if (_js := str(hashMap)) is not None else "null") + " HttpServletRequest=" + java_str(httpServletRequest)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             error: str = "Failed To Get Instance"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
     
 
@@ -87,13 +89,13 @@ class HelperFactory:
             return anyType
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                error: str = "Failed To Get Instance Args: HashMap=" + str(hashMap) + " PageContext=" + str(pageContext)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                error: str = "Failed To Get Instance Args: HashMap=" + (_js if (_js := str(hashMap)) is not None else "null") + " PageContext=" + java_str(pageContext)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
     
 
@@ -123,13 +125,13 @@ class HelperFactory:
             return anyType
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                error: str = "Failed To Get Instance Args: HashMap=" + str(hashMap) + " PageContext=" + str(pageContext)
-                logUtil.put(error, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                error: str = "Failed To Get Instance Args: HashMap=" + (_js if (_js := str(hashMap)) is not None else "null") + " PageContext=" + java_str(pageContext)
+                logUtil.put(error, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
     
 
@@ -150,12 +152,12 @@ class HelperFactory:
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, factoryName + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
+                logUtil.put(commonStrings.EXCEPTION, (factoryName if factoryName is not None else "null") + "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", e)
             return None
 
     @staticmethod

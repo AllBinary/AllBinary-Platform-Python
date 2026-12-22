@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import os
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
@@ -106,9 +108,9 @@ class FileUtil:
         from org.allbinary.logic.io.path.AbPath import AbPath
         from org.allbinary.logic.string.StringUtil import StringUtil
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        beginIndex: int = file.getPath().indexOf(cloud) + len(cloud)
-        endIndex: int = file.getPath().indexOf(file.getName())
-        fixedPathString: str = str(realPath.toFileSystemString()) + file.getPath().substring(beginIndex, endIndex)
+        beginIndex: int = file.getPath().find(cloud) + len(cloud)
+        endIndex: int = file.getPath().find(file.getName())
+        fixedPathString: str = (_js if (_js := realPath.toFileSystemString()) is not None else "null") + (_js if (_js := java_substring(file.getPath(), beginIndex, endIndex)) is not None else "null")
         fixedPath: AbPath = AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
         self.directory.create(fixedPath)
         string: str = fixedPath.toFileSystemString()
@@ -308,9 +310,9 @@ class FileUtil:
             separatorChar = AbPathData.getInstance().SEPARATOR
         lastIndex: int = newDirectory.rfind(separatorChar)
         if lastIndex >= len(newDirectory):
-            newDirectory = newDirectory[0:len(newDirectory) - 1]
+            newDirectory = java_substring(newDirectory, 0, (_jw if (_jw := len(newDirectory) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             lastIndex = newDirectory.rfind(separatorChar)
-        return newDirectory[lastIndex:len(newDirectory)]
+        return java_substring(newDirectory, lastIndex, len(newDirectory))
     
 
     # throws Exception
@@ -325,7 +327,7 @@ class FileUtil:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         file: AbFile = AbFile.createAbFileFromAbPath(fromDirectoryAbPath)
         if not (java_predicate(file, "isDirectory")):
-            raise Exception("Not a directory: " + str(file.getPath()))
+            raise Exception("Not a directory: " + (_js if (_js := file.getPath()) is not None else "null"))
         fileList: BasicArrayList = self.directory.search(file, True)
         size: int = fileList.size()
         stringBuffer: StringMaker = StringMaker()
@@ -333,9 +335,9 @@ class FileUtil:
         stringBuffer.append(file.getPath())
         stringBuffer.append(" Total: ")
         stringBuffer.appendint(size)
-        portion: int = int(size / total) + 1
-        start: int = portion * current
-        end: int = start + portion
+        portion: int = (_jw if (_jw := java_idiv(size, total) + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        start: int = (_jw if (_jw := portion * current) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        end: int = (_jw if (_jw := start + portion) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if end > size:
             end = size
         stringBuffer.append(" Section: ")
@@ -351,10 +353,10 @@ class FileUtil:
                 pass
             else:
                 path: str = AbPath(nextFile.getPath(), StringUtil.getInstance().EMPTY_STRING).getPath()
-                beginIndex: int = __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(fromDirectoryAbPath.getPath())
-                if path.indexOf(URLGLOBALS.getWebappPath()) < 0:
-                    beginIndex -= __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath())
-                newPath: str = str(toDirectoryAbPath.toFileSystemString()) + path.substring(beginIndex)
+                beginIndex: int = len(fromDirectoryAbPath.getPath())
+                if path.find(URLGLOBALS.getWebappPath()) < 0:
+                    beginIndex = (_jw if (_jw := beginIndex - len(AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance().EMPTY_STRING).getPath())) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                newPath: str = (_js if (_js := toDirectoryAbPath.toFileSystemString()) is not None else "null") + (_js if (_js := java_substring(path, beginIndex)) is not None else "null")
                 toFile: AbFile = AbFile.createAbFileFromAbPath(AbPath(newPath, StringUtil.getInstance().EMPTY_STRING))
                 self.copyFile(nextFile, toFile, overwriteNewer, overwriteAll)
     
@@ -378,9 +380,9 @@ class FileUtil:
                 stringBuffer.append(to.getPath())
                 self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), "copyDirectory")
             newDirectory: str = FileUtil.getNewDirectory(fromFile)
-            newDirectoryAbPath: AbPath = AbPath(str(to.getPath() + AbPathData.getInstance().SEPARATOR) + newDirectory, StringUtil.getInstance().EMPTY_STRING)
+            newDirectoryAbPath: AbPath = AbPath((_js if (_js := to.getPath()) is not None else "null") + (_js if (_js := AbPathData.getInstance().SEPARATOR) is not None else "null") + (newDirectory if newDirectory is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
             if not (self.directory.create(newDirectoryAbPath)):
-                raise Exception("Failed to create directory: " + str(newDirectoryAbPath))
+                raise Exception("Failed to create directory: " + java_str(newDirectoryAbPath))
             fileArray: list[AbFile] = FileWrapperUtil.wrapFiles(fromFile.listFiles())
             size: int = len(fileArray)
             if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
@@ -467,7 +469,7 @@ class FileUtil:
                         stringBuffer.append(toLocationFile.getPath())
                         self.logUtil.putF(str(stringBuffer), FileUtil.getInstance(), COPY)
             elif java_predicate(fromLocationFile, "isDirectory") and java_predicate(toLocationFile, "isDirectory"):
-                if fromAbPath.toFileSystemString().charAt(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(fromAbPath.toFileSystemString()) - 1) == os.sep:
+                if fromAbPath.toFileSystemString()[(_jw if (_jw := len(fromAbPath.toFileSystemString()) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == os.sep:
                     if LogConfigTypes.LOGGING.contains(self.logConfigTypeFactory.FILE):
                         self.logUtil.putF("Copying subdirectories", FileUtil.getInstance(), COPY)
                     fileArray: list[AbFile] = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles())
@@ -514,7 +516,7 @@ class FileUtil:
         skipFile: str = None
         for index in range(0, size):
             skipFile = skipFiles[index]
-            if file.getPath().compareTo(skipFile) == 0:
+            if java_compare_to(file.getPath(), skipFile) == 0:
                 return True
         return False
     
@@ -535,7 +537,7 @@ class FileUtil:
             fileInputStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
             fileOutputStream: OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, filePath)
             dataOutputStream = AbDataOutputStream(fileOutputStream)
-            dataOutputStream.write(list(string.encode()), 0, len(string))
+            dataOutputStream.write(java_get_bytes(string), 0, len(string))
             dataOutputStream.flush()
         finally:
             StreamUtil.getInstance().close(dataOutputStream)

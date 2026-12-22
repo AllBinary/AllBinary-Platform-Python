@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -53,7 +54,7 @@ class BasicQueue:
             return __class__.__dict__["_removeLast_unlocked"].__get__(self, __class__)()
 
     def _removeLast_unlocked(self) -> object:
-        anyType: object = self.queueVector.get(self.queueVector.size() - 1)
+        anyType: object = self.queueVector.get((_jw if (_jw := self.queueVector.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.queueVector.remove(anyType)
         return anyType
 # from org.allbinary.util.BasicArrayList import BasicArrayList

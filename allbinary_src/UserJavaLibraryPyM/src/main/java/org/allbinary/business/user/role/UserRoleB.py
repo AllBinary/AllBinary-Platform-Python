@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.business.user.role.UserRole import UserRole
@@ -50,9 +52,9 @@ class UserRoleB(UserRole):
             size: int = roleVector.size()
             for index in range(0, size):
                 userRole: UserRole = roleVector.get(index)
-                if ((role > str(userRole)) - (role < str(userRole))) == 0:
+                if java_compare_to(role, str(userRole)) == 0:
                     return userRole
-        raise Exception("Unable to get role - Unknown Role = " + role)
+        raise Exception("Unable to get role - Unknown Role = " + (role if role is not None else "null"))
     
 
     @staticmethod

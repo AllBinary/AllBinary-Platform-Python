@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.System import System
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class Replace:
@@ -89,29 +91,29 @@ class Replace:
             while index < len(replace):
                 begin: int = replace.find(keys[0], index)
                 if begin != -1:
-                    foundTotal += 1
-                    if foundTotal % 100 == 0:
-                        print(self.FOUND_KEY + str(foundTotal))
+                    foundTotal = foundTotal + 1 if foundTotal != 9223372036854775807 else -9223372036854775808
+                    if (foundTotal % 100 if foundTotal >= 0 else -(-foundTotal % 100)) == 0:
+                        print((self.FOUND_KEY if self.FOUND_KEY is not None else "null") + str(foundTotal))
                     nextKey = keys[0]
-                    end = begin + len(nextKey)
+                    end = (_jw if (_jw := begin + len(nextKey)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     newStringBuffer.delete(0, newStringBuffer.length())
-                    newStringBuffer.append(replace[0:begin])
+                    newStringBuffer.append(java_substring(replace, 0, begin))
                     newStringBuffer.append(values[0])
                     index = newStringBuffer.length()
-                    newStringBuffer.append(replace[end:len(replace)])
+                    newStringBuffer.append(java_substring(replace, end, len(replace)))
                     replace = str(newStringBuffer)
                     if len(keys) > 1:
                         nextSecondKey = keys[1]
                         begin2 = replace.find(nextSecondKey, index)
                         if begin2 != -1:
-                            end2: int = begin2 + len(nextSecondKey)
+                            end2: int = (_jw if (_jw := begin2 + len(nextSecondKey)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             newStringBuffer.delete(0, newStringBuffer.length())
-                            newStringBuffer.append(replace[0:begin2])
+                            newStringBuffer.append(java_substring(replace, 0, begin2))
                             newStringBuffer.append(values[1])
                             index = newStringBuffer.length()
-                            newStringBuffer.append(replace[end2:len(replace)])
+                            newStringBuffer.append(java_substring(replace, end2, len(replace)))
                             replace = str(newStringBuffer)
-                    totalNumberOfReplaces += 1
+                    totalNumberOfReplaces = totalNumberOfReplaces + 1 if totalNumberOfReplaces != 2147483647 else -2147483648
                     if total != -2147483648 and totalNumberOfReplaces >= total:
                         break
                 else:
@@ -140,14 +142,14 @@ class Replace:
                 newStringBuffer.delete(0, newStringBuffer.length())
                 begin: int = replace.find(key, index)
                 if begin != -1:
-                    print(self.FOUND_KEY)
-                    end: int = replace.find('\n', begin + len(key)) + 1
+                    print((self.FOUND_KEY if self.FOUND_KEY is not None else "null"))
+                    end: int = replace.find('\n', (_jw if (_jw := begin + len(key)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 1
                     if end >= 0:
-                        newStringBuffer.append(replace[0:begin])
+                        newStringBuffer.append(java_substring(replace, 0, begin))
                         index = newStringBuffer.length()
-                        newStringBuffer.append(replace[end:len(replace)])
+                        newStringBuffer.append(java_substring(replace, end, len(replace)))
                         replace = str(newStringBuffer)
-                        totalNumberOfReplaces += 1
+                        totalNumberOfReplaces = totalNumberOfReplaces + 1 if totalNumberOfReplaces != 2147483647 else -2147483648
                 else:
                     break
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().REPLACE):
@@ -167,12 +169,12 @@ class Replace:
             URLGLOBALS.init(appUrlGlobals)
             testString: str = "\"super gun\" big tank \"goodgunriflegun"
             replace: Replace = Replace("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz")
-            print("Old String: " + testString)
+            print("Old String: " + (testString if testString is not None else "null"))
             testString = replace.all(testString)
-            print("New String: " + testString)
+            print("New String: " + (testString if testString is not None else "null"))
             replaceCat: Replace = Replace("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", stringUtil.EMPTY_STRING)
             testString = replaceCat.all(testString)
-            print("New String: " + testString)
+            print("New String: " + (testString if testString is not None else "null"))
         except Exception as e:
             pass
 # from java.util.HashMap import HashMap

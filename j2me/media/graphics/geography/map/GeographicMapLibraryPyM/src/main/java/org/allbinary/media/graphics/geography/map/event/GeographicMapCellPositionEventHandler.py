@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -68,7 +69,7 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
         from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
         from org.allbinary.logic.util.event.EventStrings import EventStrings
         index = self.list_.size()
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             try:
                 miniMapLayer: MiniMapLayer = self.list_.get(index)
                 miniMapLayer.onGeographicMapCellPositionEvent(eventObject)
@@ -90,7 +91,7 @@ class GeographicMapCellPositionEventHandler(BasicEventHandler):
         from org.allbinary.logic.util.event.EventStrings import EventStrings
         list_: BasicArrayList = self.eventListenerInterfaceList
         index = self.list_.size()
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             try:
                 miniMapLayer: MiniMapLayer = self.list_.get(index)
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)

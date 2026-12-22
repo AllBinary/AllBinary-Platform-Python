@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 # from javax.swing.tree.DefaultMutableTreeNode import DefaultMutableTreeNode
 from org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface import ProfileActionScriptNodeInterface
@@ -95,7 +97,7 @@ class GenericProfileActionScript(*java_bases(DefaultMutableTreeNode, ProfileActi
         from java.util.HashMap import HashMap
         from org.allbinary.logic.StdUtil import StdUtil
         hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        self.logUtil.putF("HashMap: " + str(hashMap), self, "toHashMap()")
+        self.logUtil.putF("HashMap: " + (_js if (_js := str(hashMap)) is not None else "null"), self, "toHashMap()")
         return hashMap
     
 

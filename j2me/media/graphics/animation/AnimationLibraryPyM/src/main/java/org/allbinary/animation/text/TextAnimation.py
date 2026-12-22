@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.animation.IndexedAnimation import IndexedAnimation
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
@@ -62,7 +64,7 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
         from org.allbinary.graphics.threed.SWTJOGLProcessor import SWTJOGLProcessor
         font: Font = graphics.getFont()
         self.fontHeight = font.getHeight()
-        adjustedFontHeight: int = int(-float(self.fontHeight) * 2.00)
+        adjustedFontHeight: int = java_d2i(-float(self.fontHeight) * 2.00)
         self.offsetY = (adjustedFontHeight if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0)
         self.textChangeListener.onMeasure()
         self.textChangeListener = TextChangeListener.getInstance()
@@ -85,7 +87,7 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
         self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
         size: int = len(self.textArrayP)
         for index in range(0, size):
-            graphics.drawString(self.textArrayP[index], x, y + self.offsetY + (index * self.fontHeight), self.anchor)
+            graphics.drawString(self.textArrayP[index], x, (_jw if (_jw := y + self.offsetY + (index * self.fontHeight)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
     
 
     def setTextWithOnMeasure(self, text: str, textChangeListener: TextChangeListener) -> None:
@@ -108,10 +110,10 @@ class TextAnimation(*java_bases(IndexedAnimation, UpdateMyFontInterface)):
                 endIndex = index
                 if index < 0:
                     endIndex = len(text)
-                list_.add(text[startIndex:endIndex])
+                list_.add(java_substring(text, startIndex, endIndex))
                 if index < 0:
                     break
-                index += 1
+                index = index + 1 if index != 2147483647 else -2147483648
         if list_.size() > 0:
             textArray: list[str] = [None] * (list_.size())
             size: int = list_.size()

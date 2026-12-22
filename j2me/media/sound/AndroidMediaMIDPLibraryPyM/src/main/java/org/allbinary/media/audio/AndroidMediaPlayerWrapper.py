@@ -19,6 +19,8 @@ from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.media.audio.BasicPlayer import BasicPlayer
@@ -67,14 +69,14 @@ class AndroidMediaPlayerWrapper(BasicPlayer):
                 self.setMediaPlayer(mediaPlayer)
                 self.mediaPlayer.setLooping(False)
         except Exception as e:
-            self.logUtil.put(str(self.commonStrings.EXCEPTION_LABEL) + resource, self, self.commonStrings.CONSTRUCTOR, e)
+            self.logUtil.put((self.commonStrings.EXCEPTION_LABEL if self.commonStrings.EXCEPTION_LABEL is not None else "null") + (resource if resource is not None else "null"), self, self.commonStrings.CONSTRUCTOR, e)
             raise e
     
 
     def setLoopCount(self, count: int) -> None:
         from org.allbinary.android.NullAndroidCanvas import NullAndroidCanvas
         java_super_call(super(), "setLoopCount", count)
-        if self.mediaPlayer != NullAndroidCanvas.NULL_MEDIA_PLAYER and self.mediaPlayer is not None:
+        if self.mediaPlayer is not NullAndroidCanvas.NULL_MEDIA_PLAYER and self.mediaPlayer is not None:
             if count == 0:
                 self.mediaPlayer.setLooping(False)
             else:
@@ -147,7 +149,7 @@ class AndroidMediaPlayerWrapper(BasicPlayer):
     def update(self, event: str) -> None:
         from javax.microedition.media.PlayerListener import PlayerListener
         from org.allbinary.logic.NullUtil import NullUtil
-        self.logUtil.putF("LineEvent: " + event, self, self.commonStrings.UPDATE)
+        self.logUtil.putF("LineEvent: " + (event if event is not None else "null"), self, self.commonStrings.UPDATE)
         size: int = self.listenersList.size()
         for index in range(0, size):
             listener: PlayerListener = self.listenersList.objectArray[index]

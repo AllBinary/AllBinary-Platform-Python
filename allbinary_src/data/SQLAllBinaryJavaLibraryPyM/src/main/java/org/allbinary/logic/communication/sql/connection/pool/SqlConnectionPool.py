@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -65,7 +67,7 @@ class SqlConnectionPool:
         if self.connectionHashMap is None:
             self.connectionHashMap = self.stdUtil.createHashMap()
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
-                self.logUtil.putF(self.FIRST_NEW_CONNECTION_CREATED + url, self, self.METHOD_GET)
+                self.logUtil.putF((self.FIRST_NEW_CONNECTION_CREATED if self.FIRST_NEW_CONNECTION_CREATED is not None else "null") + (url if url is not None else "null"), self, self.METHOD_GET)
             return DriverManager.getConnection(url)
         else:
             connectionVector: BasicArrayList = self.connectionHashMap.get(url)
@@ -97,7 +99,7 @@ class SqlConnectionPool:
                             stringBuffer.append(url)
                             stringBuffer.append(self.IS)
                             stringBuffer.appendint(connectionVector.size())
-                            self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + str(self.connectionHashMap.size()), self, self.METHOD_GET)
+                            self.logUtil.putF((self.NUMBER_OF_SQL_CONNECTION_VECTORS if self.NUMBER_OF_SQL_CONNECTION_VECTORS is not None else "null") + str(self.connectionHashMap.size()), self, self.METHOD_GET)
                             self.logUtil.putF(str(stringBuffer), self, self.METHOD_GET)
                         return sqlConnection
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
@@ -138,7 +140,7 @@ class SqlConnectionPool:
                 stringBuffer.append(url)
                 stringBuffer.append(self.IS)
                 stringBuffer.appendint(connectionVector.size())
-                self.logUtil.putF(self.NUMBER_OF_SQL_CONNECTION_VECTORS + str(self.connectionHashMap.size()), self, self.METHOD_ADD)
+                self.logUtil.putF((self.NUMBER_OF_SQL_CONNECTION_VECTORS if self.NUMBER_OF_SQL_CONNECTION_VECTORS is not None else "null") + str(self.connectionHashMap.size()), self, self.METHOD_ADD)
                 self.logUtil.putF(str(stringBuffer), self, self.METHOD_ADD)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL):
             self.logUtil.putF(self.CONNECTION_ALLREADY_CLOSED, self, self.METHOD_ADD)

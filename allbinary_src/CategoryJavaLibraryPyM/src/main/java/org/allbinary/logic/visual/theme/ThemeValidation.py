@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from org.allbinary.logic.control.validate.ValidationInterface import ValidationInterface
@@ -135,7 +137,7 @@ class ThemeValidation(*java_bases(ThemeInterface, ValidationInterface, DomNodeIn
         from org.allbinary.business.category.store.theme.StoreThemeCategoryInterface import StoreThemeCategoryInterface
         from org.allbinary.logic.io.path.AbPath import AbPath
         from org.allbinary.logic.string.StringUtil import StringUtil
-        self.fileAbPath = AbPath(str(storeThemeCategoryInterface.getRootFilePath()) + str(self.categoryAbPath), StringUtil.getInstance().EMPTY_STRING)
+        self.fileAbPath = AbPath((_js if (_js := str(storeThemeCategoryInterface.getRootFilePath())) is not None else "null") + (_js if (_js := str(self.categoryAbPath)) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
         self.webAppAbPath = storeThemeCategoryInterface.getWebAppPath()
 
     def init(self, *args):
@@ -159,7 +161,7 @@ class ThemeValidation(*java_bases(ThemeInterface, ValidationInterface, DomNodeIn
     
 
     def getPreviewImagePath(self) -> str:
-        return str(self.webAppAbPath) + str(self.categoryAbPath)
+        return (_js if (_js := str(self.webAppAbPath)) is not None else "null") + (_js if (_js := str(self.categoryAbPath)) is not None else "null")
     
 
     def getPath(self) -> str:
@@ -176,7 +178,7 @@ class ThemeValidation(*java_bases(ThemeInterface, ValidationInterface, DomNodeIn
         from org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation import CssStyleValidation
         from org.w3c.dom.Document import Document
         if self.styleValidationInterface is None:
-            cssStyleFileAbPath: AbPath = AbPath(str(self.fileAbPath), self.themeName + str(AbPathData.getInstance().EXTENSION_SEP) + str(CategoryData.getInstance().UNCRYPTED_EXTENSION))
+            cssStyleFileAbPath: AbPath = AbPath(str(self.fileAbPath), (self.themeName if self.themeName is not None else "null") + (_js if (_js := AbPathData.getInstance().EXTENSION_SEP) is not None else "null") + (_js if (_js := CategoryData.getInstance().UNCRYPTED_EXTENSION) is not None else "null"))
             cryptFileReader: CryptFileReader = CryptFileReader(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
             document: Document = DomDocumentHelper.create(cryptFileReader.get(cssStyleFileAbPath))
             self.styleValidationInterface = CssStyleValidation(document)
@@ -199,7 +201,7 @@ class ThemeValidation(*java_bases(ThemeInterface, ValidationInterface, DomNodeIn
             if not (java_predicate(self.getCssStyleValidation(), "isValid")):
                 isValid = False
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-                self.logUtil.putF("End: " + str(isValid), self, self.commonStrings.IS_VALID)
+                self.logUtil.putF("End: " + java_str(isValid), self, self.commonStrings.IS_VALID)
             return isValid
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):

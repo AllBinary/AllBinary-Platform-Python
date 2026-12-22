@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -174,39 +175,35 @@ class ImageCopyUtil:
                 openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
                 openGLWidth: int = openGLESImage.openGLBitmap.getWidth()
                 openGLHeight: int = openGLESImage.openGLBitmap.getHeight()
-                openGLESImageProperties.scaleX2 = ((float(width)) / float(openGLWidth))
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = ((float(height)) / float(openGLHeight))
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
+                setattr(openGLESImageProperties, "scaleX", (setattr(openGLESImageProperties, "scaleX2", (_jv1 := (java_fdiv((float(width)), float(openGLWidth))))) or _jv1))
+                setattr(openGLESImageProperties, "scaleY", (setattr(openGLESImageProperties, "scaleY2", (_jv1 := (java_fdiv((float(height)), float(openGLHeight))))) or _jv1))
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
                 if originalImage.getHeight() % 2 != 0:
-                    openGLESImageProperties.scaleX2 += 1.0 / float(openGLWidth)
-                    openGLESImageProperties.scaleY2 += 1.0 / float(openGLHeight)
+                    openGLESImageProperties.scaleX2 += java_fdiv(1.0, float(openGLWidth))
+                    openGLESImageProperties.scaleY2 += java_fdiv(1.0, float(openGLHeight))
                 image = SwtOpenGLESImageBridge.asImage(openGLESImage)
             else:
                 image = originalImage
                 openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(self.openGLUtil, image))
                 openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
-                openGLESImageProperties.scaleX2 = float(((float(width)) / openGLESImage.getWidth()))
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = float(((float(height)) / openGLESImage.getHeight()))
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
-                if image.getName().startsWith(self.INFORMATION):
+                setattr(openGLESImageProperties, "scaleX", (setattr(openGLESImageProperties, "scaleX2", (_jv1 := float((java_fdiv((float(width)), openGLESImage.getWidth()))))) or _jv1))
+                setattr(openGLESImageProperties, "scaleY", (setattr(openGLESImageProperties, "scaleY2", (_jv1 := float((java_fdiv((float(height)), openGLESImage.getHeight()))))) or _jv1))
+                if image.getName().startswith(self.INFORMATION):
                     openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate()
                     openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                    openGLESDeviceImageTranslate.translateX = java_divide(displayInfoSingleton.getLastWidth() / 1.4, openGLESImageProperties.scaleX)
-                    openGLESDeviceImageTranslate.translateY = java_divide(java_divide(displayInfoSingleton.getLastHeight(), 4), openGLESImageProperties.scaleY)
+                    openGLESDeviceImageTranslate.translateX = java_fdiv(java_fdiv(displayInfoSingleton.getLastWidth(), 1.4), openGLESImageProperties.scaleX)
+                    openGLESDeviceImageTranslate.translateY = java_fdiv(java_divide(displayInfoSingleton.getLastHeight(), 4), openGLESImageProperties.scaleY)
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25
                 else:
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
-                    if image.getName().startsWith(self.LEADERBOARD):
+                    if image.getName().startswith(self.LEADERBOARD):
                         openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate()
                         openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                        openGLESDeviceImageTranslate.translateX = java_divide(java_divide(-displayInfoSingleton.getLastWidth(), 40), openGLESImageProperties.scaleX)
-                    if image.getName().startsWith(self.LEADERBOARD):
+                        openGLESDeviceImageTranslate.translateX = java_fdiv(java_divide(-displayInfoSingleton.getLastWidth(), 40), openGLESImageProperties.scaleX)
+                    if image.getName().startswith(self.LEADERBOARD):
                         pass
                     else:
                         openGLESImageProperties.scaleX = 1.0
@@ -260,7 +257,7 @@ class ImageCopyUtil:
             width: int = originalImage.getWidth()
             height: int = originalImage.getHeight()
             for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
+                originalImageData.getPixels(0, i, width, originalPixelArray, ((_jw if (_jw := i * width) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             for index in range(halfWidthDelta, width):
                 for index2 in range(halfHeightDelta, height):
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
@@ -276,7 +273,7 @@ class ImageCopyUtil:
             width: int = originalImage.getWidth()
             height: int = originalImage.getHeight()
             for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
+                originalImageData.getPixels(0, i, width, originalPixelArray, ((_jw if (_jw := i * width) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             for index in range(halfWidthDelta, width):
                 for index2 in range(halfHeightDelta, height):
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]

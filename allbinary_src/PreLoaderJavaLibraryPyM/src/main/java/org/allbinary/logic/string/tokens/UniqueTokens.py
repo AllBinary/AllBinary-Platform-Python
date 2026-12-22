@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 
 
 class UniqueTokens:
@@ -85,7 +86,7 @@ class UniqueTokens:
                             subCleanString: str = subKeywordVector.get(spaceIndex)
                             if not (self.isSpecialCharacter(subCleanString)) and not (self.numberOnly(subCleanString)):
                                 hashSet.add(subCleanString)
-                index += 1
+                index = index + 1 if index != 2147483647 else -2147483648
             return hashSet
         except Exception as e:
             raise e
@@ -101,7 +102,7 @@ class UniqueTokens:
 
     def isSpecialCharacter(self, subCleaningString: str) -> bool:
         for index in range(0, self.specialCharacters.size()):
-            if ((subCleaningString > self.specialCharacters.get(index)) - (subCleaningString < self.specialCharacters.get(index))) == 0:
+            if java_compare_to(subCleaningString, self.specialCharacters.get(index)) == 0:
                 return True
         return False
 # from java.util.HashSet import HashSet

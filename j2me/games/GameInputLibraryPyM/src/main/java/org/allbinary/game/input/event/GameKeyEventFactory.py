@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -34,7 +35,7 @@ class GameKeyEventFactory:
     @staticmethod
     def getInstance() -> GameKeyEventFactory:
         from org.allbinary.logic.NullUtil import NullUtil
-        if GameKeyEventFactory.instance == NullUtil.getInstance().NULL_OBJECT:
+        if GameKeyEventFactory.instance is NullUtil.getInstance().NULL_OBJECT:
             GameKeyEventFactory.instance = GameKeyEventFactory()
         return GameKeyEventFactory.instance
     
@@ -50,10 +51,10 @@ class GameKeyEventFactory:
         nullUtil: NullUtil = NullUtil.getInstance()
         size: int = InputFactory.getInstance().MAX
         index = self.MAX_SOURCES
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             index2 = size
-            while (index2 := index2 - 1) >= 0:
-                self.ARRAY[index][index2] = GameKeyEvent.createEvent(nullUtil.NULL_OBJECT, index, index2)
+            while (index2 := index2 - 1 if index2 > -1073741823 else (index2 - 1 if index2 != -2147483648 else 2147483647)) >= 0:
+                self.ARRAY[index].__setitem__(index2, GameKeyEvent.createEvent(nullUtil.NULL_OBJECT, index, index2))
     
 
     # throws Exception

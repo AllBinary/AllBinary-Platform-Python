@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from org.allbinary.logic.communication.sql.AbSqlColumn import AbSqlColumn
 
@@ -107,7 +109,7 @@ class AbSqlRow(AbSqlColumn):
                     columnValue = Replace(self.sqlStrings.CLOSE_QUOTE, self.ESCAPE_QUOTES).all(columnValue)
                 stringBuffer.append(self.getValue(columnValue))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
+                if i < (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(self.commonSeps.COMMA)
             stringBuffer.append(self.sqlStrings.WHERE)
             stringBuffer.append(key)
@@ -117,10 +119,10 @@ class AbSqlRow(AbSqlColumn):
             sqlStatement: str = str(stringBuffer)
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.SUCCESS_SQL_STATEMENT) + sqlStatement, self, self.METHOD_UPDATE_WHERE)
+                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_UPDATE_WHERE)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + stringBuffer, self, self.METHOD_UPDATE_WHERE, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_UPDATE_WHERE, e)
     
 
     # throws Exception
@@ -148,7 +150,7 @@ class AbSqlRow(AbSqlColumn):
                 stringBuffer.append(columnName)
                 stringBuffer.append(self.EQUAL_QUOTE)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.COLUMN_NAME_LABEL + columnName, self, self.METHOD_UPDATE_WHERE)
+                    self.logUtil.putF((self.COLUMN_NAME_LABEL if self.COLUMN_NAME_LABEL is not None else "null") + (columnName if columnName is not None else "null"), self, self.METHOD_UPDATE_WHERE)
                 columnValue: str = updatedKeyValuePairs.get(columnName)
                 if columnValue is None:
                     columnValue = self.stringUtil.EMPTY_STRING
@@ -156,7 +158,7 @@ class AbSqlRow(AbSqlColumn):
                     columnValue = Replace(self.sqlStrings.CLOSE_QUOTE, self.ESCAPE_QUOTES).all(columnValue)
                 stringBuffer.append(self.getValue(columnValue))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
+                if i < (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(self.commonSeps.COMMA)
             stringBuffer.append(self.sqlStrings.WHERE)
             set: Set = whereKeyValuePairs.keySet()
@@ -170,15 +172,15 @@ class AbSqlRow(AbSqlColumn):
                     stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(self.getValue(value))
                     stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                    if i < size2 - 1:
+                    if i < (_jw if (_jw := size2 - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                         stringBuffer.append(self.sqlStrings.AND)
             sqlStatement: str = str(stringBuffer)
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.SUCCESS_SQL_STATEMENT) + sqlStatement, self, self.METHOD_UPDATE_WHERE)
+                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_UPDATE_WHERE)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + stringBuffer, self, self.METHOD_UPDATE_WHERE, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_UPDATE_WHERE, e)
             raise e
 
     def updateWhere(self, *args):
@@ -208,10 +210,10 @@ class AbSqlRow(AbSqlColumn):
             sqlStatement: str = str(stringBuffer)
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.SUCCESS_SQL_STATEMENT) + sqlStatement, self, self.METHOD_DELETE_WHERE)
+                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DELETE_WHERE)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + str(stringBuffer), self, self.METHOD_DELETE_WHERE, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if (_js := str(stringBuffer)) is not None else "null"), self, self.METHOD_DELETE_WHERE, e)
     
 
     def deleteWhere_j1(self, keysAndValues: HashMap) -> None:
@@ -235,20 +237,20 @@ class AbSqlRow(AbSqlColumn):
             size: int = len(keyArray)
             for i in range(0, size):
                 key: str = keyArray[i]
-                value: str = str(keysAndValues.get(key))
+                value: str = java_new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1:
+                if i < (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(self.sqlStrings.AND)
             sqlStatement: str = str(stringBuffer)
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.SUCCESS_SQL_STATEMENT) + sqlStatement, self, self.METHOD_DELETE_WHERE)
+                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_DELETE_WHERE)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + str(stringBuffer), self, self.METHOD_DELETE_WHERE, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if (_js := str(stringBuffer)) is not None else "null"), self, self.METHOD_DELETE_WHERE, e)
 
     def deleteWhere(self, *args):
         implementation = __class__.__dict__.get("deleteWhere_j" + str(len(args)))
@@ -267,22 +269,22 @@ class AbSqlRow(AbSqlColumn):
         stringBuffer.append(self.getTableName())
         stringBuffer.append(self.sqlStrings.VALUES)
         try:
-            for i in range(0, values.size() - 1):
+            for i in range(0, (_jw if (_jw := values.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                 value: str = self.getValue(values.get(i))
                 value = Replace(self.sqlStrings.ESCAPE, self.sqlStrings.DOUBLE_ESCAPE).all(value)
                 stringBuffer.append(value)
                 stringBuffer.append(self.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
-            value: str = self.getValue(values.get(values.size() - 1))
+            value: str = self.getValue(values.get((_jw if (_jw := values.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             value = Replace(self.sqlStrings.ESCAPE, self.sqlStrings.DOUBLE_ESCAPE).all(value)
             stringBuffer.append(value)
             stringBuffer.append(self.INSERT_END)
             sqlStatement: str = str(stringBuffer)
             self.executeSQLStatement(sqlStatement)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.SUCCESS_SQL_STATEMENT) + sqlStatement, self, self.INSERT)
+                self.logUtil.putF((self.SUCCESS_SQL_STATEMENT if self.SUCCESS_SQL_STATEMENT is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.INSERT)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(str(self.FAILED_SQL_STATEMENT) + str(stringBuffer), self, self.INSERT, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + (_js if (_js := str(stringBuffer)) is not None else "null"), self, self.INSERT, e)
     
 
     def getRow(self, keysAndValues: HashMap) -> HashMap:
@@ -302,16 +304,16 @@ class AbSqlRow(AbSqlColumn):
             size: int = len(keyArray)
             for index in range(0, size):
                 key: str = keyArray[index]
-                value: str = str(keysAndValues.get(key))
+                value: str = java_new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if index < size - 1:
+                if index < (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(self.sqlStrings.AND)
             sqlStatement: str = str(stringBuffer)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, self, self.METHOD_GET_ROW)
+                self.logUtil.putF((self.sqlStrings.SQL_STATEMENT_LABEL if self.sqlStrings.SQL_STATEMENT_LABEL is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_ROW)
             rset: ResultSet = self.executeSQLStatement(sqlStatement)
             resultSetMetaData: ResultSetMetaData = rset.getMetaData()
             while rset.next():
@@ -322,14 +324,14 @@ class AbSqlRow(AbSqlColumn):
                     field: str = rset.getString(columnName)
                     result.put(columnName, field)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.ROW_VALUE_LABEL + str(result), self, self.METHOD_GET_ROW)
+                    self.logUtil.putF((self.ROW_VALUE_LABEL if self.ROW_VALUE_LABEL is not None else "null") + (_js if (_js := str(result)) is not None else "null"), self, self.METHOD_GET_ROW)
                 return result
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
                 self.logUtil.putF(self.NO_RESULTS_IN_RESULT_SET, self, self.METHOD_GET_ROW)
             return None
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + stringBuffer, self, self.METHOD_GET_ROW, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_GET_ROW, e)
             return None
     
 
@@ -359,15 +361,15 @@ class AbSqlRow(AbSqlColumn):
             size: int = len(keyArray)
             for index in range(0, size):
                 key: str = keyArray[index]
-                value: str = str(keysAndValues.get(key))
+                value: str = java_new_string(keysAndValues.get(key))
                 stringBuffer.append(key)
                 stringBuffer.append(self.sqlStrings.EQUAL_QUOTE)
                 stringBuffer.append(self.getValue(value))
                 stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
-                if index < size - 1:
+                if index < (_jw if (_jw := size - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                     stringBuffer.append(self.sqlStrings.AND)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.sqlStrings.SQL_STATEMENT_LABEL + stringBuffer, self, self.METHOD_GET_ROWS)
+                self.logUtil.putF((self.sqlStrings.SQL_STATEMENT_LABEL if self.sqlStrings.SQL_STATEMENT_LABEL is not None else "null") + java_str(stringBuffer), self, self.METHOD_GET_ROWS)
             stringBuffer.append(more)
             sqlStatement: str = str(stringBuffer)
             rset: ResultSet = self.executeSQLStatement(sqlStatement)
@@ -381,12 +383,12 @@ class AbSqlRow(AbSqlColumn):
                     result.put(columnName, field)
                 resultAsString: str = str(result)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.GET_ROW + resultAsString, self, self.METHOD_GET_ROWS)
+                    self.logUtil.putF((self.GET_ROW if self.GET_ROW is not None else "null") + (resultAsString if resultAsString is not None else "null"), self, self.METHOD_GET_ROWS)
                 rows.add(result)
             return rows
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + stringBuffer, self, self.METHOD_GET_ROWS, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_GET_ROWS, e)
             return None
 
     def getRows(self, *args):
@@ -407,7 +409,7 @@ class AbSqlRow(AbSqlColumn):
         stringBuffer.append(self.getTableName())
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(self.sqlStrings.SQL_STATEMENT_LABEL + stringBuffer, self, self.METHOD_GET_ALL_ROWS)
+                self.logUtil.putF((self.sqlStrings.SQL_STATEMENT_LABEL if self.sqlStrings.SQL_STATEMENT_LABEL is not None else "null") + java_str(stringBuffer), self, self.METHOD_GET_ALL_ROWS)
             rows: BasicArrayList = BasicArrayListD()
             sqlStatement: str = str(stringBuffer)
             rset: ResultSet = self.executeSQLStatement(sqlStatement)
@@ -420,12 +422,12 @@ class AbSqlRow(AbSqlColumn):
                     field: str = rset.getString(columnName)
                     result.put(columnName, field)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.ROW_VALUES_LABEL + str(result), self, self.METHOD_GET_ALL_ROWS)
+                    self.logUtil.putF((self.ROW_VALUES_LABEL if self.ROW_VALUES_LABEL is not None else "null") + (_js if (_js := str(result)) is not None else "null"), self, self.METHOD_GET_ALL_ROWS)
                 rows.add(result)
             return rows
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + stringBuffer, self, self.METHOD_GET_ALL_ROWS, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_GET_ALL_ROWS, e)
             return None
     
 
@@ -467,7 +469,7 @@ class AbSqlRow(AbSqlColumn):
             stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
             sqlStatement: str = str(stringBuffer)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
+                self.logUtil.putF((self.sqlStrings.SQL_STATEMENT_LABEL if self.sqlStrings.SQL_STATEMENT_LABEL is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
             rset: ResultSet = self.executeSQLStatement(sqlStatement)
             resultSetMetaData: ResultSetMetaData = rset.getMetaData()
             result: HashMap = None
@@ -484,12 +486,12 @@ class AbSqlRow(AbSqlColumn):
                     field = rset.getString(columnName)
                     result.put(columnName, field)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.ROW_VALUE_LABEL + str(result), self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
+                    self.logUtil.putF((self.ROW_VALUE_LABEL if self.ROW_VALUE_LABEL is not None else "null") + (_js if (_js := str(result)) is not None else "null"), self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
                 rows.add(result)
             return rows
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + stringBuffer, self, self.METHOD_GET_ROWS_WHERE_BETWEEN, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_GET_ROWS_WHERE_BETWEEN, e)
             return None
     
 
@@ -517,7 +519,7 @@ class AbSqlRow(AbSqlColumn):
             stringBuffer.append(self.sqlStrings.CLOSE_QUOTE)
             sqlStatement: str = str(stringBuffer)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                self.logUtil.putF(str(self.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
+                self.logUtil.putF((self.sqlStrings.SQL_STATEMENT_LABEL if self.sqlStrings.SQL_STATEMENT_LABEL is not None else "null") + (sqlStatement if sqlStatement is not None else "null"), self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
             rset: ResultSet = self.executeSQLStatement(sqlStatement)
             resultSetMetaData: ResultSetMetaData = rset.getMetaData()
             columnName: str = None
@@ -534,12 +536,12 @@ class AbSqlRow(AbSqlColumn):
                     field = rset.getString(columnName)
                     result.put(columnName, field)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF(self.ROW_VALUE_LABEL + str(result), self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
+                    self.logUtil.putF((self.ROW_VALUE_LABEL if self.ROW_VALUE_LABEL is not None else "null") + (_js if (_js := str(result)) is not None else "null"), self, self.METHOD_GET_ROWS_WHERE_BETWEEN)
                 rows.add(result)
             return rows
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR):
-                self.logUtil.put(self.FAILED_SQL_STATEMENT + stringBuffer, self, self.METHOD_GET_ROWS_WHERE_BETWEEN, e)
+                self.logUtil.put((self.FAILED_SQL_STATEMENT if self.FAILED_SQL_STATEMENT is not None else "null") + java_str(stringBuffer), self, self.METHOD_GET_ROWS_WHERE_BETWEEN, e)
             return None
 
     def getRowsWhereBetween(self, *args):

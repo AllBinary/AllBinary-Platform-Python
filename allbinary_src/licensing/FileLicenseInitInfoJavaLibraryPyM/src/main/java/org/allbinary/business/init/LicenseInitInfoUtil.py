@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -65,7 +67,7 @@ class LicenseInitInfoUtil:
         from org.allbinary.logic.system.security.crypt.DatabaseEncoder import DatabaseEncoder
         from org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
         if self.filePath == self.stringUtil.EMPTY_STRING:
-            self.filePath = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().INIT_PATH
+            self.filePath = (_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := PATH_GLOBALS.getInstance().INIT_PATH) is not None else "null")
         try:
             tsUtil: TsUtil = TsUtil.getInstance()
             dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstance(self.filePath, self.INITFILENAME)
@@ -78,7 +80,7 @@ class LicenseInitInfoUtil:
                 licenseServerCrypted = tsUtil.getByteArray(WeakCrypt(3).encrypt(initData.getServer(index)))
                 dataOutputStream.writeUTF(DatabaseEncoder.encode(licenseServerCrypted))
         except Exception as e:
-            self.logUtil.put("Command Failed: " + self.INITFILENAME, self, "write", e)
+            self.logUtil.put("Command Failed: " + (self.INITFILENAME if self.INITFILENAME is not None else "null"), self, "write", e)
             FileStreamFactory.getInstance().delete(self.filePath, self.INITFILENAME)
             raise e
     
@@ -110,34 +112,34 @@ class LicenseInitInfoUtil:
         from org.allbinary.string.CommonLabels import CommonLabels
         METHOD_NAME: str = "readAgain"
         if self.filePath == self.stringUtil.EMPTY_STRING:
-            self.filePath = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().INIT_PATH
+            self.filePath = (_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (_js if (_js := PATH_GLOBALS.getInstance().INIT_PATH) is not None else "null")
         try:
-            self.logUtil.putF("LicenseInitInfo File: " + self.INITFILENAME, self, METHOD_NAME)
+            self.logUtil.putF("LicenseInitInfo File: " + (self.INITFILENAME if self.INITFILENAME is not None else "null"), self, METHOD_NAME)
             fileStreamFactory: FileStreamFactory = FileStreamFactory.getInstance()
             iFile: AbFileInputStream = fileStreamFactory.getFileInputStreamInstance(self.filePath, self.INITFILENAME)
             if iFile is not None:
                 iData: AbDataInputStream = AbDataInputStream(iFile)
                 initInfo: LicenseInitInfo = LicenseInitInfo()
                 decodedByteArray: list[int] = DatabaseEncoder.decode(iData.readUTF())
-                licenseIdDecoded: str = bytes(decodedByteArray).decode()
+                licenseIdDecoded: str = java_new_string(decodedByteArray)
                 initInfo.setLicenseId(WeakCrypt(1).decrypt(licenseIdDecoded))
                 numberOfLicenseServers: int = iData.readInt()
                 NEXT_FILE: str = str(StringMaker().append(CommonLabels.getInstance().NEXT).append(" License Server From File: "))
                 licenseServerDecoded: str = None
                 for index in range(0, numberOfLicenseServers):
                     decodedByteArray = DatabaseEncoder.decode(iData.readUTF())
-                    licenseServerDecoded = bytes(decodedByteArray).decode()
+                    licenseServerDecoded = java_new_string(decodedByteArray)
                     initInfo.setServer(WeakCrypt(3).decrypt(licenseServerDecoded), index)
-                    self.logUtil.putF(NEXT_FILE + str(initInfo.getServer(index)), self, METHOD_NAME)
+                    self.logUtil.putF((NEXT_FILE if NEXT_FILE is not None else "null") + (_js if (_js := initInfo.getServer(index)) is not None else "null"), self, METHOD_NAME)
                 return initInfo
             else:
-                raise Exception("Could Not Load License InitInfo: " + self.INITFILENAME)
+                raise Exception("Could Not Load License InitInfo: " + (self.INITFILENAME if self.INITFILENAME is not None else "null"))
         except Exception as e:
             try:
-                self.logUtil.put("Command Failed: " + self.INITFILENAME, self, METHOD_NAME, e)
+                self.logUtil.put("Command Failed: " + (self.INITFILENAME if self.INITFILENAME is not None else "null"), self, METHOD_NAME, e)
             except Exception as e2:
-                self.logUtil.put("LicenseInitInfo Read Retry: " + self.INITFILENAME, self, "readAgain()", e2)
-            raise Exception("LicenseInitInfo Read Error: " + self.INITFILENAME)
+                self.logUtil.put("LicenseInitInfo Read Retry: " + (self.INITFILENAME if self.INITFILENAME is not None else "null"), self, "readAgain()", e2)
+            raise Exception("LicenseInitInfo Read Error: " + (self.INITFILENAME if self.INITFILENAME is not None else "null"))
     
 
     def getFilePath(self) -> str:

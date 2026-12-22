@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -94,8 +96,8 @@ class ImageComparisonSearchWorker(*java_bases(BasicEventHandler, ImageComparison
             self.logUtil.putF(str(imageComparisonInfo), self, self.commonStrings.RUN)
             latestBufferedImage: BufferedImage = imageComparisonInfo.getBufferedImages()[1]
             self.imageComparisonInfoVector.remove(imageComparisonInfo)
-            self.index += 1
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+            self.index = self.index + 1 if self.index != 9223372036854775807 else -9223372036854775808
+            self.logUtil.putF((_js if (_js := CommonLabels.getInstance().ELAPSED) is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
             self.setRunning(False)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:

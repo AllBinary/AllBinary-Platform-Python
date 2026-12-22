@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from javax.microedition.media.Controllable import Controllable
@@ -115,7 +116,7 @@ class PlayerComposite(*java_bases(Controllable, Player)):
         self.player.setLoopCount(count)
     
 
-    def setMediaTime(self, now: int) -> int:
+    def setMediaTime(self, now: long) -> int:
         try:
             return self.player.setMediaTime(now)
         except Exception as e:

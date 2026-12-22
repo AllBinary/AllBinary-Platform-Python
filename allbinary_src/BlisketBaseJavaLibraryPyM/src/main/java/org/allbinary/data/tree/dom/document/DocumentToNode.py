@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class DocumentToNode:
@@ -53,9 +55,9 @@ class DocumentToNode:
             if startIndex >= 0:
                 endIndex: int = documentString.find(end, startIndex)
                 if endIndex >= 0:
-                    startString: str = documentString[0:startIndex]
-                    resultString: str = documentString[endIndex + 1:]
-                    return startString + resultString
+                    startString: str = java_substring(documentString, 0, startIndex)
+                    resultString: str = java_substring(documentString, (_jw if (_jw := endIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    return (startString if startString is not None else "null") + (resultString if resultString is not None else "null")
         return documentString
 # from org.allbinary.logic.string.StringUtil import StringUtil
 # from org.allbinary.logic.string.regex.replace.Replace import Replace

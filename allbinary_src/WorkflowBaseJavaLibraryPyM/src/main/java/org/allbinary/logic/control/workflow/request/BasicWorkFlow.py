@@ -15,7 +15,10 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
+from java.util.Calendar import Calendar
 
 
 class BasicWorkFlow:
@@ -96,8 +99,8 @@ class BasicWorkFlow:
         values.add(self.workFlowName)
         values.add(self.storeName)
         values.add(XmlDocumentHelper.toString(self.workFlowDoc))
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+        calendar: Calendar = Calendar.getInstance()
+        time: str = java_new_string(str(int(calendar.getTimeInMillis())))
         values.add(time)
         values.add(time)
         return values
@@ -115,8 +118,8 @@ class BasicWorkFlow:
         hashMap.put(WorkFlowData.getInstance().NAME, self.workFlowName)
         hashMap.put(StoreFrontData.getInstance().NAME, self.storeName)
         hashMap.put(WorkFlowData.getInstance().DATA, XmlDocumentHelper.toString(self.workFlowDoc))
-        calendar: datetime.datetime = datetime.datetime.now()
-        time: str = str(str(int(calendar.getTimeInMillis())))
+        calendar: Calendar = Calendar.getInstance()
+        time: str = java_new_string(str(int(calendar.getTimeInMillis())))
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         return hashMap
     

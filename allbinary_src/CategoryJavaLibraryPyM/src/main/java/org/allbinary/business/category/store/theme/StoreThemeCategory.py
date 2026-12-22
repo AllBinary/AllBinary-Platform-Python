@@ -18,6 +18,7 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.business.category.Category import Category
 from org.allbinary.business.category.store.theme.StoreThemeCategoryInterface import StoreThemeCategoryInterface
@@ -115,7 +116,7 @@ class StoreThemeCategory(*java_bases(Category, StoreThemeCategoryInterface)):
         nodeList: NodeList = themesNode.getChildNodes()
         for index in range(0, nodeList.getLength()):
             themeNode: Node = nodeList.item(index)
-            if themeNode.getNodeName().compareTo(ThemeData.getInstance().NAME) == 0:
+            if java_compare_to(themeNode.getNodeName(), ThemeData.getInstance().NAME) == 0:
                 self.themeVector.add(ThemeValidation(self, themeNode))
     
 

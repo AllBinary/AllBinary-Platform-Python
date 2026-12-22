@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class InputAutomationModuleConfigurations:
@@ -56,13 +58,13 @@ class InputAutomationModuleConfigurations:
         bytes: list[int] = [0] * (100000)
         idFile: FileInputStream = FileInputStream(file)
         length: int = idFile.read(bytes)
-        data: str = bytes(bytes).decode()
+        data: str = java_new_string(bytes)
         endIndex: int = data.rfind('>')
-        document: Document = DomDocumentHelper.create(data[0:endIndex + 1])
+        document: Document = DomDocumentHelper.create(java_substring(data, 0, (_jw if (_jw := endIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         nodeList: NodeList = document.getElementsByTagName(NewInputAutomationModulesData.NAME)
         if nodeList.getLength() > 0:
             nameNodeList: NodeList = document.getElementsByTagName(InputAutomationModuleData.NAME)
-            self.logUtil.putF("Number Of Module(s) Specified: " + str(nameNodeList.getLength()), self, "Contructor")
+            self.logUtil.putF("Number Of Module(s) Specified: " + java_str(nameNodeList.getLength()), self, "Contructor")
             for index in range(0, nameNodeList.getLength()):
                 node: Node = nameNodeList.item(index)
                 self.add(InputAutomationModuleConfiguration(abeClientInformation, node))
@@ -79,7 +81,7 @@ class InputAutomationModuleConfigurations:
         __class__._init_fields(self)
         self.setHashMap(HashMap())
         nameNodeList: NodeList = document.getElementsByTagName(InputAutomationModuleData.NAME)
-        self.logUtil.putF("Number Of Module(s) Specified: " + str(nameNodeList.getLength()), self, "Contructor")
+        self.logUtil.putF("Number Of Module(s) Specified: " + java_str(nameNodeList.getLength()), self, "Contructor")
         for index in range(0, nameNodeList.getLength()):
             node: Node = nameNodeList.item(index)
             self.add(InputAutomationModuleConfiguration(abeClientInformation, node))

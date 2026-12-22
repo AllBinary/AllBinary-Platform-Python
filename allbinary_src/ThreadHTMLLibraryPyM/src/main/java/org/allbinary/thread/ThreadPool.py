@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -49,10 +50,10 @@ class ThreadPool:
             self.currentPriorityRunnable.run()
         else:
             runnable: object = self.getTask()
-            if runnable == self.NULL_RUNNABLE:
+            if runnable is self.NULL_RUNNABLE:
                 return
             self.currentPriorityRunnable = runnable
-            if not (self.currentPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE):
+            if not (self.currentPriorityRunnable is self.threadObjectUtil.NULL_PRIORITY_RUNNABLE):
                 self.currentPriorityRunnable.reset()
                 self.currentPriorityRunnable.run()
     
@@ -87,7 +88,7 @@ class ThreadPool:
                 if runnable.getPriority() > task.getPriority():
                     lowerPriorityRunnable = runnable
                     break
-            if lowerPriorityRunnable == self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
+            if lowerPriorityRunnable is self.threadObjectUtil.NULL_PRIORITY_RUNNABLE:
                 self.taskQueue.add(task)
             else:
                 index: int = self.taskQueue.indexOf(lowerPriorityRunnable)

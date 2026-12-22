@@ -20,6 +20,7 @@ from java.lang.JavaRuntimeStatic import java_equals
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from javax.sound.sampled.LineListener import LineListener
@@ -191,15 +192,15 @@ class PCClipWavPlayer(*java_bases(BasicPlayer, LineListener)):
     def getVolume(self) -> float:
         from javax.sound.sampled.FloatControl import FloatControl
         masterGainFloatControl: FloatControl = self.clip.getControl(FloatControl.Type.MASTER_GAIN)
-        return float(math.pow(10.0, masterGainFloatControl.getValue() / 20.0))
+        return math.pow(10.0, java_fdiv(masterGainFloatControl.getValue(), 20.0))
     
 
     def setVolumeF(self, volume: float) -> None:
         from javax.sound.sampled.FloatControl import FloatControl
         if volume < 0.0 or volume > 1.0:
-            raise ValueError("Volume: " + str(volume))
+            raise ValueError("Volume: " + java_float_str(volume))
         masterGainFloatControl: FloatControl = self.clip.getControl(FloatControl.Type.MASTER_GAIN)
-        masterGainFloatControl.setValue(20.0 * float(math.log10(volume)))
+        masterGainFloatControl.setValue(20.0 * math.log10(volume))
     
 
     def getDuration(self) -> int:

@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface import ImageComparatorConstraintsInterface
 
 
@@ -98,7 +99,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
     
 
     def isFrameAllowed(self, frame: int) -> bool:
-        remainder: int = ((frame + 1) % self.doImageComparisonEveryNthFrame)
+        remainder: int = (java_irem(((_jw if (_jw := frame + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), self.doImageComparisonEveryNthFrame))
         self.logUtil.putF(" Frame: " + str(frame) + " remainder: " + str(remainder) + " this.doImageComparisonEveryNthFrame: " + str(self.doImageComparisonEveryNthFrame), self, "isCollisionWithAvoidRectangles")
         if remainder == 0:
             return True
@@ -117,7 +118,7 @@ class ImageComparatorConstraints(ImageComparatorConstraintsInterface):
         size: int = avoidVector.size()
         for index in range(0, size):
             avoidRectangle: Rectangle = avoidVector.get(index)
-            self.logUtil.putF("Avoid Rectangle: " + str(avoidRectangle), self, "log")
+            self.logUtil.putF("Avoid Rectangle: " + java_str(avoidRectangle), self, "log")
 # from java.awt.Color import Color
 # from java.awt.Rectangle import Rectangle
 # from java.awt.image.BufferedImage import BufferedImage

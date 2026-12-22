@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -54,7 +55,7 @@ class CategoryPrivateTree:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-            self.logUtil.putF("Saving Category File: " + str(categoryInterface.getFilePath()), self, "save()")
+            self.logUtil.putF("Saving Category File: " + java_str(categoryInterface.getFilePath()), self, "save()")
         document: Document = CategoryComponent(categoryInterface).toXmlDoc()
         cryptFileWriter: CryptFileWriter = CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
         cryptFileWriter.write(categoryInterface.getFilePath(), document)
@@ -76,7 +77,7 @@ class CategoryPrivateTree:
             categoryFile: AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
             if categoryFile.delete():
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
-                    self.logUtil.putF("Removed: " + str(categoryInterface.getFilePath()), self, "delete(CategoryInterface)")
+                    self.logUtil.putF("Removed: " + java_str(categoryInterface.getFilePath()), self, "delete(CategoryInterface)")
         else:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 self.logUtil.putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")

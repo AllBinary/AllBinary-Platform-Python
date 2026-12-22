@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.category.CategoryPrivateTree import CategoryPrivateTree
@@ -66,7 +68,7 @@ class CategoryModifierTree(*java_bases(CategoryPrivateTree, CategoryModifierTree
                 self.logUtil.putF("Inserting", self, "insert()")
             if java_predicate(parentCategoryInterface, "isValid"):
                 parentCategoryInterface.addChild(newChildCategoryInterface)
-                directoryToBeCreatedAbPath: AbPath = AbPath(str(newChildCategoryInterface.getRootFilePath()) + str(newChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
+                directoryToBeCreatedAbPath: AbPath = AbPath((_js if (_js := str(newChildCategoryInterface.getRootFilePath())) is not None else "null") + (_js if (_js := str(newChildCategoryInterface.getPath())) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
                 self.directory.create(directoryToBeCreatedAbPath)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
                     self.logUtil.putF("Saving", self, "insert()")
@@ -92,7 +94,7 @@ class CategoryModifierTree(*java_bases(CategoryPrivateTree, CategoryModifierTree
         try:
             if java_predicate(parentCategoryInterface, "isValid"):
                 parentCategoryInterface.addChild(existingChildCategoryInterface)
-                directoryToBeDeletedAbPath: AbPath = AbPath(str(existingChildCategoryInterface.getRootFilePath()) + str(existingChildCategoryInterface.getPath()), StringUtil.getInstance().EMPTY_STRING)
+                directoryToBeDeletedAbPath: AbPath = AbPath((_js if (_js := str(existingChildCategoryInterface.getRootFilePath())) is not None else "null") + (_js if (_js := str(existingChildCategoryInterface.getPath())) is not None else "null"), StringUtil.getInstance().EMPTY_STRING)
                 self.delete(existingChildCategoryInterface)
                 parentCategoryInterface.removeChild(existingChildCategoryInterface)
                 self.save(parentCategoryInterface)

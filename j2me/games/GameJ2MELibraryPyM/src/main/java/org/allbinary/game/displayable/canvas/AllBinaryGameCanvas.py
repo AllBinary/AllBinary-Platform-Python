@@ -20,6 +20,8 @@ from java.lang.JavaMonitor import java_monitor, java_wait
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.canvas.RunnableCanvas import RunnableCanvas
@@ -252,7 +254,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         self.gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface
         self.init(gameLayerManager, buffered)
         self.highScoresFactoryInterface = highScoresFactoryInterface
-        if self.gameLayerManager.getGameInfo().getGameType() == self.gameTypeFactory.BOT or self.gameLayerManager.getGameInfo().getGameType() == self.gameTypeFactory.NONE:
+        if self.gameLayerManager.getGameInfo().getGameType() is self.gameTypeFactory.BOT or self.gameLayerManager.getGameInfo().getGameType() is self.gameTypeFactory.NONE:
             self.gameBehavior = DemoGameBehavior.getInstance()
             self.menuBehavior = BaseMenuBehavior.getInstance()
         else:
@@ -279,7 +281,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
             popupMenuRectangle: Rectangle = self.myFormUtil.getPopupMenuRectangle()
             basicPopupMenuPaintable: BasicPopupMenuPaintable = (self.getOpenMenuPaintable())
             basicPopupMenuPaintable.init(popupMenuRectangle)
-            if self.getPopupMenuInputProcessor() != NoMenuInputProcessor.getInstance():
+            if self.getPopupMenuInputProcessor() is not NoMenuInputProcessor.getInstance():
                 popupMenuInputProcessor: PopupMenuInputProcessor = (self.getPopupMenuInputProcessor())
                 popupMenuInputProcessor.init(popupMenuRectangle)
             self.myFontProcessor = MyFontProcessor.getInstance()
@@ -329,7 +331,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         formType: FormType = FormTypeFactory.getInstance().getFormType()
         rectangle: Rectangle = self.formUtil.createFormRectangle()
         self.menuForm.init(rectangle, formType)
-        if self.currentTouchInputFactory != NoButtonsTouchInputFactory.getInstance():
+        if self.currentTouchInputFactory is not NoButtonsTouchInputFactory.getInstance():
             self.touchButtonFactory.toggle(java_predicate(self, "isPaused"), self.currentTouchInputFactory.getList())
         self.myFontProcessor = self.updateMyFontProcessor
     
@@ -353,7 +355,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         from org.allbinary.game.configuration.feature.Features import Features
         from org.allbinary.graphics.Rectangle import Rectangle
         from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        if self.popupMenuInputProcessor == NoMenuInputProcessor.getInstance():
+        if self.popupMenuInputProcessor is NoMenuInputProcessor.getInstance():
             features: Features = Features.getInstance()
             popupMenuRectangle: Rectangle = self.myFormUtil.getPopupMenuRectangle()
             if features.isFeature(self.touchFeatureFactory.TOUCH_ENABLED):
@@ -400,7 +402,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         else:
             pass
         self.setMenuInputProcessor(self.getPopupMenuInputProcessor())
-        if scrollSelectionForm != ScrollSelectionFormNoneFactory.getInstance():
+        if scrollSelectionForm is not ScrollSelectionFormNoneFactory.getInstance():
             self.setFormPaintable(FormPaintable(scrollSelectionForm))
         else:
             pass
@@ -466,7 +468,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     def isPausable(self) -> bool:
         from org.allbinary.game.displayable.canvas.NullWaitGameRunnable import NullWaitGameRunnable
         from org.allbinary.graphics.opengles.CurrentDisplayableFactory import CurrentDisplayableFactory
-        if CurrentDisplayableFactory.getInstance().getUsedRunnable() == NullWaitGameRunnable.getInstance():
+        if CurrentDisplayableFactory.getInstance().getUsedRunnable() is NullWaitGameRunnable.getInstance():
             return True
         else:
             return False
@@ -491,11 +493,11 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     def toggleMenu(self) -> None:
         from org.allbinary.media.audio.SelectSound import SelectSound
         self.logUtil.putF(self.commonStrings.START, self, self.gameStrings.TOGGLE_MENU)
-        if self.getMenuPaintable() == self.getOpenMenuPaintable():
+        if self.getMenuPaintable() is self.getOpenMenuPaintable():
             self.pause()
             self.updateMenu()
             self.popupMenu()
-        elif self.getMenuPaintable() == self.getFormPaintable():
+        elif self.getMenuPaintable() is self.getFormPaintable():
             self.primaryPlayerQueue.add(SelectSound.getInstance())
             self.unPause()
     
@@ -661,7 +663,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     def updateCurrentTouchInputFactory(self, nextTouchInput: BaseTouchInput) -> None:
         from org.allbinary.input.motion.button.BaseTouchInput import BaseTouchInput
         from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        if nextTouchInput != self.currentTouchInputFactory:
+        if nextTouchInput is not self.currentTouchInputFactory:
             self.currentTouchInputFactory = nextTouchInput
             PreLogUtil.put(str(self.currentTouchInputFactory), self, self.gameInputStrings.UDPATE_CURRENT_TOUCH_INPUT_FACTORY)
             self.touchButtonFactory.toggle(java_predicate(self, "isPaused"), self.currentTouchInputFactory.getList())
@@ -709,7 +711,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         from org.allbinary.logic.system.os.OperatingSystemFactory import OperatingSystemFactory
         gameCommandsFactory: GameCommandsFactory = GameCommandsFactory.getInstance()
         myCommandsFactory: MyCommandsFactory = MyCommandsFactory.getInstance()
-        if DebugFactory.getInstance() != NoDebug.getInstance():
+        if DebugFactory.getInstance() is not NoDebug.getInstance():
             self.addCommand(gameCommandsFactory.START_TRACE)
         self.addCommand(gameCommandsFactory.RESTART_COMMAND)
         self.addCommand(myCommandsFactory.PAUSE_COMMAND)
@@ -840,12 +842,12 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         from org.allbinary.game.GameAdState import GameAdState
         gameAdState: GameAdState = self.gameAdStateFactory.getCurrentInstance()
         gameAdState.processAdState(self.gameState, self.gameLayerManager.getGameInfo().getGameType())
-        if self.gameState != self.gameStateFactory.PLAYING_GAME_STATE:
+        if self.gameState is not self.gameStateFactory.PLAYING_GAME_STATE:
             gameAdState.processPageAdState()
     
 
     def updateGameKeyEventProcessor(self) -> None:
-        if self.getGameState() != self.gameStateFactory.PLAYING_GAME_STATE or self.isCheating:
+        if self.getGameState() is not self.gameStateFactory.PLAYING_GAME_STATE or self.isCheating:
             pass
         else:
             pass
@@ -862,7 +864,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     def removeAllGameKeyInputListeners2(self) -> None:
         from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
         self.logUtil.putF("Remove PlayerInput Listeners", self, "removeAllGameKeyInputListeners")
-        for index in range(self.localPlayerGameInputList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := self.localPlayerGameInputList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             playerGameInput: PlayerGameInput = self.localPlayerGameInputList.get(index)
             self.removeKeyInputListener(playerGameInput)
             playerGameInput.removeNonAIInputGameKeyEvents()
@@ -881,7 +883,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     # throws Exception
     def updateEndGameProcessor2(self) -> None:
         from org.allbinary.canvas.Processor import Processor
-        if self.getGameState() == self.gameStateFactory.SHOW_END_RESULT_GAME_STATE or self.getGameState() == self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE:
+        if self.getGameState() is self.gameStateFactory.SHOW_END_RESULT_GAME_STATE or self.getGameState() is self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE:
             self.setEndGameProcessor(self.realEndGameProcessor)
         else:
             self.setEndGameProcessor(Processor.getInstance())
@@ -967,7 +969,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
             else:
                 progressCanvas.end()
             self.setInitialized(True)
-        if self.getCustomCommandListener() == NullCommandListener.NULL_COMMAND_LISTENER:
+        if self.getCustomCommandListener() is NullCommandListener.NULL_COMMAND_LISTENER:
             self.logUtil.putF("Show Game Paintable in DemoCanvas Thread", self, self.BUILD_GAME)
             self.gameCanvasStartListener.showGamePaintable()
         else:
@@ -982,7 +984,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         from org.allbinary.logic.string.StringMaker import StringMaker
         PreLogUtil.put(str(StringMaker().append(self.gameInputStrings.ENABLE_PLAYER_GAME_INPUTS).appendint(self.localPlayerGameInputList.size())), self, self.BUILD_GAME)
         playerGameInput: PlayerGameInput = None
-        for index in range(self.localPlayerGameInputList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := self.localPlayerGameInputList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             playerGameInput = self.localPlayerGameInputList.get(index)
             PreLogUtil.put(str(StringMaker().append(self.gameInputStrings.ENABLE_PLAYER_GAME_INPUT).append(str(playerGameInput))), self, self.BUILD_GAME)
             playerGameInput.removeNonAIInputGameKeyEvents()
@@ -1007,7 +1009,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         hashtable: ABHashtable[object, object] = self.getLoadStateHashtable()
         if hashtable is not None and hashtable.size() > 0:
             levelAsString: str = hashtable.get(GameInfo.LEVEL_NAME)
-            level: int = int(str(levelAsString))
+            level: int = int(int(levelAsString))
             gameInfo: GameInfo = self.gameLayerManager.getGameInfo()
             gameInfo.setCurrentLevel(level)
     
@@ -1033,7 +1035,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         from org.allbinary.util.ABHashtable import ABHashtable
         hashtable: ABHashtable[object, object] = self.stdUtil.createHashtable()
         level: int = self.gameLayerManager.getGameInfo().getCurrentLevel()
-        hashtable.put(str(GameInfo.LEVEL_NAME), str(level))
+        hashtable.put(GameInfo.LEVEL_NAME, java_str(level))
         self.logUtil.putF(str(StringMaker().append("End: ").append(self.stringUtil.toString(hashtable))), self, "getCurrentStateHashtable")
         return hashtable
     
@@ -1192,11 +1194,11 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
             progressCanvas.addNormalPortion(50, "Game Thread")
             self.setCurrentThread()
             self.setRunning(True)
-            if self.getCustomCommandListener() == NullCommandListener.NULL_COMMAND_LISTENER:
+            if self.getCustomCommandListener() is NullCommandListener.NULL_COMMAND_LISTENER:
                 time.sleep((self.YIELD_SLEEP) / 1000)
             self.shouldWait()
             self.threadInit()
-            if self.getCustomCommandListener() == NullCommandListener.NULL_COMMAND_LISTENER:
+            if self.getCustomCommandListener() is NullCommandListener.NULL_COMMAND_LISTENER:
                 time.sleep((self.YIELD_SLEEP) / 1000)
             self.open()
             gameAdState: GameAdState = self.gameAdStateFactory.getCurrentInstance()
@@ -1257,7 +1259,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
                 pass
             else:
                 if features.isDefault(self.openGLFeatureFactory.OPENGL) or SWTUtil.isSWT:
-                    if self.gameLayerManager.getGameInfo().getGameType() != self.gameTypeFactory.BOT:
+                    if self.gameLayerManager.getGameInfo().getGameType() is not self.gameTypeFactory.BOT:
                         currentDisplayableFactory: CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
                         currentDisplayableFactory.clearRunnable()
                     self.end()
@@ -1289,7 +1291,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
         gameAdState.notPlayingAdState()
     
 
-    def createHighScore(self, score: int) -> HighScore:
+    def createHighScore(self, score: long) -> HighScore:
         from org.allbinary.game.GameInfo import GameInfo
         from org.allbinary.game.PlayerTypesFactory import PlayerTypesFactory
         from org.allbinary.game.score.HighScore import HighScore
@@ -1298,13 +1300,13 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     
 
     # throws Exception
-    def setHighScore(self, abeClientInformation: AbeClientInformationInterface, name: str, score: int, autoSubmit: bool, isLast: bool) -> None:
+    def setHighScore(self, abeClientInformation: AbeClientInformationInterface, name: str, score: long, autoSubmit: bool, isLast: bool) -> None:
         from org.allbinary.logic.system.security.licensing.AbeClientInformationInterface import AbeClientInformationInterface
         self.gameBehavior.setHighScore(abeClientInformation, self, name, score, autoSubmit, isLast)
     
 
     # throws Exception
-    def setHighScore2(self, abeClientInformation: AbeClientInformationInterface, name: str, score: int, autoSubmit: bool, isLast: bool) -> None:
+    def setHighScore2(self, abeClientInformation: AbeClientInformationInterface, name: str, score: long, autoSubmit: bool, isLast: bool) -> None:
         from org.allbinary.game.displayable.canvas.SaveHighScoreRunnable import SaveHighScoreRunnable
         from org.allbinary.game.commands.GameCommandsFactory import GameCommandsFactory
         from org.allbinary.game.score.HighScore import HighScore
@@ -1403,7 +1405,7 @@ class AllBinaryGameCanvas(*java_bases(RunnableCanvas, AllBinaryGameCanvasInterfa
     def clearPlayerGameInputList(self) -> None:
         from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
         playerGameInput: PlayerGameInput = None
-        for index in range(self.localPlayerGameInputList.size() - 1, 0 - 1, -1):
+        for index in range((_jw if (_jw := self.localPlayerGameInputList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
             playerGameInput = self.localPlayerGameInputList.get(index)
             self.gameKeyEventHandler.removeListener(playerGameInput)
         self.localPlayerGameInputList.clear()

@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class SearchParams:
@@ -47,13 +49,13 @@ class SearchParams:
         self.setEndPage(page)
         self.setSortBy(request.getParameter(SearchData.SORTBY))
         index: int = 0
-        columnName: str = request.getParameter(str(SearchData.COLUMNNAME) + "[0]")
-        columnValue: str = request.getParameter(str(SearchData.COLUMNVALUE) + "[0]")
+        columnName: str = request.getParameter((SearchData.COLUMNNAME if SearchData.COLUMNNAME is not None else "null") + "[0]")
+        columnValue: str = request.getParameter((SearchData.COLUMNVALUE if SearchData.COLUMNVALUE is not None else "null") + "[0]")
         while columnName is not None:
             self.add(columnName, columnValue)
-            index += 1
-            columnName = request.getParameter(str(SearchData.COLUMNNAME) + "[" + str(index) + "]")
-            columnValue = request.getParameter(str(SearchData.COLUMNVALUE) + "[" + str(index) + "]")
+            index = index + 1 if index != 2147483647 else -2147483648
+            columnName = request.getParameter((SearchData.COLUMNNAME if SearchData.COLUMNNAME is not None else "null") + "[" + str(index) + "]")
+            columnValue = request.getParameter((SearchData.COLUMNVALUE if SearchData.COLUMNVALUE is not None else "null") + "[" + str(index) + "]")
     
 
     def add(self, column: str, value: str) -> None:

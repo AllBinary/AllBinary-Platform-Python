@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.ClassLoader import ClassLoader
 from java.lang.JavaRuntimeStatic import lazy_static
@@ -50,14 +52,14 @@ class AbeFactory:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            return self.getClass(abeClientInformation, className).newInstance()
+            return self.getClass(abeClientInformation, className)()
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
+                self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getInstance(classname)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getInstance(classname)", e)
+                self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getInstance(classname)", e)
             return None
     
 
@@ -139,11 +141,11 @@ class AbeFactory:
                 return c
         except LicensingException as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getClass(className)", e)
+                self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getClass(className)", e)
             raise e
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure for: " + className, self, "getClass(className)", e)
+                self.logUtil.put("Failure for: " + (className if className is not None else "null"), self, "getClass(className)", e)
             return None
 # from java.lang.reflect.Constructor import Constructor
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

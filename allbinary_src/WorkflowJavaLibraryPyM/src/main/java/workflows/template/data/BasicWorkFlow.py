@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.logic.control.workflow.WorkFlowInterface import WorkFlowInterface
 
 
@@ -41,7 +43,7 @@ class BasicWorkFlow(WorkFlowInterface):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         __class__._init_fields(self)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().WORKFLOW):
-            self.logUtil.putF("Properties: " + str(propertiesHashMap), self, "BasicWorkFlow()")
+            self.logUtil.putF("Properties: " + (_js if (_js := str(propertiesHashMap)) is not None else "null"), self, "BasicWorkFlow()")
         self.propertiesHashMap = propertiesHashMap
         self.pageContext = pageContext
         self.validationDomNodeInterface = TransformFactory.getInstance().getInstance(self.abeClientInformation, propertiesHashMap, pageContext)
@@ -70,10 +72,10 @@ class BasicWorkFlow(WorkFlowInterface):
             self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.PROCESS)
         if java_predicate(self.validationDomNodeInterface, "isValid"):
             self.pageContext.getOut().print_(self.validationDomNodeInterface.view())
-            return str(TagSupport.EVAL_BODY_INCLUDE)
+            return int(TagSupport.EVAL_BODY_INCLUDE)
         else:
             self.pageContext.getOut().print_(self.validationDomNodeInterface.validationInfo())
-            return str(TagSupport.SKIP_BODY)
+            return int(TagSupport.SKIP_BODY)
 # from java.util.HashMap import HashMap
 # from javax.servlet.jsp.PageContext import PageContext
 # from javax.servlet.jsp.tagext.TagSupport import TagSupport

@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_equals
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 #This is a very fast and simple resizable list.
@@ -33,16 +35,16 @@ class BasicArrayList:
             stringBuffer.append(BasicArrayList.SIZE)
             stringBuffer.appendint(self.currentIndex)
             raise IndexError(str(stringBuffer))
-        self.ensureCapacity(self.currentIndex + 1)
-        __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, index, self.objectArray, index + 1, self.currentIndex - index)
+        self.ensureCapacity((_jw if (_jw := self.currentIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, index, self.objectArray, (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := self.currentIndex - index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         self.objectArray[index] = element
-        self.currentIndex += 1
+        self.currentIndex = self.currentIndex + 1 if self.currentIndex != 2147483647 else -2147483648
     
 
     def add(self, anyType: object) -> bool:
         from jsinterop.annotations.JsMethod import JsMethod
-        self.ensureCapacity(self.currentIndex + 1)
-        self.objectArray[((setattr(self, "currentIndex", self.currentIndex + 1) or self.currentIndex) - 1)] = anyType
+        self.ensureCapacity((_jw if (_jw := self.currentIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.objectArray[(setattr(self, "currentIndex", _jo1 + 1 if (_jo1 := self.currentIndex) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = anyType
         return True
     
 
@@ -58,10 +60,10 @@ class BasicArrayList:
             stringBuffer.appendint(self.currentIndex)
             raise IndexError(str(stringBuffer))
         oldValue: object = self.objectArray[index]
-        numMoved: int = self.currentIndex - index - 1
+        numMoved: int = (_jw if (_jw := self.currentIndex - index - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if numMoved > 0:
-            __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, index + 1, self.objectArray, index, numMoved)
-        self.objectArray[(setattr(self, "currentIndex", self.currentIndex - 1) or self.currentIndex)] = None
+            __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.objectArray, index, numMoved)
+        self.objectArray[(setattr(self, "currentIndex", (_jv1 := self.currentIndex - 1 if self.currentIndex > -1073741823 else (self.currentIndex - 1 if self.currentIndex != -2147483648 else 2147483647))) or _jv1)] = None
         return oldValue
     
 
@@ -70,18 +72,18 @@ class BasicArrayList:
         if anyType is None:
             for index in range(0, self.currentIndex):
                 if self.objectArray[index] is None:
-                    numMoved: int = self.currentIndex - index - 1
+                    numMoved: int = (_jw if (_jw := self.currentIndex - index - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if numMoved > 0:
-                        __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, index + 1, self.objectArray, index, numMoved)
-                    self.objectArray[(setattr(self, "currentIndex", self.currentIndex - 1) or self.currentIndex)] = None
+                        __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.objectArray, index, numMoved)
+                    self.objectArray[(setattr(self, "currentIndex", (_jv1 := self.currentIndex - 1 if self.currentIndex > -1073741823 else (self.currentIndex - 1 if self.currentIndex != -2147483648 else 2147483647))) or _jv1)] = None
                     return True
         else:
             for index in range(0, self.currentIndex):
-                if anyType == self.objectArray[index] or java_equals(anyType, self.objectArray[index]):
-                    numMoved: int = self.currentIndex - index - 1
+                if anyType is self.objectArray[index] or java_equals(anyType, self.objectArray[index]):
+                    numMoved: int = (_jw if (_jw := self.currentIndex - index - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if numMoved > 0:
-                        __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, index + 1, self.objectArray, index, numMoved)
-                    self.objectArray[(setattr(self, "currentIndex", self.currentIndex - 1) or self.currentIndex)] = None
+                        __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.objectArray, index, numMoved)
+                    self.objectArray[(setattr(self, "currentIndex", (_jv1 := self.currentIndex - 1 if self.currentIndex > -1073741823 else (self.currentIndex - 1 if self.currentIndex != -2147483648 else 2147483647))) or _jv1)] = None
                     return True
         return False
     
@@ -100,10 +102,10 @@ class BasicArrayList:
 
     def addAll2(self, list_: BasicArrayList) -> bool:
         from jsinterop.annotations.JsMethod import JsMethod
-        self.ensureCapacity(self.currentIndex + list_.currentIndex)
+        self.ensureCapacity((_jw if (_jw := self.currentIndex + list_.currentIndex) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         listSize: int = list_.currentIndex
         for index in range(0, listSize):
-            self.objectArray[((setattr(self, "currentIndex", self.currentIndex + 1) or self.currentIndex) - 1)] = list_.objectArray[index]
+            self.objectArray[(setattr(self, "currentIndex", _jo1 + 1 if (_jo1 := self.currentIndex) < 1073741823 else (_jo1 + 1 if _jo1 != 2147483647 else -2147483648)) or _jo1)] = list_.objectArray[index]
         return True
     
 
@@ -116,9 +118,9 @@ class BasicArrayList:
     def addAll(self, newObjectArray: list[object]) -> bool:
         from jsinterop.annotations.JsMethod import JsMethod
         numSize: int = len(newObjectArray)
-        self.ensureCapacity(self.currentIndex + numSize)
+        self.ensureCapacity((_jw if (_jw := self.currentIndex + numSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         __import__("java.lang.System", fromlist=["System"]).System.arraycopy(newObjectArray, 0, self.objectArray, self.currentIndex, numSize)
-        self.currentIndex += numSize
+        self.currentIndex = (_jw if (_jw := self.currentIndex + numSize) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         return numSize != 0
     
 
@@ -126,7 +128,7 @@ class BasicArrayList:
         from jsinterop.annotations.JsMethod import JsMethod
         oldCapacity: int = len(self.objectArray)
         if minSize > oldCapacity:
-            newCapacity: int = (int((oldCapacity * 3)) >> (int(1) & 31)) + 1
+            newCapacity: int = (_jw if (_jw := (int(((_jw if (_jw := oldCapacity * 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) >> (int(1) & 31)) + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if newCapacity < minSize:
                 newCapacity = minSize
             self.objectArray = self.arrayUtil.copyOf(self.objectArray, newCapacity)
@@ -155,11 +157,11 @@ class BasicArrayList:
     def lastIndexOf(self, anyType: object) -> int:
         from jsinterop.annotations.JsMethod import JsMethod
         if anyType is None:
-            for i in range(self.currentIndex - 1, 0 - 1, -1):
+            for i in range((_jw if (_jw := self.currentIndex - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 if self.objectArray[i] is None:
                     return i
         else:
-            for i in range(self.currentIndex - 1, 0 - 1, -1):
+            for i in range((_jw if (_jw := self.currentIndex - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0 - 1, -1):
                 if java_equals(anyType, self.objectArray[i]):
                     return i
         return -1

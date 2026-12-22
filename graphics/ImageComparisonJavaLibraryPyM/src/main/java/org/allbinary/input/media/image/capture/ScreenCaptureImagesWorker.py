@@ -18,6 +18,7 @@ from __future__ import annotations
 from java.lang.JavaThread import JavaThread
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -88,11 +89,11 @@ class ScreenCaptureImagesWorker(*java_bases(BasicEventHandler, CaptureWorkerInte
                 timeHelper.setStartTimeTNT()
                 bufferedImage: BufferedImage = self.screenScavangerRobot.getScreenAsBufferedImages()[0]
                 frame: int = int(ScreenCaptureImagesWorker.index)
-                ScreenCaptureImagesWorker.index += 1
+                ScreenCaptureImagesWorker.index = ScreenCaptureImagesWorker.index + 1 if ScreenCaptureImagesWorker.index != 9223372036854775807 else -9223372036854775808
                 CapturedBufferedImagesCacheSingleton.getInstance().add(BufferedImageFrameCacheable(bufferedImage, frame))
                 capturedImageEvent: CapturedImageWorkerResultsEvent = CapturedImageWorkerResultsEvent(self, frame, bufferedImage)
                 self.fireEvent(capturedImageEvent)
-                self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().ELAPSED) is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
                 self.setRunning(False)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:

@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -58,7 +60,7 @@ class FileItemUtil:
             inputStream = fileItem.openStream()
             outputStream = ByteArrayOutputStream()
             if java_predicate(fileItem, "isFormField"):
-                self.logUtil.putF("FileItemStream FieldName: " + str(fileItem.getFieldName()), self, "write()")
+                self.logUtil.putF("FileItemStream FieldName: " + (_js if (_js := fileItem.getFieldName()) is not None else "null"), self, "write()")
             else:
                 stringBuffer: StringMaker = StringMaker()
                 stringBuffer.append("Uploaded File FieldName: ")

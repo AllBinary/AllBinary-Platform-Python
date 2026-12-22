@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaThread import JavaThread
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import sys
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
@@ -628,7 +630,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
         from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
         from org.w3c.dom.Document import Document
         try:
-            self.logUtil.putF("Reading: " + str(files), self, "onFiles")
+            self.logUtil.putF("Reading: " + java_str(files), self, "onFiles")
             for index in range(0, len(files)):
                 document: Document = DomHelper.getInstance().createDocument(files[index])
                 workAreaJPanel: WorkAreaJPanel = WorkAreaJPanel(WorkAreaDom(document), self.getSize())
@@ -669,10 +671,10 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
         from org.w3c.dom.Document import Document
         try:
             workAreaJPanel: WorkAreaJPanelInterface = self.jTabbedPane.getSelectedComponent()
-            file: File = File(MyFrame.SAVE_PATH + "/" + workAreaJPanel.getName() + self.JAVAEXTENSION)
+            file: File = File((MyFrame.SAVE_PATH if MyFrame.SAVE_PATH is not None else "null") + "/" + (_js if (_js := workAreaJPanel.getName()) is not None else "null") + (self.JAVAEXTENSION if self.JAVAEXTENSION is not None else "null"))
             document: Document = workAreaJPanel.toDocument()
-            self.logUtil.putF("Export: " + DomHelper.getInstance().toString(document), self, "exportJMenuItem1ActionPerformed")
-            self.xslHelper.export(file, str(MyFrame.TEMPLATE_EXPORT_PATH) + "/" + self.JAVA_TEMPLATE, document)
+            self.logUtil.putF("Export: " + (_js if (_js := DomHelper.getInstance().toString(document)) is not None else "null"), self, "exportJMenuItem1ActionPerformed")
+            self.xslHelper.export(file, (MyFrame.TEMPLATE_EXPORT_PATH if MyFrame.TEMPLATE_EXPORT_PATH is not None else "null") + "/" + (self.JAVA_TEMPLATE if self.JAVA_TEMPLATE is not None else "null"), document)
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
                 self.guiLog.put(self.commonStrings.EXCEPTION, self, "export", e)
@@ -685,7 +687,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
         from org.allbinary.log.LOGGING import LOGGING
         try:
             workAreaJPanel: WorkAreaJPanelInterface = self.jTabbedPane.getSelectedComponent()
-            DomHelper.getInstance().save(File(MyFrame.SAVE_PATH + "/" + workAreaJPanel.getName() + self.SAVEEXTENSION), workAreaJPanel.toDocument())
+            DomHelper.getInstance().save(File((MyFrame.SAVE_PATH if MyFrame.SAVE_PATH is not None else "null") + "/" + (_js if (_js := workAreaJPanel.getName()) is not None else "null") + (self.SAVEEXTENSION if self.SAVEEXTENSION is not None else "null")), workAreaJPanel.toDocument())
         except Exception as e:
             if LOGGING.contains(LOGGING.MENUEVENT):
                 self.guiLog.put(self.commonStrings.EXCEPTION, self, self.commonStrings.SAVE, e)
@@ -694,8 +696,8 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
     # throws Exception
     def onHashMap(self, hashMap: HashMap) -> None:
         from java.util.HashMap import HashMap
-        angleIncrementInteger: int = hashMap.get(str(0))
-        totalRotationInteger: int = hashMap.get(str(1))
+        angleIncrementInteger: int = hashMap.get((0))
+        totalRotationInteger: int = hashMap.get((1))
         self.getSelectedWorkArea().autoRotate(int(angleIncrementInteger), int(totalRotationInteger))
     
 
@@ -720,7 +722,7 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
         from org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface import WorkAreaJPanelInterface
         from org.allbinary.log.LOGGING import LOGGING
         try:
-            MyFrame.numberOfWorkAreas += 1
+            MyFrame.numberOfWorkAreas = MyFrame.numberOfWorkAreas + 1 if MyFrame.numberOfWorkAreas != 2147483647 else -2147483648
             if MyFrame.numberOfWorkAreas == MyFrame.MAXWORKAREAS:
                 raise Exception()
             self.jTabbedPane.addTab(newCanvasInterface.getName(), newCanvasInterface)
@@ -804,12 +806,12 @@ class MyFrame(*java_bases(JFrame, FileJDialogListenerInterface, HashMapJDialogLi
 
 
 def _MyFrame_SAVE_PATH() -> object:
-    return str(MyFrame.PATH) + "/save"
+    return (MyFrame.PATH if MyFrame.PATH is not None else "null") + "/save"
 
 lazy_static(MyFrame, "SAVE_PATH", _MyFrame_SAVE_PATH)
 
 def _MyFrame_TEMPLATE_EXPORT_PATH() -> object:
-    return str(MyFrame.PATH) + "/templates/export"
+    return (MyFrame.PATH if MyFrame.PATH is not None else "null") + "/templates/export"
 
 lazy_static(MyFrame, "TEMPLATE_EXPORT_PATH", _MyFrame_TEMPLATE_EXPORT_PATH)
 

@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -64,10 +66,10 @@ class AbPathUtilOld:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if len(filePath) < AbPathUtilOld.MIN:
             raise Exception("Could not be a file path since its less that 4 characters")
-        beginIndex: int = len(filePath) - AbPathUtilOld.MIN
-        extension: str = filePath[beginIndex + 1:]
+        beginIndex: int = (_jw if (_jw := len(filePath) - AbPathUtilOld.MIN) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        extension: str = java_substring(filePath, (_jw if (_jw := beginIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("FileExtension: " + extension, self, "getExtension()")
+            self.logUtil.putF("FileExtension: " + (extension if extension is not None else "null"), self, "getExtension()")
         return extension
 
     def getExtension(self, *args):
@@ -103,10 +105,10 @@ class AbPathUtilOld:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if len(filePath) < AbPathUtilOld.MIN:
             raise Exception("Could not be a file path since its less that 4 characters")
-        endIndex: int = len(filePath) - AbPathUtilOld.MIN
-        pathWithoutExtension: str = filePath[0:endIndex]
+        endIndex: int = (_jw if (_jw := len(filePath) - AbPathUtilOld.MIN) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        pathWithoutExtension: str = java_substring(filePath, 0, endIndex)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("FileWithoutExtension: " + pathWithoutExtension, self, "getWithoutExtension()")
+            self.logUtil.putF("FileWithoutExtension: " + (pathWithoutExtension if pathWithoutExtension is not None else "null"), self, "getWithoutExtension()")
         return pathWithoutExtension
 
     def getWithoutExtension(self, *args):
@@ -139,7 +141,7 @@ class AbPathUtilOld:
         from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         if StringValidationUtil.getInstance().isEmpty(path):
             return False
-        if path[len(path) - 1] == self.abPathData.SEPARATORCHAR:
+        if path[(_jw if (_jw := len(path) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == self.abPathData.SEPARATORCHAR:
             return True
         else:
             return False
@@ -147,13 +149,13 @@ class AbPathUtilOld:
 
     def adjustStart(self, path: str) -> str:
         if not (self.isValidStart(path)):
-            path = str(self.abPathData.SEPARATOR) + path
+            path = (self.abPathData.SEPARATOR if self.abPathData.SEPARATOR is not None else "null") + (path if path is not None else "null")
         return path
     
 
     def adjustEnd(self, path: str) -> str:
         if not (self.isValidEnd(path)):
-            path = path + str(self.abPathData.SEPARATOR)
+            path = (path if path is not None else "null") + (self.abPathData.SEPARATOR if self.abPathData.SEPARATOR is not None else "null")
         return path
     
 
@@ -176,11 +178,11 @@ class AbPathUtilOld:
             endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
         if endIndex < 0:
             return categoryPath
-        if len(categoryPath) == endIndex + 1:
-            categoryName: str = categoryPath[0:endIndex]
+        if len(categoryPath) == (_jw if (_jw := endIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+            categoryName: str = java_substring(categoryPath, 0, endIndex)
             return self.getNameFromPath(categoryName)
         else:
-            categoryName: str = categoryPath[endIndex + 1:]
+            categoryName: str = java_substring(categoryPath, (_jw if (_jw := endIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             return categoryName
     
 
@@ -197,10 +199,10 @@ class AbPathUtilOld:
             endIndex = categoryPath.rfind(self.filePathData.SEPARATORCHAR)
         if endIndex < 0:
             return AbPath.createAbPath()
-        if len(categoryPath) == endIndex + 1:
-            return self.removeNameFromPath(categoryPath[0:endIndex - 1])
+        if len(categoryPath) == (_jw if (_jw := endIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
+            return self.removeNameFromPath(java_substring(categoryPath, 0, (_jw if (_jw := endIndex - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         else:
-            categoryName: str = categoryPath[0:endIndex]
+            categoryName: str = java_substring(categoryPath, 0, endIndex)
             return AbPath(categoryName, StringUtil.getInstance().EMPTY_STRING)
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.io.file.FilePathData import FilePathData

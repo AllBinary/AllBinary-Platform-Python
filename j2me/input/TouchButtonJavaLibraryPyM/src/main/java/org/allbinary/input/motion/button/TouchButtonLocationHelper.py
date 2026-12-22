@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import math
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class TouchButtonLocationHelper:
@@ -36,8 +38,8 @@ class TouchButtonLocationHelper:
         __class__._init_fields(self)
         buttonSize: int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE
         displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.totalColumns = int(math.floor(float(displayInfo.getLastWidth()) / float(buttonSize) + 0.5))
-        self.totalRows = int(math.floor(float(displayInfo.getLastHeight()) / float(buttonSize) + 0.5))
+        self.totalColumns = java_round(java_fdiv(float(displayInfo.getLastWidth()), float(buttonSize)), 32)
+        self.totalRows = java_round(java_fdiv(float(displayInfo.getLastHeight()), float(buttonSize)), 32)
         self.columnsRemainder = displayInfo.getLastWidth() % buttonSize
         self.columnsRemainderHalf = (int(self.columnsRemainder) >> (int(1) & 31))
         self.rowsRemainder = displayInfo.getLastHeight() % buttonSize

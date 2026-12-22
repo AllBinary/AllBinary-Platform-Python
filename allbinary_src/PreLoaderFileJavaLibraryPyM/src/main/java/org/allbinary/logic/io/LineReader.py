@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class LineReader:
@@ -39,9 +41,9 @@ class LineReader:
             self.fileName = fileName
             self.idFile = AbFileInputStream(fileName)
             self.idFile.read(bytes)
-            self.string = bytes(bytes).decode()
+            self.string = java_new_string(bytes)
         except Exception as e:
-            self.logUtil.put("File: " + fileName, self, "LineReader", e)
+            self.logUtil.put("File: " + (fileName if fileName is not None else "null"), self, "LineReader", e)
             if True:
                 pass
     
@@ -67,8 +69,8 @@ class LineReader:
             nextIndex: int = self.string.find(CommonSeps.getInstance().NEW_LINE, self.index)
             if nextIndex == -1:
                 raise Exception("next() should have been called first")
-            temp: str = self.string[self.index:nextIndex]
-            self.index = nextIndex + 1
+            temp: str = java_substring(self.string, self.index, nextIndex)
+            self.index = (_jw if (_jw := nextIndex + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             return temp
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, "next", e)

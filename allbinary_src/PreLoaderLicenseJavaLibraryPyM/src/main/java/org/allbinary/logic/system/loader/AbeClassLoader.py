@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.ClassLoader import ClassLoader
 from java.lang.JavaRuntimeStatic import lazy_static
@@ -41,7 +42,7 @@ class AbeClassLoader(ClassLoader):
         self.logUtil: LogUtil = LogUtil.getInstance()
         self.abCryptUtil: AbCryptUtil = AbCryptUtil.getInstance()
         self.LOAD_CLASS: str = "loadClass"
-        self.ENCRYPTED_EXTENSION: str = str(AbPathData.getInstance().EXTENSION_SEP) + "abc"
+        self.ENCRYPTED_EXTENSION: str = java_str(AbPathData.getInstance().EXTENSION_SEP) + "abc"
         if "key" not in vars(self): self.key: str = None
     
 
@@ -51,7 +52,7 @@ class AbeClassLoader(ClassLoader):
         super().__init__(parent)
         __class__._init_fields(self)
         self.key = key
-        AbeClassLoader.PATH = str(URLGLOBALS.getWebappPath()) + "WEB-INF/classes/"
+        AbeClassLoader.PATH = (_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + "WEB-INF/classes/"
     
 
     def findLoadedClass1(self, name: str) -> type:
@@ -88,26 +89,26 @@ class AbeClassLoader(ClassLoader):
                     if normalClass is not None:
                         return normalClass
                 except ImportError as e:
-                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS, e))
+                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " + (name if name is not None else "null") + "\nwith: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS, e))
                 except Exception as e:
-                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS, e))
+                    logBuffer.add(LogFactory.getInstance("Failed to Load Class: " + (name if name is not None else "null") + "\nwith: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS, e))
                 except RuntimeError as e:
-                    logBuffer.add(LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS))
+                    logBuffer.add(LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class: " + (name if name is not None else "null") + "\nwith: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS))
                 classBytes: list[int] = self.loadClassBytesFromFile(name)
                 if classBytes is None:
-                    raise ImportError("My Bytes not loaded for: " + name + "\nwith: " + "loadClassBytes")
+                    raise ImportError("My Bytes not loaded for: " + (name if name is not None else "null") + "\nwith: " + "loadClassBytes")
                 myClass = self.defineClass(name, classBytes, 0, len(classBytes))
                 if myClass is None:
-                    raise ImportError("My Class Not Defineable for: " + name + "\nwith: " + "loadClassBytes")
+                    raise ImportError("My Class Not Defineable for: " + (name if name is not None else "null") + "\nwith: " + "loadClassBytes")
                 AbeClassLoader.classes.put(name, myClass)
             else:
-                logBuffer.add(LogFactory.getInstanceF("Already Loaded: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS))
+                logBuffer.add(LogFactory.getInstanceF("Already Loaded: " + (name if name is not None else "null") + "\nwith: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS))
             self.resolveClass(myClass)
             return myClass
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
                 logBuffer.logAll()
-                self.logUtil.put("Failure loading: " + name + "\nwith: " + loadedWith, self, self.LOAD_CLASS, e)
+                self.logUtil.put("Failure loading: " + (name if name is not None else "null") + "\nwith: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS, e)
             return None
 
     def loadClass(self, *args):
@@ -126,22 +127,22 @@ class AbeClassLoader(ClassLoader):
         in_: FileInputStream = None
         cname: str = StringUtil.getInstance().EMPTY_STRING
         try:
-            cname = str(AbeClassLoader.PATH) + name.replace('.', AbPathData.getInstance().SEPARATORCHAR) + self.ENCRYPTED_EXTENSION
+            cname = (AbeClassLoader.PATH if AbeClassLoader.PATH is not None else "null") + (_js if (_js := name.replace('.', AbPathData.getInstance().SEPARATORCHAR)) is not None else "null") + (self.ENCRYPTED_EXTENSION if self.ENCRYPTED_EXTENSION is not None else "null")
             in_ = FileInputStream(cname)
             decrypted: list[int] = self.abCryptUtil.decrypt(in_, self.key)
             return decrypted
         except OSError as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("(Before LogBuffer Output) Failure loading Encrypted: " + name + " File: " + cname, "AbeClassLoader", "loadClassBytes", e)
+                self.logUtil.put("(Before LogBuffer Output) Failure loading Encrypted: " + (name if name is not None else "null") + " File: " + (cname if cname is not None else "null"), "AbeClassLoader", "loadClassBytes", e)
             StreamUtil.getInstance().close(in_)
         except Exception as e:
             loadedWith: str = "loadClassBytes"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("(Before LogBuffer Output) Failed to Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, self, "loadClassBytes", e)
+                self.logUtil.put("(Before LogBuffer Output) Failed to Loaded Class: " + (name if name is not None else "null") + " File: " + (cname if cname is not None else "null") + "\nwith: " + (loadedWith if loadedWith is not None else "null"), self, "loadClassBytes", e)
         except RuntimeError as e:
             loadedWith: str = "loadClassBytes"
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + name + " File: " + cname + "\nwith: " + loadedWith, self, "loadClassBytes")
+                self.logUtil.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + (name if name is not None else "null") + " File: " + (cname if cname is not None else "null") + "\nwith: " + (loadedWith if loadedWith is not None else "null"), self, "loadClassBytes")
         return None
     
 
@@ -164,29 +165,29 @@ class AbeClassLoader(ClassLoader):
                         return normalClass
                 except ImportError as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
-                        self.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
+                        self.logUtil.putF("Failed Loaded Class: " + (name if name is not None else "null") + " with: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS)
                 except Exception as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
-                        self.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
+                        self.logUtil.putF("Failed Loaded Class: " + (name if name is not None else "null") + " with: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS)
                 except RuntimeError as e:
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
-                        self.logUtil.putF("Failed Loaded Class: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
+                        self.logUtil.putF("Failed Loaded Class: " + (name if name is not None else "null") + " with: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS)
                 loadedWith = "loadClassBytes"
                 classBytes: list[int] = self.loadClassBytesFromFile(name)
                 if classBytes is None:
-                    raise ImportError("Bytes not loaded for: " + name)
+                    raise ImportError("Bytes not loaded for: " + (name if name is not None else "null"))
                 myClass = self.defineClass(name, classBytes, 0, len(classBytes))
                 if myClass is None:
-                    raise ImportError("Class Not Defineable for: " + name)
+                    raise ImportError("Class Not Defineable for: " + (name if name is not None else "null"))
                 AbeClassLoader.classes.put(name, myClass)
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER):
-                    self.logUtil.putF("Already Loaded: " + name + " with: " + loadedWith, self, self.LOAD_CLASS)
+                    self.logUtil.putF("Already Loaded: " + (name if name is not None else "null") + " with: " + (loadedWith if loadedWith is not None else "null"), self, self.LOAD_CLASS)
             self.resolveClass(myClass)
             return myClass
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR):
-                self.logUtil.put("Failure loading: " + name, "AbeClassLoader", self.LOAD_CLASS, e)
+                self.logUtil.put("Failure loading: " + (name if name is not None else "null"), "AbeClassLoader", self.LOAD_CLASS, e)
             return None
 # from java.io.FileInputStream import FileInputStream
 # from java.io.IOException import IOException

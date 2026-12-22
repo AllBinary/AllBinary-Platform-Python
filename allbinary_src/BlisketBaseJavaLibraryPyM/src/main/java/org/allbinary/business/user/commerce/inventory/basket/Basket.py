@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 # from java.io.Serializable import Serializable
 from org.allbinary.business.user.commerce.inventory.basket.BasketInterface import BasketInterface
@@ -33,10 +35,10 @@ class Basket(*java_bases(BasketInterface, object)):
 
     def addItem(self, id: str, num: str) -> None:
         if self.items.containsKey(id):
-            oldNumStr: str = str(self.items.get(id))
-            oldNumInt: int = str(oldNumStr)
-            numInt: int = str(num)
-            newNumInt: int = int(int(oldNumInt) + int(numInt))
+            oldNumStr: str = java_new_string(self.items.get(id))
+            oldNumInt: int = int(oldNumStr)
+            numInt: int = int(num)
+            newNumInt: int = int((_jw if (_jw := int(oldNumInt) + int(numInt)) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.items.put(id, str(newNumInt))
         else:
             self.items.put(id, num)
@@ -47,7 +49,7 @@ class Basket(*java_bases(BasketInterface, object)):
     
 
     def adjustItem(self, id: str, num: str) -> None:
-        if int(str(num)) > 0:
+        if int(int(num)) > 0:
             self.items.put(id, num)
         else:
             self.items.remove(id)
@@ -67,7 +69,7 @@ class Basket(*java_bases(BasketInterface, object)):
             itemArray: list[object] = items.toArray()
             size: int = len(itemArray)
             for index in range(0, size):
-                product = str(itemArray[index])
+                product = java_new_string(itemArray[index])
                 weightFloat = float(InventoryEntity().getWeight(product))
                 weightFloat = float(float(self.getNumberOf(product)) * float(weightFloat))
                 totalWeight.add(str(weightFloat))
@@ -91,7 +93,7 @@ class Basket(*java_bases(BasketInterface, object)):
 
     def getNumberOf(self, product: str) -> int:
         numStr: str = self.items.get(product)
-        return str(numStr)
+        return int(numStr)
     
 
     # throws MoneyException
@@ -112,7 +114,7 @@ class Basket(*java_bases(BasketInterface, object)):
             itemArray: list[object] = items.toArray()
             size: int = len(itemArray)
             for index in range(0, size):
-                product: str = str(itemArray[index])
+                product: str = java_new_string(itemArray[index])
                 itemInterface: ItemInterface = inventoryEntity.getItem(product)
                 productTotal: Money = itemInterface.getPrice()
                 productTotal.multiply(int(self.getNumberOf(product)))

@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -36,7 +37,7 @@ class FinalPositionRaceTrackFactory:
 
     @staticmethod
     def _getInstance_unlocked() -> int:
-        return ((setattr(FinalPositionRaceTrackFactory, "index", FinalPositionRaceTrackFactory.index + 1) or FinalPositionRaceTrackFactory.index) - 1)
+        return (setattr(FinalPositionRaceTrackFactory, "index", _jo0 + 1 if (_jo0 := FinalPositionRaceTrackFactory.index) < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0)
     
 
     @staticmethod

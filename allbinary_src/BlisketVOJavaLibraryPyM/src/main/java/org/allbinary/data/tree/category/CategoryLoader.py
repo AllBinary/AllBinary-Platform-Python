@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.category.CategoryModifierTree import CategoryModifierTree
@@ -196,7 +197,7 @@ class CategoryLoader(*java_bases(CategoryModifierTree, CategoryLoaderInterface))
             if categoryNodeList is not None:
                 for index in range(0, categoryNodeList.getLength()):
                     categoryNode: Node = categoryNodeList.item(index)
-                    if categoryNode is not None and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
+                    if categoryNode is not None and java_compare_to(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0:
                         categoryInterface: CategoryInterface = self.categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
                         parentCategoryInterface.addChild(categoryInterface)
             return parentCategoryInterface
@@ -232,7 +233,7 @@ class CategoryLoader(*java_bases(CategoryModifierTree, CategoryLoaderInterface))
             if categoryNodeList is not None:
                 for index in range(0, categoryNodeList.getLength()):
                     categoryNode: Node = categoryNodeList.item(index)
-                    if categoryNode is not None and categoryNode.getNodeName().compareTo(CategoryData.getInstance().NAME) == 0:
+                    if categoryNode is not None and java_compare_to(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0:
                         categoryPropertiesInterface: CategoryPropertiesInterface = CategoryProperties(categoryNode)
                         loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
             return loadedCategoryInterface

@@ -20,6 +20,7 @@ from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from java.util.EventListener import EventListener
@@ -236,7 +237,7 @@ class WorkAreaJPanel(*java_bases(JPanel, WorkAreaJPanelInterface, MyCanvasEventL
         from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
         if newCanvasJPanel is not None:
             self.canvasJPanelList.add(newCanvasJPanel)
-            self.select(self.canvasJPanelList.size() - 1)
+            self.select((_jw if (_jw := self.canvasJPanelList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     
 
     # throws Exception
@@ -254,11 +255,11 @@ class WorkAreaJPanel(*java_bases(JPanel, WorkAreaJPanelInterface, MyCanvasEventL
     # throws Exception
     def autoRotate(self, increments: int, totalAngle: int) -> None:
         from org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel import CanvasJPanel
-        incrementAngle: int = (int(totalAngle / increments))
+        incrementAngle: int = (java_idiv(totalAngle, increments))
         for index in range(1, increments):
             canvasJPanel: CanvasJPanel = self.getCurrentFrame()
             newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.setAngle(incrementAngle * index)
+            newCanvasJPanel.setAngle((_jw if (_jw := incrementAngle * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             self.initDuplicate(newCanvasJPanel)
     
 
@@ -274,7 +275,7 @@ class WorkAreaJPanel(*java_bases(JPanel, WorkAreaJPanelInterface, MyCanvasEventL
         for index in range(1, numberOfFrames):
             canvasJPanel: CanvasJPanel = self.getCurrentFrame()
             newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.explode(index + 1, explodeType)
+            newCanvasJPanel.explode((_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), explodeType)
             self.initDuplicate(newCanvasJPanel)
     
 

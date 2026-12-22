@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
@@ -86,7 +87,7 @@ class SaveCapturedImageWorker(*java_bases(BasicEventHandler, CapturedImageWorker
             screenBufferedImage: BufferedImage = capturedImageWorkerResultsEvent.getBufferedImage()
             CapturedImageInputOutput().save(screenBufferedImage, capturedImageWorkerResultsEvent.getFrame())
             self.capturedImageWorkerResultsEventVector.remove(capturedImageWorkerResultsEvent)
-            self.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), self, self.commonStrings.RUN)
+            self.logUtil.putF((_js if (_js := CommonLabels.getInstance().ELAPSED) is not None else "null") + java_str(timeHelper.getElapsedTNT()), self, self.commonStrings.RUN)
             self.setRunning(False)
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
         except Exception as e:

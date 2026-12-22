@@ -18,6 +18,7 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 from org.allbinary.graphics.paint.Paintable import Paintable
@@ -97,14 +98,14 @@ class BasicPopupMenuPaintable(*java_bases(Paintable, UpdateMyFontInterface)):
         else:
             BORDER = MyFontProcessor.defaultCharWidth(font) * 2
         self.BORDER = BORDER
-        self.heightOffset = self.rectangle.getHeight() - (font.getHeight() * __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(BasicPopupMenuPaintable.NAME))
+        self.heightOffset = self.rectangle.getHeight() - (font.getHeight() * len(BasicPopupMenuPaintable.NAME))
         if java_predicate(OpenGLFeatureUtil.getInstance(), "isAnyThreed"):
             self.heightOffset -= font.getHeight() + 2
             if java_predicate(AndroidUtil, "isAndroid"):
                 self.heightOffset = font.getHeight()
             else:
                 self.heightOffset -= font.getHeight() + 2
-        self.offset = (int(self.heightOffset) >> (int(1) & 31)) + ((4 if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0))
+        self.offset = (_jw if (_jw := (int(self.heightOffset) >> (int(1) & 31)) + ((4 if java_predicate(SWTJOGLProcessor.getInstance(), "isJOGL") else 0))) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         self.myFontProcessor = MyFontProcessor.getInstance()
     
 
@@ -135,7 +136,7 @@ class BasicPopupMenuPaintable(*java_bases(Paintable, UpdateMyFontInterface)):
         height: int = self.rectangle.getHeight()
         self.animationInterface.paintXY(graphics, x, y)
         self.basicSetColorUtil.setBasicColorP(graphics, self.foregroundBasicColor)
-        self.drawStringUtil.paintVerticle(graphics, self.label, x + self.BORDER, y + self.offset, 0)
+        self.drawStringUtil.paintVerticle(graphics, self.label, (_jw if (_jw := x + self.BORDER) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (_jw if (_jw := y + self.offset) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
         graphics.drawRect(x, y, width, height)
 # from javax.microedition.lcdui.Font import Font
 # from javax.microedition.lcdui.Graphics import Graphics

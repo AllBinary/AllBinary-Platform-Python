@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 
 
 class AbeHttpRequestInfo:
@@ -67,12 +69,12 @@ class AbeHttpRequestInfo:
             key: str = enumuration.nextElement()
             value: str = httpServletRequest.getHeader(key)
             if key.find("user") >= 0:
-                self.httpUserAgent = "key: " + key + " value: " + value
+                self.httpUserAgent = "key: " + (key if key is not None else "null") + " value: " + (value if value is not None else "null")
         self.remoteHostByAddr = stringUtil.EMPTY_STRING
         self.remoteAddress = httpServletRequest.getRemoteAddr()
         self.remoteHost = httpServletRequest.getRemoteHost()
         self.requestedFilePath = httpServletRequest.getServletPath()
-        self.remotePort = str(httpServletRequest.getRemotePort())
+        self.remotePort = java_str(httpServletRequest.getRemotePort())
     
 
     def toHashMap(self) -> HashMap:

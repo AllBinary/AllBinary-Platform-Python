@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 # from javax.servlet.http.HttpServlet import HttpServlet
 
 
@@ -52,7 +53,7 @@ class MagicalImageServlet(HttpServlet):
         try:
             BlisketServletUtil.getInstance().init(request)
             requestURI: str = request.getRequestURI()
-            file: AbFile = AbFile.createAbFile(str(URLGLOBALS.getWebappPath()) + requestURI)
+            file: AbFile = AbFile.createAbFile((_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + (requestURI if requestURI is not None else "null"))
             inputStream = CloudStreamUtil.getInstance().getFileAnyWhere(file)
             outputStream: ByteArrayOutputStream = ByteArrayOutputStream(8000)
             byteArray: list[int] = StreamUtil.getInstance().getByteArray(inputStream, outputStream, [0] * (16384))

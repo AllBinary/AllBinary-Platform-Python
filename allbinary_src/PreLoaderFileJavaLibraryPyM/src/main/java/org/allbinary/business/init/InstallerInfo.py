@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -53,13 +55,13 @@ class InstallerInfo:
         from org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        FILEABPATH: AbPath = AbPath(URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME)
+        FILEABPATH: AbPath = AbPath((_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (InstallerInfo.PACKAGE if InstallerInfo.PACKAGE is not None else "null"), InstallerInfo.INITFILENAME)
         try:
             newFile: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
             newFile.createNewFile()
             dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance().getInstanceForAbFile(newFile)
-            cryptedUserName: list[int] = WeakCrypt(1).encrypt(self.getUserName()).getBytes()
-            cryptedPassword: list[int] = WeakCrypt(2).encrypt(self.getPassword()).getBytes()
+            cryptedUserName: list[int] = java_get_bytes(WeakCrypt(1).encrypt(self.getUserName()))
+            cryptedPassword: list[int] = java_get_bytes(WeakCrypt(2).encrypt(self.getPassword()))
             dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedUserName))
             dataOutputStream.writeUTF(DatabaseEncoder.encode(cryptedPassword))
             InstallerInfo.hasRead = False
@@ -84,19 +86,19 @@ class InstallerInfo:
         from org.allbinary.logic.system.security.crypt.WeakCrypt import WeakCrypt
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
-        FILEABPATH: AbPath = AbPath(URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME)
+        FILEABPATH: AbPath = AbPath((_js if (_js := URLGLOBALS.getMainPath()) is not None else "null") + (InstallerInfo.PACKAGE if InstallerInfo.PACKAGE is not None else "null"), InstallerInfo.INITFILENAME)
         try:
             file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)
             if java_predicate(file, "isFile"):
                 iFile: AbFileLocalInputStream = AbFileLocalInputStream(file)
                 iData: AbDataInputStream = AbDataInputStream(iFile)
-                decryptedUserName: str = str(DatabaseEncoder.decode(iData.readUTF()))
-                decryptedPassword: str = str(DatabaseEncoder.decode(iData.readUTF()))
+                decryptedUserName: str = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
+                decryptedPassword: str = java_new_string(DatabaseEncoder.decode(iData.readUTF()))
                 self.setUserName(WeakCrypt(1).decrypt(decryptedUserName))
                 self.setPassword(WeakCrypt(2).decrypt(decryptedPassword))
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-                    self.logUtil.putF("Not a File - Failed Loading: " + str(FILEABPATH), self, "read")
+                    self.logUtil.putF("Not a File - Failed Loading: " + (_js if (_js := str(FILEABPATH)) is not None else "null"), self, "read")
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                 self.logUtil.putF("Failed", self, "read")
@@ -151,7 +153,7 @@ class InstallerInfo:
     # throws Exception
     def isValid(self, userName: str, password: str) -> bool:
         self.updateIfNeeded()
-        if InstallerInfo.userName is not None and ((InstallerInfo.userName > userName) - (InstallerInfo.userName < userName)) == 0 and InstallerInfo.password is not None and ((InstallerInfo.password > password) - (InstallerInfo.password < password)) == 0:
+        if InstallerInfo.userName is not None and java_compare_to(InstallerInfo.userName, userName) == 0 and InstallerInfo.password is not None and java_compare_to(InstallerInfo.password, password) == 0:
             return True
         return False
 # from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS

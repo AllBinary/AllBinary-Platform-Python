@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -74,9 +76,9 @@ class PaymentTypeUtil:
         size: int = self.paymentTypeVector.size()
         for i in range(0, size):
             paymentType: PaymentType = self.paymentTypeVector.get(i)
-            if paymentType.getBasicPaymentType().getName().compareTo(paymentTypeString) == 0:
+            if java_compare_to(paymentType.getBasicPaymentType().getName(), paymentTypeString) == 0:
                 return paymentType
-        raise Exception("Unknown PaymentType: " + paymentTypeString)
+        raise Exception("Unknown PaymentType: " + (paymentTypeString if paymentTypeString is not None else "null"))
     
 
     # throws Exception
@@ -100,7 +102,7 @@ class PaymentTypeUtil:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
-            self.logUtil.putF("initDefault Payment: " + self.defaultName, self, "initDefault")
+            self.logUtil.putF("initDefault Payment: " + (self.defaultName if self.defaultName is not None else "null"), self, "initDefault")
         if StringValidationUtil.getInstance().isEmpty(self.defaultName):
             stringBuffer: StringMaker = StringMaker()
             stringBuffer.append(URLGLOBALS.getMainPath())
@@ -117,7 +119,7 @@ class PaymentTypeUtil:
                 defaultPaymentGatewayNode: Node = DomSearchHelper.getNode(EntryData.getInstance().DEFAULT, node.getChildNodes())
                 defaultPaymentGatewayNodeValue: str = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
-                    self.logUtil.putF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, self, "initDefault")
+                    self.logUtil.putF("DefaultPaymentGatewayNodeValue: " + (defaultPaymentGatewayNodeValue if defaultPaymentGatewayNodeValue is not None else "null"), self, "initDefault")
                 if not (StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue)):
                     self.defaultName = defaultPaymentGatewayNodeValue
     
@@ -132,7 +134,7 @@ class PaymentTypeUtil:
         self.initDefault(storeName)
         if not (StringValidationUtil.getInstance().isEmpty(self.defaultName)):
             return self.get(self.defaultName)
-        raise Exception("No Default: " + self.defaultName)
+        raise Exception("No Default: " + (self.defaultName if self.defaultName is not None else "null"))
     
 
     def isContain(self, paymentType: PaymentType) -> bool:

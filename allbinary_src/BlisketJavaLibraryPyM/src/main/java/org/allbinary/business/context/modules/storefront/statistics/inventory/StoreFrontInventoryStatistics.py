@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface import StoreFrontInventoryStatisticsInterface
 
 
@@ -39,8 +41,8 @@ class StoreFrontInventoryStatistics(StoreFrontInventoryStatisticsInterface):
         size: int = itemVector.size()
         for index in range(0, size):
             itemInterface: ItemInterface = itemVector.get(index)
-            numberInStock: int = int(str(itemInterface.getNumber()))
-            self.totalNumberOfItems = self.totalNumberOfItems + numberInStock
+            numberInStock: int = int(int(itemInterface.getNumber()))
+            self.totalNumberOfItems = (_jw if (_jw := self.totalNumberOfItems + numberInStock) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
             itemPriceMoney: Money = itemInterface.getPrice()
             itemPriceMoney.multiply(numberInStock)
             self.totalInventorySaleValueMoney.add(str(itemPriceMoney))

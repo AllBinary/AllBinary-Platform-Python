@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 
 
@@ -78,10 +80,10 @@ class AllBinaryMediaManager:
         from org.allbinary.game.configuration.feature.Features import Features
         from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
-            if TsUtil.getInstance().compareTo(resource, Manager.TONE_DEVICE_LOCATOR) == 0:
+            if ((resource > Manager.TONE_DEVICE_LOCATOR) - (resource < Manager.TONE_DEVICE_LOCATOR)) == 0:
                 return Manager.createPlayer(resource)
             else:
-                return Manager.createPlayer(resource[0:len(resource) - 4])
+                return Manager.createPlayer(java_substring(resource, 0, (_jw if (_jw := len(resource) - 4) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         else:
             return NoPlayer.NO_PLAYER
     

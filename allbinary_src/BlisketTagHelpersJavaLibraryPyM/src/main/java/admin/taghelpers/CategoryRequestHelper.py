@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import lazy_static
 from admin.taghelpers.ModifyTable import ModifyTable
 
@@ -140,7 +142,7 @@ class CategoryRequestHelper(ModifyTable):
                 storeCategoryFactory: StoreCategoryFactory = StoreCategoryFactory(self.transformInfoInterface)
                 self.categoryLoaderInterface = CategoryLoaderFactory.getInstance(storeCategoryFactory)
             else:
-                raise Exception("Store Name Error: " + storeName)
+                raise Exception("Store Name Error: " + (storeName if storeName is not None else "null"))
     
 
     def insert(self) -> str:
@@ -166,7 +168,7 @@ class CategoryRequestHelper(ModifyTable):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
-            success: str = "Successfully Removed " + str(CategoryData.getInstance().NAME) + "=" + str(self.childCategoryInterface.getPath())
+            success: str = "Successfully Removed " + (_js if (_js := CategoryData.getInstance().NAME) is not None else "null") + "=" + java_str(self.childCategoryInterface.getPath())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 self.logUtil.putF("Deleting", self, "delete()")
             self.categoryLoaderInterface.delete(self.categoryInterface, self.childCategoryInterface)
@@ -175,7 +177,7 @@ class CategoryRequestHelper(ModifyTable):
             return success
         except Exception as e:
             try:
-                error: str = "Failed to remove category: " + str(self.childCategoryInterface.getPath())
+                error: str = "Failed to remove category: " + java_str(self.childCategoryInterface.getPath())
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR):
                     self.logUtil.put(self.commonStrings.EXCEPTION, self, "delete()", e)
                 return error

@@ -4,7 +4,10 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import datetime
+from java.util.Calendar import Calendar
+from java.util.TimeZone import TimeZone
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -30,7 +33,7 @@ class TimeTypeUtil:
     
 
     def getHourOfDay_j0(self) -> int:
-        calendar: datetime.datetime = datetime.datetime.now()
+        calendar: Calendar = Calendar.getInstance()
         return calendar.get(Calendar.HOUR_OF_DAY)
     
 
@@ -38,8 +41,8 @@ class TimeTypeUtil:
         return (self.NIGHT if java_predicate(self, "isNight") else self.DAY)
     
 
-    def getHourOfDay_j1(self, timeInMillis: int) -> int:
-        calendar: datetime.datetime = datetime.datetime.now()
+    def getHourOfDay_j1(self, timeInMillis: long) -> int:
+        calendar: Calendar = Calendar.getInstance()
         calendar.setTimeInMillis(timeInMillis)
         return calendar.get(Calendar.HOUR_OF_DAY)
 
@@ -49,7 +52,7 @@ class TimeTypeUtil:
         return super().getHourOfDay(*args)
     
 
-    def isNight_j1(self, timeInMillis: int) -> bool:
+    def isNight_j1(self, timeInMillis: long) -> bool:
         hoursOfDay: int = self.getHourOfDay(timeInMillis)
         return hoursOfDay < 6 or hoursOfDay > 18
 
@@ -59,7 +62,7 @@ class TimeTypeUtil:
         return super().isNight(*args)
     
 
-    def getNightOrDay_j1(self, timeInMillis: int) -> str:
+    def getNightOrDay_j1(self, timeInMillis: long) -> str:
         return (self.NIGHT if self.isNight(timeInMillis) else self.DAY)
 
     def getNightOrDay(self, *args):

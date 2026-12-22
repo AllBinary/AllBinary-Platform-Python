@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -45,7 +46,7 @@ class FileLockUtil:
             file: AbFile = vector.get(index)
             fileLock: FileLock = self.getLock(file)
             if fileLock is not None:
-                self.logUtil.putF("File Lock Obtained: " + str(file.getAbsolutePath()), self, "getAll")
+                self.logUtil.putF("File Lock Obtained: " + (_js if (_js := file.getAbsolutePath()) is not None else "null"), self, "getAll")
                 fileLockVector.add(fileLock)
             elif isReturnOnFailure:
                 self.logUtil.putF("Total Locks Obtained: " + str(fileLockVector.size()), self, "getAll")

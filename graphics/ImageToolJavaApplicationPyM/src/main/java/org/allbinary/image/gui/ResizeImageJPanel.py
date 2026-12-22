@@ -19,6 +19,8 @@ from java.lang.System import System
 from java.lang.JavaThread import JavaThread
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.media.image.ImageProcessorInputCompositeInterface import ImageProcessorInputCompositeInterface
@@ -70,9 +72,9 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
         self.initComponents()
         self.imageProcessorInput = imageProcessorInput
         numberStringArray: list[str] = [None] * (101)
-        numberStringArray[0] = str(-1)
+        numberStringArray[0] = java_str(-1)
         for index in range(1, 100):
-            numberStringArray[index] = str(index)
+            numberStringArray[index] = java_str(index)
         self.jComboBox1.setModel(DefaultComboBoxModel(numberStringArray))
         araster: Raster = self.imageProcessorInput.getBufferedImageArray()[0].getAlphaRaster()
         if araster is None:
@@ -89,7 +91,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
         from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
         from org.allbinary.media.image.ImageUtil import ImageUtil
         _java_listener_owner = self
-        class _JavaListenerN66834(Thread):
+        class _JavaListenerN66834(JavaThread):
             
             
 
@@ -103,7 +105,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
                 logUtil: LogUtil = LogUtil.getInstance()
                 try:
                     imageUtil: ImageUtil = ImageUtil.getInstance()
-                    percent: int = str(_java_listener_owner.jComboBox1.getSelectedItem())
+                    percent: int = int(_java_listener_owner.jComboBox1.getSelectedItem())
                     percentAsFloat: float = float(_java_listener_owner.floatPercentJTextField.getText())
                     imageProcessorInput: ImageProcessorInput = _java_listener_owner.getImageProcessorInput()
                     files: list[File] = imageProcessorInput.getFiles()
@@ -113,8 +115,8 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
                     elif int(percent) != -1:
                         generatedBufferedImageArray = imageUtil.createBufferedImageForResize(imageProcessorInput.getBufferedImageArray(), percent, True)
                     else:
-                        width: int = str(_java_listener_owner.jTextField1.getText())
-                        height: int = str(_java_listener_owner.jTextField2.getText())
+                        width: int = int(_java_listener_owner.jTextField1.getText())
+                        height: int = int(_java_listener_owner.jTextField2.getText())
                         generatedBufferedImageArray = imageUtil.createBufferedImage3(imageProcessorInput.getBufferedImageArray(), width, height, True)
                     araster: Raster = generatedBufferedImageArray[0].getAlphaRaster()
                     if araster is None:
@@ -135,7 +137,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
         _java_listener_owner = self
-        class _JavaListenerN68307(Thread):
+        class _JavaListenerN68307(JavaThread):
             
             
 
@@ -150,8 +152,8 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
                     bufferedImage: BufferedImage = None
                     for index in range(0, size):
                         bufferedImage = bufferedImageArray[0]
-                        _java_listener_owner.jTextField1.setText(str(bufferedImage.getWidth()))
-                        _java_listener_owner.jTextField2.setText(str(bufferedImage.getHeight()))
+                        _java_listener_owner.jTextField1.setText(java_str(bufferedImage.getWidth()))
+                        _java_listener_owner.jTextField2.setText(java_str(bufferedImage.getHeight()))
                     _java_listener_owner.getParent().repaint()
                 except Exception as e:
                     logUtil.put(_java_listener_owner.commonStrings.EXCEPTION, self, _java_listener_owner.commonStrings.RUN, e)
@@ -163,7 +165,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
         _java_listener_owner = self
-        class _JavaListenerN69006(Thread):
+        class _JavaListenerN69006(JavaThread):
             
             
 
@@ -178,8 +180,8 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
                     bufferedImage: BufferedImage = None
                     for index in range(0, size):
                         bufferedImage = bufferedImageArray[0]
-                        _java_listener_owner.jTextField1.setText(str(java_divide(bufferedImage.getWidth(), 16) * 16))
-                        _java_listener_owner.jTextField2.setText(str(java_divide(bufferedImage.getHeight(), 16) * 16))
+                        _java_listener_owner.jTextField1.setText(java_str(java_divide(bufferedImage.getWidth(), 16) * 16))
+                        _java_listener_owner.jTextField2.setText(java_str(java_divide(bufferedImage.getHeight(), 16) * 16))
                     _java_listener_owner.getParent().repaint()
                 except Exception as e:
                     logUtil.put(_java_listener_owner.commonStrings.EXCEPTION, self, _java_listener_owner.commonStrings.RUN, e)
@@ -191,7 +193,7 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
         from org.allbinary.logic.communication.log.LogUtil import LogUtil
         from org.allbinary.media.image.ImageProcessorInput import ImageProcessorInput
         _java_listener_owner = self
-        class _JavaListenerN69741(Thread):
+        class _JavaListenerN69741(JavaThread):
             
             
 
@@ -206,8 +208,8 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
                     bufferedImage: BufferedImage = None
                     for index in range(0, size):
                         bufferedImage = bufferedImageArray[0]
-                        _java_listener_owner.jTextField1.setText(str(((java_divide(bufferedImage.getWidth(), 16)) + 1) * 16))
-                        _java_listener_owner.jTextField2.setText(str(((java_divide(bufferedImage.getHeight(), 16)) + 1) * 16))
+                        _java_listener_owner.jTextField1.setText(java_str(((java_divide(bufferedImage.getWidth(), 16)) + 1) * 16))
+                        _java_listener_owner.jTextField2.setText(java_str(((java_divide(bufferedImage.getHeight(), 16)) + 1) * 16))
                     _java_listener_owner.getParent().repaint()
                 except Exception as e:
                     logUtil.put(_java_listener_owner.commonStrings.EXCEPTION, self, _java_listener_owner.commonStrings.RUN, e)
@@ -285,8 +287,8 @@ class ResizeImageJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfac
             )
         layout: GroupLayout = GroupLayout(self)
         self.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jLabel1).addComponent(self.jLabel2).addComponent(self.jLabel3)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING, False).addComponent(self.jComboBox1, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addComponent(self.jTextField1).addComponent(self.jTextField2)).addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.adjustFor16AboveJButton).addComponent(self.adjustFor16BelowJButton)).addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)).addGroup(layout.createSequentialGroup().addComponent(self.updateJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.aboveJButton).addGap(0, 250, Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.jComboBox1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jTextField1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel2).addComponent(self.adjustFor16AboveJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel3).addComponent(self.jTextField2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.adjustFor16BelowJButton)).addGap(18, 18, 18).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.aboveJButton).addComponent(self.updateJButton)).addContainerGap(175, Short.MAX_VALUE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.jLabel1).addComponent(self.jLabel2).addComponent(self.jLabel3)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING, False).addComponent(self.jComboBox1, 0, GroupLayout.DEFAULT_SIZE, 32767).addComponent(self.jTextField1).addComponent(self.jTextField2)).addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(self.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.adjustFor16AboveJButton).addComponent(self.adjustFor16BelowJButton)).addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)).addGroup(layout.createSequentialGroup().addComponent(self.updateJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(self.aboveJButton).addGap(0, 250, 32767)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel1).addComponent(self.jComboBox1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jTextField1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.jLabel2).addComponent(self.adjustFor16AboveJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.jLabel3).addComponent(self.jTextField2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(self.adjustFor16BelowJButton)).addGap(18, 18, 18).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(self.aboveJButton).addComponent(self.updateJButton)).addContainerGap(175, 32767)))
     
 
     def aboveJButtonActionPerformed(self, evt: ActionEvent) -> None:

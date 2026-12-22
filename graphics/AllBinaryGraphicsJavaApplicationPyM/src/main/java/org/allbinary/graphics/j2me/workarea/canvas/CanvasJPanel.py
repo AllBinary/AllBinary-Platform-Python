@@ -19,6 +19,8 @@ from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import lazy_static
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventListener import MyGraphicItemEventListener
@@ -125,12 +127,12 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         from org.allbinary.graphics.PointFactory import PointFactory
         from org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService import MyGraphicItemEventService
         from org.allbinary.logic.StdUtil import StdUtil
-        self.frameLabel = CanvasTreeLabel("FrameLabel" + str(int(CanvasJPanel.frame)))
+        self.frameLabel = CanvasTreeLabel("FrameLabel" + (_js if (_js := str(int(CanvasJPanel.frame))) is not None else "null"))
         self.canvasTreeNode = DefaultMutableTreeNode(self.frameLabel)
-        CanvasJPanel.frame += 1
+        CanvasJPanel.frame = CanvasJPanel.frame + 1 if CanvasJPanel.frame != 2147483647 else -2147483648
         self.workAreaJTreeJPanel.add(self.getTreeNode())
         self.graphicItemHashMap = StdUtil.getInstance().createHashMap()
-        self.grid.grid = PointFactory.getInstance().createXY(0, 0)
+        setattr(self.grid, "grid", PointFactory.getInstance().createXY(0, 0))
         self.setCanvasDimension(IntegerDimension(0, 0))
         self.selectedTool = None
         self.addKeyListener(self)
@@ -176,10 +178,10 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         from org.allbinary.graphics.j2me.GraphicsException import GraphicsException
         try:
             if xSize >= java_divide(self.getCanvasDimension().getWidth(), 2) or xSize < 1:
-                raise GraphicsException("X Size Error: " + str(xSize) + " WorkArea X: " + str(self.getCanvasDimension().getWidth()), self, "setGrid")
+                raise GraphicsException("X Size Error: " + str(xSize) + " WorkArea X: " + java_str(self.getCanvasDimension().getWidth()), self, "setGrid")
             if ySize >= java_divide(self.getCanvasDimension().getHeight(), 2) or ySize < 1:
-                raise GraphicsException("Y Size Error" + str(ySize) + " WorkArea Y: " + str(self.getCanvasDimension().getHeight()), self, "setGrid")
-            self.grid.grid = PointFactory.getInstance().createXY(xSize, ySize)
+                raise GraphicsException("Y Size Error" + str(ySize) + " WorkArea Y: " + java_str(self.getCanvasDimension().getHeight()), self, "setGrid")
+            setattr(self.grid, "grid", PointFactory.getInstance().createXY(xSize, ySize))
             self.grid.isChanged = True
         except Exception as e:
             pass
@@ -367,10 +369,14 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         xRight: int = self.getWidth() - xAdjust
         yLower: int = self.getHeight() - yAdjust
         graphics.setColor(CanvasJPanel.gridColor)
-        for value in range(yAdjust, self.getHeight() - yAdjust + 1, self.getYPixelsPerWorkAreaPixel()):
+        value = yAdjust
+        while value <= self.getHeight() - yAdjust:
             graphics.drawLine(xLeft, value, xRight, value)
-        for value in range(xAdjust, self.getWidth() - xAdjust + 1, self.getYPixelsPerWorkAreaPixel()):
+            value += self.getYPixelsPerWorkAreaPixel()
+        value = xAdjust
+        while value <= self.getWidth() - xAdjust:
             graphics.drawLine(value, yUpper, value, yLower)
+            value += self.getYPixelsPerWorkAreaPixel()
     
 
     def paint(self, graphics: Graphics) -> None:
@@ -409,7 +415,7 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_CLICKED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if (_js := MouseStrings.getInstance().MOUSE_CLICKED_LABEL) is not None else "null") + (_js if (_js := self.logMouseEvent(mouseEvent)) is not None else "null"))
         if self.getSelectedTool() is not None and java_predicate(self.getSelectedTool(), "isActive"):
             graphicItem: GraphicItemInterface = self.getSelectedTool()
             graphicItem.mouseClicked(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -439,7 +445,7 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_PRESSED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if (_js := MouseStrings.getInstance().MOUSE_PRESSED_LABEL) is not None else "null") + (_js if (_js := self.logMouseEvent(mouseEvent)) is not None else "null"))
         if self.getSelectedTool() is not None:
             graphicItem: GraphicItemInterface = self.getSelectedTool()
             graphicItem.mousePressed(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -452,7 +458,7 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_RELEASED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if (_js := MouseStrings.getInstance().MOUSE_RELEASED_LABEL) is not None else "null") + (_js if (_js := self.logMouseEvent(mouseEvent)) is not None else "null"))
         graphicItem: GraphicItemInterface = self.getSelectedTool()
         if graphicItem is not None:
             graphicItem.mouseReleased(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -465,7 +471,7 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_DRAGGED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if (_js := MouseStrings.getInstance().MOUSE_DRAGGED_LABEL) is not None else "null") + (_js if (_js := self.logMouseEvent(mouseEvent)) is not None else "null"))
         graphicItem: GraphicItemInterface = self.getSelectedTool()
         if graphicItem is not None:
             graphicItem.mouseDragged(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())
@@ -478,7 +484,7 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
         from org.allbinary.graphics.j2me.StatusFactory import StatusFactory
         from org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface import GraphicItemInterface
         from org.allbinary.graphics.j2me.workarea.tools.MouseStrings import MouseStrings
-        StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_MOVED_LABEL + self.logMouseEvent(mouseEvent))
+        StatusFactory.getInstance().setStatusNoLog((_js if (_js := MouseStrings.getInstance().MOUSE_MOVED_LABEL) is not None else "null") + (_js if (_js := self.logMouseEvent(mouseEvent)) is not None else "null"))
         if self.getSelectedTool() is not None and java_predicate(self.getSelectedTool(), "isActive"):
             graphicItem: GraphicItemInterface = self.getSelectedTool()
             graphicItem.mouseMoved(mouseEvent, self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel())

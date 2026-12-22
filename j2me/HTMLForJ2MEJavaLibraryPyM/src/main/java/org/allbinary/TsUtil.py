@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaMonitor import java_monitor, java_wait
 from java.lang.JavaRuntimeStatic import java_equals
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -32,7 +34,7 @@ class TsUtil:
         return TsUtil.instance
     
 
-    def longBitsToDouble(self, bits: int) -> float:
+    def longBitsToDouble(self, bits: long) -> float:
         return Double.longBitsToDouble(bits)
     
 
@@ -45,7 +47,7 @@ class TsUtil:
     
 
     # throws InterruptedException
-    def waitFor(self, any: object, timeoutMillis: int) -> None:
+    def waitFor(self, any: object, timeoutMillis: long) -> None:
         raise RuntimeError()
     
 
@@ -65,7 +67,7 @@ class TsUtil:
     
 
     def compareTo(self, a: str, b: str) -> int:
-        return ((a > b) - (a < b))
+        return java_compare_to(a, b)
     
 
     def equalIgnoreCase(self, a: str, b: str) -> bool:
@@ -85,7 +87,7 @@ class TsUtil:
     
 
     def getByteArray(self, string: str) -> list[int]:
-        return list(string.encode())
+        return java_get_bytes(string)
     
 
     def isItemListener(self, owner: Displayable) -> bool:

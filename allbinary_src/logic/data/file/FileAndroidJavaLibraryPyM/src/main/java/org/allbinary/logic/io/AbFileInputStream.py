@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.io.InputStream import InputStream
 
@@ -91,7 +92,7 @@ class AbFileInputStream(InputStream):
     
 
     # throws IOException
-    def skip(self, n: int) -> int:
+    def skip(self, n: long) -> int:
         return self.fileInputStream.skip(n)
 # from java.io.FileInputStream import FileInputStream
 # from java.io.FileNotFoundException import FileNotFoundException

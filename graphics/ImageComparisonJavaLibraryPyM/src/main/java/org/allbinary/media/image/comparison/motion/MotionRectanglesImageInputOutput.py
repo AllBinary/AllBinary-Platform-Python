@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.media.image.io.ImageIOInterface import ImageIOInterface
 
 
@@ -49,7 +51,7 @@ class MotionRectanglesImageInputOutput(ImageIOInterface):
             motionRectangles = motionRectanglesResultsFrameCacheable.getMotionRectangles()
             self.save(motionRectangles, frame)
         else:
-            self.logUtil.putF("No Motion Rectangle Results for Frame: " + str(frame), self, commonStrings.SAVE)
+            self.logUtil.putF("No Motion Rectangle Results for Frame: " + java_str(frame), self, commonStrings.SAVE)
     
 
     # throws Exception
@@ -84,9 +86,9 @@ class MotionRectanglesImageInputOutput(ImageIOInterface):
         filePathStringBuffer3: StringMaker = StringMaker()
         filePathStringBuffer3.append(str(filePathStringBuffer))
         filePathStringBuffer3.append(MediaDataFactory.getInstance().JPG.getExtension())
-        self.logUtil.putF("Motion Image File Path 1: " + str(filePathStringBuffer1), self, commonStrings.SAVE)
-        self.logUtil.putF("Motion Image File Path 2: " + str(filePathStringBuffer2), self, commonStrings.SAVE)
-        self.logUtil.putF("Motion Image File Path 2: " + str(filePathStringBuffer3), self, commonStrings.SAVE)
+        self.logUtil.putF("Motion Image File Path 1: " + (_js if (_js := str(filePathStringBuffer1)) is not None else "null"), self, commonStrings.SAVE)
+        self.logUtil.putF("Motion Image File Path 2: " + (_js if (_js := str(filePathStringBuffer2)) is not None else "null"), self, commonStrings.SAVE)
+        self.logUtil.putF("Motion Image File Path 2: " + (_js if (_js := str(filePathStringBuffer3)) is not None else "null"), self, commonStrings.SAVE)
         bufferedImageCacheables: list[BufferedImageCacheable] = [None] * (self.NUMBER_OF_IMAGES)
         imageComparisonInfo: ImageComparisonResult = motionRectangles.getImageComparisonResult()
         originalBufferedImage: BufferedImage = imageComparisonInfo.getBufferedImages()[0]

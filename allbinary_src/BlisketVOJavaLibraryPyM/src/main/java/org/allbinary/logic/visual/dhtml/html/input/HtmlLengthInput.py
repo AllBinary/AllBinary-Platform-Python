@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput import HtmlValueInput
 
 
@@ -41,12 +43,12 @@ class HtmlLengthInput(HtmlValueInput):
     
 
     def setMaxLength(self, length: int) -> None:
-        self.length = str(length)
+        self.length = java_new_string(str(length))
         self.addAttribute(self.MAXLENGTH, self.length)
     
 
     def setSize(self, size: int) -> None:
-        self.size = str(size)
+        self.size = java_new_string(str(size))
         self.addAttribute(self.MAXLENGTH, self.size)
 
 

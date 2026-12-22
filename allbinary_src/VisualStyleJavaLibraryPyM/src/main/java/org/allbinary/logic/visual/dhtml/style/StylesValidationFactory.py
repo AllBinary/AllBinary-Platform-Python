@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -55,9 +57,9 @@ class StylesValidationFactory:
         commonStrings: CommonStrings = CommonStrings.getInstance()
         nodeList: NodeList = document.getElementsByTagName(StylesData.getInstance().NAME)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Style Present: " + XmlDocumentHelper.toString(document), self, commonStrings.GET_INSTANCE)
+            self.logUtil.putF("Style Present: " + (_js if (_js := XmlDocumentHelper.toString(document)) is not None else "null"), self, commonStrings.GET_INSTANCE)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Styles Present: " + str(nodeList.getLength()), self, commonStrings.GET_INSTANCE)
+            self.logUtil.putF("Styles Present: " + java_str(nodeList.getLength()), self, commonStrings.GET_INSTANCE)
         for index in range(0, nodeList.getLength()):
             stylesNode: Node = nodeList.item(index)
             styleNodeList: BasicArrayList = DomSearchHelper.getAllNodes(StyleData.getInstance().NAME, stylesNode.getChildNodes())

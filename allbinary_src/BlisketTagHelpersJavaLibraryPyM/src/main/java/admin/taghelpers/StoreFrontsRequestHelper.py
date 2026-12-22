@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from admin.taghelpers.ModifyTable import ModifyTable
 
@@ -98,8 +100,8 @@ class StoreFrontsRequestHelper(ModifyTable):
         from org.allbinary.logic.communication.smtp.info.EmailInfo import EmailInfo
         from org.allbinary.logic.communication.smtp.info.StoreEmailInfo import StoreEmailInfo
         from org.allbinary.logic.string.StringMaker import StringMaker
-        storeManagerEmailSubject: str = "Store Manager Nofification For Store: " + self.modifyingStoreFrontInterface.getName()
-        adminEmailSubject: str = "Admin Notification For Store: " + self.modifyingStoreFrontInterface.getName()
+        storeManagerEmailSubject: str = "Store Manager Nofification For Store: " + (_js if (_js := self.modifyingStoreFrontInterface.getName()) is not None else "null")
+        adminEmailSubject: str = "Admin Notification For Store: " + (_js if (_js := self.modifyingStoreFrontInterface.getName()) is not None else "null")
         stringBuffer: StringMaker = StringMaker()
         stringBuffer.append("Store Created: ")
         stringBuffer.append(self.modifyingStoreFrontInterface.getName())
@@ -136,9 +138,9 @@ class StoreFrontsRequestHelper(ModifyTable):
         try:
             stringBuffer: StringMaker = StringMaker()
             stringBuffer.append("Intall StoreFront Successfully: ")
-            stringBuffer.appendint(int(int(self.portion.getCurrent())))
+            stringBuffer.appendint(int(self.portion.getCurrent()))
             stringBuffer.append(" of ")
-            stringBuffer.appendint(int(int(self.portion.getTotal())))
+            stringBuffer.appendint(int(self.portion.getTotal()))
             success: str = str(stringBuffer)
             self.modifyingStoreFrontInterface.install(int(self.portion.getCurrent()), int(self.portion.getTotal()))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):

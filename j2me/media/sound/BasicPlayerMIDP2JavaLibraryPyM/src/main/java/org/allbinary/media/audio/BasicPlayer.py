@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from javax.microedition.media.Player import Player
@@ -139,11 +140,11 @@ class BasicPlayer(*java_bases(Player, TimeBaseInterface, Controllable2)):
     
 
     # throws MediaException
-    def setMediaTime(self, now: int) -> int:
+    def setMediaTime(self, now: long) -> int:
         with self._lock:
             return __class__.__dict__["_setMediaTime_unlocked"].__get__(self, __class__)(now)
 
-    def _setMediaTime_unlocked(self, now: int) -> int:
+    def _setMediaTime_unlocked(self, now: long) -> int:
         from javax.microedition.media.MediaException import MediaException
         return 0
     

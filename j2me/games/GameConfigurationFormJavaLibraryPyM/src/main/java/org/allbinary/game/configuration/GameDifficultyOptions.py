@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.graphics.displayable.screen.CommandForm import CommandForm
 
 
@@ -124,7 +126,7 @@ class GameDifficultyOptions(CommandForm):
     def getSelectedText(self) -> int:
         from javax.microedition.lcdui.ChoiceGroup import ChoiceGroup
         choiceGroup: ChoiceGroup = self.get(0)
-        value: int = int(str(choiceGroup.getString(choiceGroup.getSelectedIndex())))
+        value: int = int(int(choiceGroup.getString(choiceGroup.getSelectedIndex())))
         return value
 # from javax.microedition.lcdui.Choice import Choice
 # from javax.microedition.lcdui.ChoiceGroup import ChoiceGroup

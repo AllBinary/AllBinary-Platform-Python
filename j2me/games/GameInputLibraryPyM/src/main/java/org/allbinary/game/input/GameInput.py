@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 
 
@@ -91,7 +92,7 @@ class GameInput:
         list_: BasicArrayList = self.gameKeyEventList
         gameKeyEvent: GameKeyEvent = None
         index = list_.size()
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             gameKeyEvent = list_.objectArray[index]
             if gameKeyEvent.getSourceId() != 1:
                 list_.removeAt(index)
@@ -109,8 +110,8 @@ class GameInput:
         for index in range(0, size):
             anyType: object = removeList.objectArray[index]
             index2 = list_.size()
-            while (index2 := index2 - 1) >= 0:
-                if list_.objectArray[index2] == anyType:
+            while (index2 := index2 - 1 if index2 > -1073741823 else (index2 - 1 if index2 != -2147483648 else 2147483647)) >= 0:
+                if list_.objectArray[index2] is anyType:
                     list_.removeAt(index2)
         removeList.clear()
     

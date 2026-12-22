@@ -19,6 +19,8 @@ from java.lang.JavaThread import JavaThread
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.canvas.RunnableCanvas import RunnableCanvas
@@ -304,7 +306,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         formType2: FormType = FormTypeFactory.getInstance().getFormType()
         rectangle2: Rectangle = self.formUtil.createFormRectangle()
         scrollSelectionForm.init(rectangle2, formType2)
-        if self.getMenuForm() != ScrollSelectionFormNoneFactory.getInstance():
+        if self.getMenuForm() is not ScrollSelectionFormNoneFactory.getInstance():
             self.setMenuInputProcessor(CommandFormInputProcessor(BasicArrayListD(), -1, self, self.getMenuForm()))
         self.open()
     
@@ -359,7 +361,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         from org.allbinary.logic.string.StringMaker import StringMaker
         try:
             gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-            if gameKey != self.NONE:
+            if gameKey is not self.NONE:
                 gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                 DownGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             else:
@@ -377,7 +379,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         from org.allbinary.logic.string.StringMaker import StringMaker
         try:
             gameKey: GameKey = self.inputToGameKeyMapping.getInstanceForCanvas(self, keyCode)
-            if gameKey != self.NONE:
+            if gameKey is not self.NONE:
                 gameKeyEvent: GameKeyEvent = self.gameKeyEventFactory.getInstanceForInput(self, gameKey)
                 UpGameKeyEventHandler.getInstance().fireEvent(gameKeyEvent)
             else:
@@ -412,7 +414,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
     def isPausable(self) -> bool:
         from org.allbinary.game.displayable.canvas.NullWaitGameRunnable import NullWaitGameRunnable
         from org.allbinary.graphics.opengles.CurrentDisplayableFactory import CurrentDisplayableFactory
-        if CurrentDisplayableFactory.getInstance().getUsedRunnable() == NullWaitGameRunnable.getInstance():
+        if CurrentDisplayableFactory.getInstance().getUsedRunnable() is NullWaitGameRunnable.getInstance():
             return True
         else:
             return False
@@ -476,7 +478,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
     def demoStateChange(self) -> None:
         from org.allbinary.game.score.HighScores import HighScores
         from org.allbinary.game.score.NullHighScoresSingletonFactory import NullHighScoresSingletonFactory
-        newState: int = self.state + 1
+        newState: int = (_jw if (_jw := self.state + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if newState > 2:
             newState = 0
         elif newState == 2:
@@ -484,7 +486,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
                 newState = 0
             else:
                 highScores: HighScores = self.highScoresHelper.getNextHighScores()
-                if highScores == NullHighScoresSingletonFactory.getInstance():
+                if highScores is NullHighScoresSingletonFactory.getInstance():
                     newState = 0
                 else:
                     self.getRealHighScoresPaintable().setHighScores(highScores)
@@ -586,14 +588,14 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
             if indexedAnimationBehavior.loopIndex < 1:
                 self.timeDelayHelper.setStartTimeTNT()
             demoGameMidlet: DemoGameMidlet = self.getCustomCommandListener()
-            if self.gameCanvas != NullGameCanvas.getInstance() and java_predicate(self.gameCanvas, "isGameOver"):
+            if self.gameCanvas is not NullGameCanvas.getInstance() and java_predicate(self.gameCanvas, "isGameOver"):
                 self.stopGameDemo()
                 randomLevel: int = self.getNextRandom()
                 gameInfo: GameInfo = self.gameCanvas.getLayerManager().getGameInfo()
                 gameInfo.setCurrentLevel(randomLevel)
                 self.gameCanvas.setGameOver(False)
                 self.start()
-            elif self.gameCanvas == NullGameCanvas.getInstance() and java_predicate(demoGameMidlet, "isReady"):
+            elif self.gameCanvas is NullGameCanvas.getInstance() and java_predicate(demoGameMidlet, "isReady"):
                 if not (java_predicate(self.demoGameRunnable, "isRunning")):
                     self.startDemoGame()
                     self.demoGameRunnable.setRunning(True)
@@ -612,7 +614,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
     def stopGameDemo(self) -> None:
         from org.allbinary.game.displayable.canvas.NullGameCanvas import NullGameCanvas
         from org.allbinary.thread.ThreadUtil import ThreadUtil
-        if self.gameCanvas != NullGameCanvas.getInstance():
+        if self.gameCanvas is not NullGameCanvas.getInstance():
             self.logUtil.putF("Set Running False", self, "stopGameDemo")
             self.gameCanvas.setRunning(False)
         ThreadUtil.getInstance().join(self.canvasThread)
@@ -628,7 +630,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
         METHOD_NAME: str = "showGamePaintable"
         PreLogUtil.put(self.commonStrings.START, self, METHOD_NAME)
         isDefault: bool = java_predicate(J2MEUtil, "isHTML")
-        if self.gameCanvas != NullGameCanvas.getInstance() and (java_predicate(self.gameCanvas, "isRunning") or isDefault or SWTUtil.isSWT) and not (self.gameCanvas.getType() == NullGameCanvas.TYPE):
+        if self.gameCanvas is not NullGameCanvas.getInstance() and (java_predicate(self.gameCanvas, "isRunning") or isDefault or SWTUtil.isSWT) and not (self.gameCanvas.getType() == NullGameCanvas.TYPE):
             self.gameRunnable = self.gameCanvas.gameRunnable
             PreLogUtil.put("Showing Game", self, METHOD_NAME)
             self.setPaintableInterface(self.gameCanvas)
@@ -682,7 +684,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
             self.initPostPaint()
             self.updateDemoState()
             if features.isDefault(openGLFeatureFactory.OPENGL_AS_GAME_THREAD):
-                while self.gameCanvas == NullGameCanvas.getInstance() or not (java_predicate(self.gameCanvas, "isInitialized")):
+                while self.gameCanvas is NullGameCanvas.getInstance() or not (java_predicate(self.gameCanvas, "isInitialized")):
                     self.loopTimeHelper.setStartTimeTNT()
                     self.processGame()
                     self.processLoopSleep()
@@ -697,12 +699,17 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
                 currentDisplayableFactory.setRunnable(demoGameRunnable)
                 currentDisplayableFactory.setMyCanvas(self)
             else:
-                while java_predicate(self, "isRunning"):
-                    self.run3()
-                self.end()
+                self.runCanvasLoop()
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
         self.logUtil.putF(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
+    
+
+    # throws Exception
+    def runCanvasLoop(self) -> None:
+        while java_predicate(self, "isRunning"):
+            self.run3()
+        self.end()
     
 
     # throws Exception
@@ -771,7 +778,7 @@ class DemoCanvas(*java_bases(RunnableCanvas, GameCanvasRunnableInterface, MenuLi
     def isDemoLoading(self) -> bool:
         from org.allbinary.game.displayable.canvas.NullGameCanvas import NullGameCanvas
         gameCanvas: AllBinaryGameCanvas = self.gameCanvas
-        if gameCanvas == NullGameCanvas.getInstance():
+        if gameCanvas is NullGameCanvas.getInstance():
             return True
         elif java_predicate(gameCanvas, "isInitialized"):
             return False

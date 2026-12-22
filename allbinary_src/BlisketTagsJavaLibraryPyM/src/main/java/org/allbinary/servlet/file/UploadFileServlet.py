@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 # from javax.servlet.http.HttpServlet import HttpServlet
 
 
@@ -72,7 +74,7 @@ class UploadFileServlet(HttpServlet):
                 if AuthenticationHelperUtil.getInstance().isAuthorized(authenticationHelper, filePath):
                     self.saveFile(filePath)
                     response.setContentType("text/plain")
-                    response.getOutputStream().write(list("OK!".encode()))
+                    response.getOutputStream().write(java_get_bytes("OK!"))
                 else:
                     isError = True
                     response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "You are not Authorized")
@@ -109,8 +111,8 @@ class UploadFileServlet(HttpServlet):
             if fileItem is not None and fileItem.getSize() > 1:
                 self.fileName = HttpRequestUtil.getInstance().generateFileName(fileItem.getName())
                 if filePath.endswith("/") or filePath.endswith("\\"):
-                    filePath = filePath + self.fileName
-                file: AbFile = AbFile.createAbFile(str(URLGLOBALS.getWebappPath()) + filePath)
+                    filePath = (filePath if filePath is not None else "null") + (self.fileName if self.fileName is not None else "null")
+                file: AbFile = AbFile.createAbFile((_js if (_js := URLGLOBALS.getWebappPath()) is not None else "null") + (filePath if filePath is not None else "null"))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     stringBuffer: StringMaker = StringMaker()
                     stringBuffer.append("Uploaded File: ")

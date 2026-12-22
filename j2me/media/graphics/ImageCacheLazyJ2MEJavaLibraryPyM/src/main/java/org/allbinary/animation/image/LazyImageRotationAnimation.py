@@ -18,6 +18,8 @@ from __future__ import annotations
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.animation.RotationAnimation import RotationAnimation
 
 
@@ -83,7 +85,7 @@ class LazyImageRotationAnimation(RotationAnimation):
                 from org.allbinary.math.AngleFactory import AngleFactory
                 from org.allbinary.math.AngleInfo import AngleInfo
                 from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-                super().__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), self.animationBehavior)
+                super().__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
                 __class__._init_fields(self)
                 self.lazyImageRotationAnimation = lazyImageRotationAnimation
             

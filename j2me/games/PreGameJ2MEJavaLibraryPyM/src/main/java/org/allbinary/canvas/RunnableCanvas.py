@@ -20,6 +20,8 @@ from java.lang.JavaMonitor import java_monitor, java_wait
 from java.lang.JavaThread import JavaThread
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.graphics.displayable.MyCanvas import MyCanvas
@@ -94,7 +96,7 @@ class RunnableCanvas(*java_bases(MyCanvas, RunnableInterface)):
         from org.allbinary.util.BasicArrayList import BasicArrayList
         super().__init__(CommonStrings.getInstance().UNKNOWN, childNameList)
         __class__._init_fields(self)
-        self.logUtil.putF(str(StringMaker().append("RunnableCanvas delay: ").appendint(int(self.loopTimeHelper.delay))), self, self.commonStrings.CONSTRUCTOR)
+        self.logUtil.putF(str(StringMaker().append("RunnableCanvas delay: ").appendint(self.loopTimeHelper.delay)), self, self.commonStrings.CONSTRUCTOR)
         self.runnableCanvasRefreshHelper = RunnableCanvasRefreshHelper(self)
         if commandListener is not None:
             self.initCommands(commandListener)
@@ -136,7 +138,7 @@ class RunnableCanvas(*java_bases(MyCanvas, RunnableInterface)):
     def _isRunning_unlocked(self) -> bool:
         from org.allbinary.logic.string.StringMaker import StringMaker
         from org.allbinary.logic.string.StringUtil import StringUtil
-        if self.thread == self.currentThread:
+        if self.thread is self.currentThread:
             return self.running
         else:
             stringBuffer: StringMaker = StringMaker()
@@ -158,8 +160,8 @@ class RunnableCanvas(*java_bases(MyCanvas, RunnableInterface)):
     def setWait(self, wait: int) -> None:
         from org.allbinary.logic.string.StringMaker import StringMaker
         self.loopTimeHelper.delay = wait
-        self.pauseWait = wait * 3
-        self.logUtil.putF(str(StringMaker().append("setWait - delay: ").appendint(int(self.loopTimeHelper.delay))), self, self.commonStrings.CONSTRUCTOR)
+        self.pauseWait = (_jw if (_jw := wait * 3) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
+        self.logUtil.putF(str(StringMaker().append("setWait - delay: ").appendint(self.loopTimeHelper.delay)), self, self.commonStrings.CONSTRUCTOR)
     
 
     def getWait(self) -> int:
@@ -194,11 +196,11 @@ class RunnableCanvas(*java_bases(MyCanvas, RunnableInterface)):
     
 
     # throws Exception
-    def waitOnNotify(self, wait: int) -> None:
+    def waitOnNotify(self, wait: long) -> None:
         with self._lock:
             return __class__.__dict__["_waitOnNotify_unlocked"].__get__(self, __class__)(wait)
 
-    def _waitOnNotify_unlocked(self, wait: int) -> None:
+    def _waitOnNotify_unlocked(self, wait: long) -> None:
         if not (self.notified):
             if wait > 0:
                 self.threadObjectUtil.waitObjectFor(self, wait)
@@ -216,7 +218,7 @@ class RunnableCanvas(*java_bases(MyCanvas, RunnableInterface)):
     
 
     # throws Exception
-    def processGameSleep(self, sleep: int) -> None:
+    def processGameSleep(self, sleep: long) -> None:
         time.sleep((sleep) / 1000)
     
 
@@ -237,11 +239,11 @@ class RunnableCanvas(*java_bases(MyCanvas, RunnableInterface)):
                         self.logUtil.putF(str(stringMaker.append(self.END_PAUSE).appendlong(currentTimeMillis)), self, self.PROCESS_LOOP_SLEEP)
                         return
         elapsedTime: int = self.loopTimeHelper.getElapsedTNT()
-        wait: int = int(self.loopTimeHelper.delay)
+        wait: int = self.loopTimeHelper.delay
         if elapsedTime > wait:
             elapsedTime = wait
         else:
-            self.processGameSleep(wait - elapsedTime)
+            self.processGameSleep((_jw if (_jw := wait - elapsedTime) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
     
 
     def isSingleThread(self) -> bool:

@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.System import System
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -45,7 +46,7 @@ class GuiLog:
 
     def _showDialog_unlocked(self, msg: str) -> None:
         error: JDialog = JDialog()
-        size: int = len(msg) * 9
+        size: int = (_jw if (_jw := len(msg) * 9) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         x: int = size
         if x > 550:
             x = 550
@@ -80,7 +81,7 @@ class GuiLog:
         try:
             data: str = self.logFormatUtil.get(specialMessage, __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)), functionName, exception)
             self.showDialog(data)
-            print(data)
+            print((data if data is not None else "null"))
             return data
         except Exception as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
@@ -106,7 +107,7 @@ class GuiLog:
         try:
             data: str = self.logFormatUtil.get(specialMessage, className, functionName, exception)
             self.showDialog(data)
-            print(data)
+            print((data if data is not None else "null"))
             return data
         except Exception as e:
             PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)

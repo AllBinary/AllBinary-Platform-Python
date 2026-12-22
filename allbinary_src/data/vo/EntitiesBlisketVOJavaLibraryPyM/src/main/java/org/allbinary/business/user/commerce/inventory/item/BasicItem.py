@@ -15,7 +15,10 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import datetime
+from java.util.Calendar import Calendar
 from org.allbinary.business.user.commerce.inventory.item.ItemInterface import ItemInterface
 
 
@@ -245,7 +248,7 @@ class BasicItem(ItemInterface):
         from org.allbinary.logic.string.StringValidationUtil import StringValidationUtil
         self.downloads = value
         if not (StringValidationUtil.getInstance().isEmpty(self.downloads)):
-            downloadInteger: int = str(self.downloads)
+            downloadInteger: int = int(self.downloads)
             if int(downloadInteger) != 0:
                 self.setDownloadable(True)
     
@@ -430,7 +433,7 @@ class BasicItem(ItemInterface):
         hashMap.put(self.basicItemData.SMALLIMAGE, self.smallImage)
         hashMap.put(self.basicItemData.MEDIUMIMAGE, self.mediumImage)
         hashMap.put(self.basicItemData.LARGEIMAGE, self.largeImage)
-        calendar: datetime.datetime = datetime.datetime.now()
+        calendar: Calendar = Calendar.getInstance()
         time: str = str(int(calendar.getTimeInMillis()))
         hashMap.put(EntryData.getInstance().LASTMODIFIED, time)
         hashMap.put(self.basicItemData.PRICE, str(self.price))
@@ -471,7 +474,7 @@ class BasicItem(ItemInterface):
         values.add(self.getSmallImage())
         values.add(self.getMediumImage())
         values.add(self.getLargeImage())
-        calendar: datetime.datetime = datetime.datetime.now()
+        calendar: Calendar = Calendar.getInstance()
         time: str = str(int(calendar.getTimeInMillis()))
         values.add(time)
         values.add(time)

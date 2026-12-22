@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
@@ -110,7 +111,7 @@ class MiniMapLayer(*java_bases(AllBinaryLayer, GeographicMapCellPositionEventLis
         nextColorCompositeInterface: ColorCompositeInterface = None
         for index in range(0, size):
             nextColorCompositeInterface = self.list_.get(index)
-            if nextColorCompositeInterface == colorCompositeInterface:
+            if nextColorCompositeInterface is colorCompositeInterface:
                 layerIndex = index
                 break
         geographicMapCellPosition: GeographicMapCellPosition = self.geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent.getGeographicMapCellPosition())
@@ -120,7 +121,7 @@ class MiniMapLayer(*java_bases(AllBinaryLayer, GeographicMapCellPositionEventLis
             basicColor: BasicColor = colorCompositeInterface.getBasicColorP()
             self.basicColorList.add(basicColor)
             self.positionList.add(point)
-            layerIndex = self.basicColorList.size() - 1
+            layerIndex = (_jw if (_jw := self.basicColorList.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         else:
             self.positionList.set(layerIndex, point)
     
@@ -136,7 +137,7 @@ class MiniMapLayer(*java_bases(AllBinaryLayer, GeographicMapCellPositionEventLis
         point: GPoint = None
         basicColor: BasicColor = None
         index = length
-        while (index := index - 1) >= 0:
+        while (index := index - 1 if index > -1073741823 else (index - 1 if index != -2147483648 else 2147483647)) >= 0:
             point = localPositionList.get(index)
             basicColor = localBasicColorList.get(index)
             graphics.setColor(int(basicColor))

@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 
 
@@ -34,11 +36,11 @@ class LicenseClientAndServerTest:
         from org.allbinary.business.init.LicenseInitInfoUtil import LicenseInitInfoUtil
         from org.allbinary.globals.PATH_GLOBALS import PATH_GLOBALS
         __class__._init_fields(self)
-        LicenseInitInfoUtil.getInstance().setFilePath(PrintLicenseInitInfo.PATH + PATH_GLOBALS.getInstance().INIT_PATH)
+        LicenseInitInfoUtil.getInstance().setFilePath((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + (_js if (_js := PATH_GLOBALS.getInstance().INIT_PATH) is not None else "null"))
         for index in range(1, len(options)):
             self.vector.add(options[index])
         if len(options) < 2:
-            file: File = File(str(PrintLicenseInitInfo.PATH) + "testlicenseservers.txt")
+            file: File = File((PrintLicenseInitInfo.PATH if PrintLicenseInitInfo.PATH is not None else "null") + "testlicenseservers.txt")
             reader: FileReader = FileReader(file)
             lineNumberReader: LineNumberReader = LineNumberReader(reader)
             while lineNumberReader.ready():
@@ -77,14 +79,14 @@ class LicenseClientAndServerTest:
                         stringBuffer.append(PROCESSING)
                         stringBuffer.append(str(abeLicenseInterface))
                     stringBuffer.append(END)
-                    self.logUtil.putF(RESULT + str(stringBuffer), self, "test")
+                    self.logUtil.putF((RESULT if RESULT is not None else "null") + (_js if (_js := str(stringBuffer)) is not None else "null"), self, "test")
                     stringBuffer.delete(0, stringBuffer.length())
                 except Exception as e:
                     list_.add(serverName)
-                    self.logUtil.put("Test Error: " + str(stringBuffer), self, "test", e)
-            self.logUtil.putF("Total Servers Failed: " + str(list_.size()) + " Failed Servers: " + str(list_), self, "test")
+                    self.logUtil.put("Test Error: " + (_js if (_js := str(stringBuffer)) is not None else "null"), self, "test", e)
+            self.logUtil.putF("Total Servers Failed: " + str(list_.size()) + " Failed Servers: " + (_js if (_js := str(list_)) is not None else "null"), self, "test")
         except Exception as e:
-            self.logUtil.put("Test Error: " + str(stringBuffer), self, "test", e)
+            self.logUtil.put("Test Error: " + (_js if (_js := str(stringBuffer)) is not None else "null"), self, "test", e)
     
 
     @staticmethod

@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -50,10 +52,10 @@ class BasicCryptUtil:
                 break
             buffer.write(ch)
         decrypted: list[int] = cryptInterface.decrypt(buffer.toByteArray())
-        decryptedString: str = bytes(decrypted).decode()
+        decryptedString: str = java_new_string(decrypted)
         index: int = decryptedString.find(self.XML_START)
         if index > 0:
-            decryptedString = decryptedString[index:]
+            decryptedString = java_substring(decryptedString, index)
         return ByteArrayInputStream(self.tsUtil.getByteArray(decryptedString))
 # from java.io.ByteArrayInputStream import ByteArrayInputStream
 # from java.io.ByteArrayOutputStream import ByteArrayOutputStream

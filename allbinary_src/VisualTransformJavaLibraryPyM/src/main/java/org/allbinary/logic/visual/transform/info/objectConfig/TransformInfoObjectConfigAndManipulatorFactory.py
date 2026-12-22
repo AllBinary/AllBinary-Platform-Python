@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase import TransformInfoObjectConfigAndManipulatorFactoryBase
 
@@ -82,7 +83,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
         except Exception as e:
             error: str = "Failed To Get Instance: "
             if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
+                error = (error if error is not None else "null") + (_js if (_js := transformInfoInterface.getName()) is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()
             , self.commonStrings.GET_INSTANCE, e)
@@ -109,7 +110,7 @@ class TransformInfoObjectConfigAndManipulatorFactory(TransformInfoObjectConfigAn
         except Exception as e:
             error: str = "Failed To Get Instance: "
             if transformInfoInterface is not None:
-                error = error + transformInfoInterface.getName()
+                error = (error if error is not None else "null") + (_js if (_js := transformInfoInterface.getName()) is not None else "null")
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance_j0()
             , "getInstance(document)", e)

@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from org.allbinary.data.generator.IdGeneratorInterface import IdGeneratorInterface
 
@@ -82,7 +84,7 @@ class UniqueIdGenerator(IdGeneratorInterface):
             self.id = idData.readLong()
             idOutFile: AbFileOutputStream = AbFileOutputStream.createFromAbFile(self.newFile)
             idOutData = AbDataOutputStream(idOutFile)
-            idOutData.writeLong(self.id + 1)
+            idOutData.writeLong((_jw if (_jw := self.id + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000))
             idLong: int = int(self.id)
             return str(idLong)
         except Exception as e:

@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from java.lang.JavaRuntimeStatic import java_bases
@@ -126,14 +127,14 @@ class BasicEmailQueue(*java_bases(BasicQueue, EmailQueueInterface)):
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Sending: " + str(emailInterface.log()), self, "send")
+                self.logUtil.putF("Sending: " + (_js if (_js := emailInterface.log()) is not None else "null"), self, "send")
             Transport.send(emailInterface.getMimeMessage())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.putF("Email Send Debug: " + str(emailInterface.getDebugInfo()), self, "send")
+                self.logUtil.putF("Email Send Debug: " + (_js if (_js := emailInterface.getDebugInfo()) is not None else "null"), self, "send")
             return True
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
-                self.logUtil.put("Failed Email Send Debug: " + str(emailInterface.getDebugInfo()), self, "send", e)
+                self.logUtil.put("Failed Email Send Debug: " + (_js if (_js := emailInterface.getDebugInfo()) is not None else "null"), self, "send", e)
             return False
 # from javax.mail.Transport import Transport
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

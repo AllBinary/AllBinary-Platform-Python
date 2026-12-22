@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface import StoreFrontOrdersHistoryStatisticsInterface
 
 
@@ -47,7 +49,7 @@ class StoreFrontOrdersHistoryStatistics(StoreFrontOrdersHistoryStatisticsInterfa
         size: int = orderHistoryInterfaceVector.size()
         for index in range(0, size):
             orderHistoryInterface = orderHistoryInterfaceVector.get(index)
-            numberOfOrders = numberOfOrders + 1
+            numberOfOrders = (_jw if (_jw := numberOfOrders + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
             self.subTotalMoney.add(orderHistoryInterface.getSubTotal())
             self.shippingCostMoney.add(orderHistoryInterface.getShippingCost())
             self.taxesMoney.add(orderHistoryInterface.getTaxes())

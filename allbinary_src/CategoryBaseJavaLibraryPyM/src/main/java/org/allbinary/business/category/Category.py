@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from org.allbinary.business.category.CategoryInterface import CategoryInterface
 
@@ -102,7 +104,7 @@ class Category(CategoryInterface):
     # throws Exception
     def getFilePath(self) -> AbPath:
         from org.allbinary.logic.io.path.AbPath import AbPath
-        return AbPath(str(self.getRootFilePath()) + str(self.getProperties().getPath(self.getHierarchy())), self.getProperties().getFileName())
+        return AbPath((_js if (_js := str(self.getRootFilePath())) is not None else "null") + (_js if (_js := str(self.getProperties().getPath(self.getHierarchy()))) is not None else "null"), self.getProperties().getFileName())
     
 
     # throws Exception
@@ -166,7 +168,7 @@ class Category(CategoryInterface):
             if self.CATEGORY == self.typeVector.get(index):
                 anyType: object = self.childCategoryVector.get(index)
                 currentCategoryInterface: CategoryInterface = anyType
-                if currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface.getProperties().getValue()) == 0:
+                if java_compare_to(currentCategoryInterface.getProperties().getValue(), categoryInterface.getProperties().getValue()) == 0:
                     removalVector.add(currentCategoryInterface)
                     bool_return = True
         self.removal(removalVector)
@@ -198,14 +200,14 @@ class Category(CategoryInterface):
             anyType: object = self.childCategoryVector.get(index)
             if self.PROPERTIES == self.typeVector.get(index):
                 categoryPropertiesInterface: CategoryPropertiesInterface = anyType
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
+                if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
                     removalVector.add(categoryPropertiesInterface)
                     bool_return = True
                     break
             elif self.CATEGORY == self.typeVector.get(index):
                 existingCategoryInterface: CategoryInterface = anyType
                 categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface.getProperties()
-                if categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0:
+                if java_compare_to(categoryInterface.getProperties().getValue(), categoryPropertiesInterface.getValue()) == 0:
                     removalVector.add(existingCategoryInterface)
                     bool_return = True
                     break

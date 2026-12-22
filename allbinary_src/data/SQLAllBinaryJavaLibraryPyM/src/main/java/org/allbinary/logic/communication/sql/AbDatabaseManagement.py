@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 
 
@@ -124,7 +126,7 @@ class AbDatabaseManagement(AbSqlBean):
                 self.addDbUser(hostName, db, userName, password)
             return True
         except Exception as e:
-            self.logUtil.put(self.UNABLE_TO_CREATE_USER + userName, self, self.METHOD_ADD_USER, e)
+            self.logUtil.put((self.UNABLE_TO_CREATE_USER if self.UNABLE_TO_CREATE_USER is not None else "null") + (userName if userName is not None else "null"), self, self.METHOD_ADD_USER, e)
             return False
 
     def addDbUser(self, *args):
@@ -135,13 +137,13 @@ class AbDatabaseManagement(AbSqlBean):
 
     def addDb(self, db: str) -> bool:
         try:
-            sqlStatement: str = str(self.sqlStrings.CREATE_DATABASE) + db
+            sqlStatement: str = (self.sqlStrings.CREATE_DATABASE if self.sqlStrings.CREATE_DATABASE is not None else "null") + (db if db is not None else "null")
             self.sqlCommandLog.append(sqlStatement)
             self.sqlCommandLog.append(self.commonSeps.NEW_LINE)
             java_super_call(super(), "executeSQLStatement", sqlStatement)
             return True
         except Exception as e:
-            self.logUtil.put(self.UNABLE_TO_CREATE_DATABASE + db, self, self.METHOD_ADD_DB, e)
+            self.logUtil.put((self.UNABLE_TO_CREATE_DATABASE if self.UNABLE_TO_CREATE_DATABASE is not None else "null") + (db if db is not None else "null"), self, self.METHOD_ADD_DB, e)
             return False
 # from java.net.InetAddress import InetAddress
 # from org.allbinary.business.init.db.DatabaseConnectionInfoInterface import DatabaseConnectionInfoInterface

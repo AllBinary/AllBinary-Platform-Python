@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_super_call
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.logic.communication.sql.AbSqlBean import AbSqlBean
 from org.allbinary.data.tables.generator.IdGeneratorEntityInterface import IdGeneratorEntityInterface
@@ -57,7 +59,7 @@ class IdGeneratorEntity(*java_bases(AbSqlBean, IdGeneratorEntityInterface)):
         keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(self.NAME, name)
         hashMap: HashMap = java_super_call(super(), "getRow", keysAndValues)
-        if (hashMap.get(self.NAME)).compareTo(name) != 0:
+        if java_compare_to((hashMap.get(self.NAME)), name) != 0:
             raise Exception("results do not match")
         value: str = hashMap.get(self.VALUE)
         return int(value)
@@ -85,7 +87,7 @@ class IdGeneratorEntity(*java_bases(AbSqlBean, IdGeneratorEntityInterface)):
         from org.allbinary.logic.StdUtil import StdUtil
         map: HashMap = StdUtil.getInstance().createHashMap()
         map.put(self.NAME, name)
-        map.put(self.VALUE, value)
+        map.put(self.VALUE, str(value))
         self.update(map)
     
 

@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from java.lang.JavaRuntimeStatic import java_bases
@@ -80,8 +81,8 @@ class TestingInputSingleton(*java_bases(AllBinaryGameLayer, GameInputInterface))
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.up()
-        self.inputProcessorArray[Canvas.UP] = _JavaListenerN66410()
-            
+        self.inputProcessorArray.__setitem__(Canvas.UP, _JavaListenerN66410()
+            )
         _java_listener_owner = self
         class _JavaListenerN66558(GameInputProcessor):
             
@@ -92,8 +93,8 @@ class TestingInputSingleton(*java_bases(AllBinaryGameLayer, GameInputInterface))
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.down()
-        self.inputProcessorArray[Canvas.DOWN] = _JavaListenerN66558()
-            
+        self.inputProcessorArray.__setitem__(Canvas.DOWN, _JavaListenerN66558()
+            )
         _java_listener_owner = self
         class _JavaListenerN66706(GameInputProcessor):
             
@@ -104,8 +105,8 @@ class TestingInputSingleton(*java_bases(AllBinaryGameLayer, GameInputInterface))
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.left()
-        self.inputProcessorArray[Canvas.LEFT] = _JavaListenerN66706()
-            
+        self.inputProcessorArray.__setitem__(Canvas.LEFT, _JavaListenerN66706()
+            )
         _java_listener_owner = self
         class _JavaListenerN66854(GameInputProcessor):
             
@@ -116,8 +117,8 @@ class TestingInputSingleton(*java_bases(AllBinaryGameLayer, GameInputInterface))
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.right()
-        self.inputProcessorArray[Canvas.RIGHT] = _JavaListenerN66854()
-            
+        self.inputProcessorArray.__setitem__(Canvas.RIGHT, _JavaListenerN66854()
+            )
         _java_listener_owner = self
         class _JavaListenerN67002(GameInputProcessor):
             
@@ -128,8 +129,8 @@ class TestingInputSingleton(*java_bases(AllBinaryGameLayer, GameInputInterface))
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.strafeLeft()
-        self.inputProcessorArray[Canvas.KEY_NUM7] = _JavaListenerN67002()
-            
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM7, _JavaListenerN67002()
+            )
         _java_listener_owner = self
         class _JavaListenerN67150(GameInputProcessor):
             
@@ -140,8 +141,8 @@ class TestingInputSingleton(*java_bases(AllBinaryGameLayer, GameInputInterface))
                 from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
                 from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
                 testInputInterface.strafeRight()
-        self.inputProcessorArray[Canvas.KEY_NUM9] = _JavaListenerN67150()
-            
+        self.inputProcessorArray.__setitem__(Canvas.KEY_NUM9, _JavaListenerN67150()
+            )
         GameInputProcessorUtil.init(self.inputProcessorArray)
     
 

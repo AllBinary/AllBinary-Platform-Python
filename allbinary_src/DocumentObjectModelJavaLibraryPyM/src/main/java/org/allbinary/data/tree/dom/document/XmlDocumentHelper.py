@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaMonitor import java_monitor, java_wait
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -55,9 +57,13 @@ class XmlDocumentHelper:
     def createTransformer_j2(self, indent: int, ignoreDeclaration: bool) -> Transformer:
         from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
         from org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
+        from org.allbinary.data.tree.dom.XslHelper import XslHelper
         booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-        transformerFactory: TransformerFactory = TransformerFactory.newInstance()
-        transformerFactory.setAttribute(self.INDENT_NUMBER, indent)
+        transformerFactory: TransformerFactory = XslHelper.getInstance().newTransformerFactory()
+        try:
+            transformerFactory.setAttribute(self.INDENT_NUMBER, indent)
+        except ValueError as e:
+            pass
         transformer: Transformer = transformerFactory.newTransformer()
         transformer.setOutputProperty(OutputKeys.ENCODING, CharacterSetData.getInstance().UTF_8)
         transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, (booleanFactory.YES if ignoreDeclaration else booleanFactory.NO))
@@ -102,12 +108,13 @@ class XmlDocumentHelper:
     @staticmethod
     def toString(document: Document) -> str:
         from java.io.ByteArrayOutputStream import ByteArrayOutputStream
+        from org.allbinary.data.tree.dom.XslHelper import XslHelper
         from org.w3c.dom.Document import Document
         try:
             domSource: DOMSource = DOMSource(document)
             byteArrayOutputStream: ByteArrayOutputStream = ByteArrayOutputStream()
             streamResult: StreamResult = StreamResult(byteArrayOutputStream)
-            copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            copyTransformerFactory: TransformerFactory = XslHelper.getInstance().newTransformerFactory()
             copyTransformer: Transformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
             return str(byteArrayOutputStream)
@@ -127,6 +134,7 @@ class XmlDocumentHelper:
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
 # from org.allbinary.logic.java.characters.CharacterSetData import CharacterSetData
+# from org.allbinary.data.tree.dom.XslHelper import XslHelper
 # from org.w3c.dom.Document import Document
 # from org.xml.sax.InputSource import InputSource
 

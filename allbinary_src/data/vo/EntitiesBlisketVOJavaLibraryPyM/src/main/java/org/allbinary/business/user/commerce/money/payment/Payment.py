@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import java_bases
 from org.allbinary.data.tree.dom.DomNodeInterface import DomNodeInterface
 from org.allbinary.business.user.commerce.money.payment.PaymentInterface import PaymentInterface
@@ -81,7 +83,7 @@ class Payment(*java_bases(PaymentInterface, DomNodeInterface)):
         self.number = SuperCrypt(int(int(self.encryption))).decrypt(payment.get(PaymentData.NUMBER))
         self.id = payment.get(PaymentData.ID)
         def_: str = payment.get(EntryData.getInstance().DEFAULT)
-        if def_ is not None and ((def_ > EntryData.getInstance().DEFAULT) - (def_ < EntryData.getInstance().DEFAULT)) == 0:
+        if def_ is not None and java_compare_to(def_, EntryData.getInstance().DEFAULT) == 0:
             self.isDefault_field = True
         else:
             self.isDefault_field = False
@@ -138,13 +140,13 @@ class Payment(*java_bases(PaymentInterface, DomNodeInterface)):
         from org.allbinary.business.user.commerce.money.payment.types.CreditCardType import CreditCardType
         stringUtil: StringUtil = StringUtil.getInstance()
         aFalse: bool = False
-        if self.name is None or ((self.name > stringUtil.EMPTY_STRING) - (self.name < stringUtil.EMPTY_STRING)) == 0:
+        if self.name is None or java_compare_to(self.name, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.type_ is None or ((self.type_ > stringUtil.EMPTY_STRING) - (self.type_ < stringUtil.EMPTY_STRING)) == 0:
+        if self.type_ is None or java_compare_to(self.type_, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.expiration is None or ((self.expiration > stringUtil.EMPTY_STRING) - (self.expiration < stringUtil.EMPTY_STRING)) == 0:
+        if self.expiration is None or java_compare_to(self.expiration, stringUtil.EMPTY_STRING) == 0:
             return aFalse
-        if self.number is None or ((self.number > stringUtil.EMPTY_STRING) - (self.number < stringUtil.EMPTY_STRING)) == 0:
+        if self.number is None or java_compare_to(self.number, stringUtil.EMPTY_STRING) == 0:
             return aFalse
         if len(self.number) > CreditCardType.MAXLEN:
             return aFalse
@@ -271,7 +273,7 @@ class Payment(*java_bases(PaymentInterface, DomNodeInterface)):
         from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
         from org.allbinary.business.user.commerce.money.payment.PaymentData import PaymentData
         if len(self.number) > PaymentData.MIN and len(self.number) <= PaymentData.MAX:
-            return self.number[len(self.number) - 4:]
+            return java_substring(self.number, (_jw if (_jw := len(self.number) - 4) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         else:
             return "Invalid #"
     

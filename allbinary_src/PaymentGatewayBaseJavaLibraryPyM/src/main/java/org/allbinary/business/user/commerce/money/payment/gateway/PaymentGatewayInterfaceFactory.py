@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactoryInterface import PaymentGatewayInterfaceFactoryInterface
 
 
@@ -74,7 +76,7 @@ class PaymentGatewayInterfaceFactory(PaymentGatewayInterfaceFactoryInterface):
             gatewayName: str = hashMap.get(str(PaymentGatewayData.NAME))
             paymentType: BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(gatewayName)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
-                self.logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + paymentType.getName() + " with: " + str(hashMap), self, commonStrings.GET_INSTANCE)
+                self.logUtil.putF("Getting PaymentGatewayInterface for PaymentType: " + (_js if (_js := paymentType.getName()) is not None else "null") + " with: " + java_str(hashMap), self, commonStrings.GET_INSTANCE)
             paymentGatewayInterfaceFactoryInterface: PaymentGatewayInterfaceFactoryInterface = paymentType.getPaymentGatewayInterfaceFactoryInterface()
             return paymentGatewayInterfaceFactoryInterface.getInstance(hashMap)
         except Exception as e:

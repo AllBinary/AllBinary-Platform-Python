@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -48,7 +50,7 @@ class AbSqlTableUtil:
 
     def _backupTable_unlocked(self, abSqlTable: AbSqlTable) -> str:
         tableName: str = abSqlTable.getTableName()
-        return self.TABLE_LABEL + tableName + " Backup Failed"
+        return (self.TABLE_LABEL if self.TABLE_LABEL is not None else "null") + (tableName if tableName is not None else "null") + " Backup Failed"
     
 
     def restoreTable(self, abSqlTable: AbSqlTable, portion: Portion) -> str:

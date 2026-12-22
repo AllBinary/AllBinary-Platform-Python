@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from java.lang.System import System
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 
@@ -62,7 +64,7 @@ class FileLog:
             canWrite: bool = FileLog.logFile.canWrite()
             return canWrite
         except Exception as e:
-            print("Error Creating Log: " + str(e))
+            print("Error Creating Log: " + java_str(e))
             return False
     
 
@@ -82,7 +84,7 @@ class FileLog:
             stringMaker: StringMaker = StringMaker()
             FileLog.logFileBak = File(FileLog.logPath, str(stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex)))
             while java_predicate(FileLog.logFileBak, "isFile"):
-                FileLog.backupIndex += 1
+                FileLog.backupIndex = FileLog.backupIndex + 1 if FileLog.backupIndex != 2147483647 else -2147483648
                 stringMaker.delete(0, stringMaker.length())
                 FileLog.logFileBak = File(FileLog.logPath, str(stringMaker.append(FileLog.backupFileName).append(CommonSeps.getInstance().PERIOD).appendint(FileLog.backupIndex)))
             line: str = ""
@@ -98,7 +100,7 @@ class FileLog:
             FileLog.logFile.delete()
             return True
         except Exception as e:
-            print("Error Creating Backup: " + str(e))
+            print("Error Creating Backup: " + java_str(e))
             return False
     
 
@@ -127,24 +129,24 @@ class FileLog:
                 FileLog.createLogFileBackup()
                 if FileLog.createLogFile() == False:
                     return str("Log File Creation Error")
-            length: int = __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(FileLog.logFile)
+            length: int = FileLog.logFile.length()
             if length > FileLog.logLength:
                 if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
                     return str("Couldn't Create a Backup file")
-            className: str = str(FileLog.stringUtil.NULL_STRING)
+            className: str = java_new_string(FileLog.stringUtil.NULL_STRING)
             if functionName is None:
-                functionName = str(FileLog.stringUtil.NULL_STRING)
+                functionName = java_new_string(FileLog.stringUtil.NULL_STRING)
             if specialMessage is None:
-                specialMessage = str(FileLog.stringUtil.NULL_STRING)
+                specialMessage = java_new_string(FileLog.stringUtil.NULL_STRING)
             if __import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)) is not None:
-                className = str(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
+                className = java_new_string(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(anyType)))
             message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
             FileLog.fileOut.write(message, 0, len(message))
             FileLog.fileOut.newLine()
             FileLog.fileOut.flush()
-            return str(str(FileLog.ORG_ALLBINARY) + message)
+            return java_new_string((FileLog.ORG_ALLBINARY if FileLog.ORG_ALLBINARY is not None else "null") + (message if message is not None else "null"))
         except Exception as e:
-            return str("Error: " + str(e))
+            return java_new_string("Error: " + java_str(e))
     
 
     # Java overloaded method with the same parameter count: Python keeps the last definition
@@ -172,21 +174,21 @@ class FileLog:
                 FileLog.createLogFileBackup()
                 if FileLog.createLogFile() == False:
                     return str("Log File Creation Error")
-            length: int = __import__("java.lang.JavaRuntimeStatic", fromlist=["java_length"]).java_length(FileLog.logFile)
+            length: int = FileLog.logFile.length()
             if length > FileLog.logLength:
                 if not (FileLog.createLogFileBackup()) or FileLog.createLogFile() == False:
                     return str("Couldn't Create a Backup file")
             if functionName is None:
-                functionName = str(FileLog.stringUtil.NULL_STRING)
+                functionName = java_new_string(FileLog.stringUtil.NULL_STRING)
             if specialMessage is None:
-                specialMessage = str(FileLog.stringUtil.NULL_STRING)
+                specialMessage = java_new_string(FileLog.stringUtil.NULL_STRING)
             message: str = LogFormatUtil.getInstance().get(className, functionName, specialMessage, exception)
             FileLog.fileOut.write(message, 0, len(message))
             FileLog.fileOut.newLine()
             FileLog.fileOut.flush()
-            return str(str(FileLog.ORG_ALLBINARY) + message)
+            return java_new_string((FileLog.ORG_ALLBINARY if FileLog.ORG_ALLBINARY is not None else "null") + (message if message is not None else "null"))
         except Exception as e:
-            return str("Error: " + str(e))
+            return java_new_string("Error: " + java_str(e))
 
     @staticmethod
     def put(*args):
@@ -203,7 +205,7 @@ class FileLog:
 
     @staticmethod
     def getFilePath() -> str:
-        return FileLog.logPath + FileLog.fileName
+        return (FileLog.logPath if FileLog.logPath is not None else "null") + (FileLog.fileName if FileLog.fileName is not None else "null")
 # from java.io.BufferedReader import BufferedReader
 # from java.io.BufferedWriter import BufferedWriter
 # from java.io.File import File
@@ -228,12 +230,12 @@ def _FileLog_extension() -> object:
 lazy_static(FileLog, "extension", _FileLog_extension)
 
 def _FileLog_fileName() -> object:
-    return str("log." + str(FileLog.extension))
+    return java_new_string("log." + (FileLog.extension if FileLog.extension is not None else "null"))
 
 lazy_static(FileLog, "fileName", _FileLog_fileName)
 
 def _FileLog_backupFileName() -> object:
-    return FileLog.fileName.concat(".bak")
+    return (FileLog.fileName + ".bak")
 
 lazy_static(FileLog, "backupFileName", _FileLog_backupFileName)
 

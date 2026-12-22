@@ -21,6 +21,8 @@ from java.lang.JavaRuntimeStatic import java_new_inner
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
 from java.lang.JavaRuntimeStatic import java_predicate
 from java.lang.JavaRuntimeStatic import java_divide
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from java.lang.JavaRuntimeStatic import lazy_static
 from org.allbinary.canvas.Processor import Processor
@@ -66,7 +68,7 @@ class ImageCache(ImageCacheBase):
             if size == 0:
                 progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
-            elif self._java_outer.totalLoaded > int(size / 12):
+            elif self._java_outer.totalLoaded > java_idiv(size, 12):
                 progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
                 progressCanvas.endIfPaintedSinceStart()
                 self._java_outer.endProcessor = java_new_inner(self, ImageCache.NotHTMLEndProcessor)
@@ -214,7 +216,7 @@ class ImageCache(ImageCacheBase):
             if java_predicate(self.loadNowList, "isEmpty") and (not (isHTML) or self.firstTime):
                 progressCanvas.endFromInitialLazyLoadingComplete()
             else:
-                if self.totalLoaded % 10 == 0:
+                if java_irem(self.totalLoaded, 10) == 0:
                     progressCanvas.addNormalPortion(1, self.LOAD_IMAGE_FOR_ANIMATION)
     
 
@@ -276,7 +278,7 @@ class ImageCache(ImageCacheBase):
             if image.getImage() is not None:
                 if image.setReady():
                     if java_predicate(image, "isReady"):
-                        self.totalLoaded += 1
+                        self.totalLoaded = self.totalLoaded + 1 if self.totalLoaded != 2147483647 else -2147483648
                         return True
             else:
                 key: str = image.getName()
@@ -312,18 +314,18 @@ class ImageCache(ImageCacheBase):
         from javax.microedition.lcdui.NullImage import NullImage
         foundIndex: int = self.getIndexWH(width, height)
         image: Image = self.getFromAvailable(foundIndex, width, height)
-        if image == NullImage.NULL_IMAGE:
-            self.volume += width * height
+        if image is NullImage.NULL_IMAGE:
+            self.volume = (_jw if (_jw := self.volume + width * height) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if self.volume > 32000:
                 self.tsUtil.gc()
                 self.volume = 0
             image = self.createImage(caller, width, height)
-            if self.nextIndex > len(self.widths) - 1:
+            if self.nextIndex > (_jw if (_jw := len(self.widths) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 if foundIndex == -1:
                     foundIndex = self.nextIndex
                     self.widths[self.nextIndex] = width
                     self.heights[self.nextIndex] = height
-                    self.nextIndex += 1
+                    self.nextIndex = self.nextIndex + 1 if self.nextIndex != 2147483647 else -2147483648
                 self.listOfList[foundIndex].add(image)
         return image
     
@@ -337,7 +339,7 @@ class ImageCache(ImageCacheBase):
         from org.allbinary.logic.string.StringUtil import StringUtil
         from org.allbinary.system.Memory import Memory
         image: Image = self.getImage(key)
-        if image == NullImage.NULL_IMAGE:
+        if image is NullImage.NULL_IMAGE:
             inputStream: InputStream = None
             try:
                 image = self.createImageFromInputStream(key, inputStream)

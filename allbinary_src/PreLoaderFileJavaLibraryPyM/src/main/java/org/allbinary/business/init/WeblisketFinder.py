@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.System import System
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from java.lang.JavaRuntimeStatic import lazy_static
 
 
@@ -65,7 +67,7 @@ class WeblisketFinder:
             end: int = filePath.find(WeblisketFinder.KEY)
             if end < 0:
                 return None
-            return filePath[0:end]
+            return java_substring(filePath, 0, end)
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, "getInstallationPath", e)
@@ -79,7 +81,7 @@ class WeblisketFinder:
         from org.allbinary.util.BasicArrayList import BasicArrayList
         stringUtil: StringUtil = StringUtil.getInstance()
         vector: BasicArrayList = WeblisketFinder.getInstance().findAll(stringUtil.EMPTY_STRING)
-        print(vector.size())
+        print(str(vector.size()))
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory import LogConfigTypeFactory
 # from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes

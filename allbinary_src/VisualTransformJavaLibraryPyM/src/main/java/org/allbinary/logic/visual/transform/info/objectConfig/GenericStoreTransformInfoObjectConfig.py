@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from java.lang.JavaRuntimeStatic import java_inherited_overloads
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 from org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig import TransformInfoObjectConfig
 
 
@@ -103,9 +105,9 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         storeName: str = transformInfoHttpStoreInterface.getStoreName()
         hashMap: HashMap = self.createHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
         transformInfoObjectConfigData: TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        hashMap.put(transformInfoObjectConfigData.VARKEY + StoreFrontData.getInstance().NAME, storeName)
+        hashMap.put((transformInfoObjectConfigData.VARKEY if transformInfoObjectConfigData.VARKEY is not None else "null") + (_js if (_js := StoreFrontData.getInstance().NAME) is not None else "null"), storeName)
         pageName: str = TransformTemplateCustomizerUtil.getInstance().getPageNameHack(self.getTransformInfoInterface().getName(), storeName)
-        hashMap.put(transformInfoObjectConfigData.VARKEY + TransformInfoData.getInstance().PARTIAL, pageName)
+        hashMap.put((transformInfoObjectConfigData.VARKEY if transformInfoObjectConfigData.VARKEY is not None else "null") + (_js if (_js := TransformInfoData.getInstance().PARTIAL) is not None else "null"), pageName)
         return hashMap
     
 
@@ -129,13 +131,13 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         propertiesHashMap: HashMap = transformInfoHttpStoreInterface.getPropertiesHashMap()
         templateNameOverride: str = StringUtil.getInstance().getNonNull(propertiesHashMap.get(TransformInfoData.getInstance().PARTIAL))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("TemplateNameOverride: " + templateNameOverride, self, "generate()")
+            self.logUtil.putF("TemplateNameOverride: " + (templateNameOverride if templateNameOverride is not None else "null"), self, "generate()")
         templateNameStringBuffer: StringMaker = StringMaker()
         templateNameStringBuffer.append(storeName)
         templateNameStringBuffer.append(templateNameOverride)
         templateNameStringBuffer.append(CommonSeps.getInstance().SPACE)
         templateNameStringBuffer.append(RootTransformInfoData.NAME)
-        templateNameKey: str = TransformInfoObjectConfigData.getInstance().VARKEY + TransformInfoData.getInstance().OWNER
+        templateNameKey: str = (_js if (_js := TransformInfoObjectConfigData.getInstance().VARKEY) is not None else "null") + (_js if (_js := TransformInfoData.getInstance().OWNER) is not None else "null")
         if objectConfigDocumentString.find(templateNameKey) != -1:
             templateInterface: TransformTemplateInterface = TransformTemplateFactory.getInstance().getInstance(self.abeClientInformation, str(templateNameStringBuffer), transformInfoHttpStoreInterface.getPropertiesHashMap(), transformInfoHttpStoreInterface.getPageContext())
             selectedTemplate: str = templateInterface.getName()
@@ -155,7 +157,7 @@ class GenericStoreTransformInfoObjectConfig(TransformInfoObjectConfig):
         replace: Replace = Replace(hashMap)
         newObjectConfigDocument: Document = DomDocumentHelper.create(replace.all(objectConfigDocumentString))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
-            self.logUtil.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
+            self.logUtil.putF("Final ObjectConfig: " + (_js if (_js := XmlDocumentHelper.toString(newObjectConfigDocument)) is not None else "null"), self, "generate()")
         return newObjectConfigDocument
 
     def generate(self, *args):

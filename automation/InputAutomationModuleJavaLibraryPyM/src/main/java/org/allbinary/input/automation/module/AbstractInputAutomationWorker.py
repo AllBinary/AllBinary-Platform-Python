@@ -18,6 +18,8 @@ from __future__ import annotations
 import time
 from java.lang.JavaThread import JavaThread
 from java.lang.JavaRuntimeStatic import java_predicate
+from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
+from java.lang.JavaRuntimeStatic import java_substring, java_last_index_of, java_split, java_get_bytes, java_new_string, java_int_to_string
 import threading
 from org.allbinary.thread.RunnableInterface import RunnableInterface
 
@@ -82,7 +84,7 @@ class AbstractInputAutomationWorker(RunnableInterface):
     def _startDataWorkers_unlocked(self) -> None:
         if not (self.isAnyDataWorkerRunning()):
             self.captureThread = JavaThread(target=self.getCaptureWorker().run)
-            self.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + str(self.captureThread.getState()), self, "startCaptureWorkers")
+            self.logUtil.putF("Starting CaptureWorkers - Need more images - Thread State: " + (_js if (_js := str(self.captureThread.getState())) is not None else "null"), self, "startCaptureWorkers")
             self.captureThread.start()
     
 
@@ -117,8 +119,8 @@ class AbstractInputAutomationWorker(RunnableInterface):
             while java_predicate(self, "isRunning"):
                 timeHelper.setStartTimeTNT()
                 self.process()
-                self.index += 1
-                self.logUtil.putF(str(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT()) + " Index: " + str(self.index), self, self.commonStrings.RUN)
+                self.index = self.index + 1 if self.index != 9223372036854775807 else -9223372036854775808
+                self.logUtil.putF((_js if (_js := CommonLabels.getInstance().ELAPSED) is not None else "null") + java_str(timeHelper.getElapsedTNT()) + " Index: " + str(self.index), self, self.commonStrings.RUN)
             self.stopDataWorkers()
             self.waitForDataWorkers()
             self.logUtil.putF(self.commonStrings.END, self, self.commonStrings.RUN)
