@@ -149,10 +149,10 @@ class AndroidMediaPlayerWrapperListener:
         self.logUtil: LogUtil = LogUtil.getInstance()
         self.commonStrings: CommonStrings = CommonStrings.getInstance()
         self.androidMediaPlayerWrapper: AndroidMediaPlayerWrapper = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
-        self.mOnBufferingUpdateListener: OnBufferingUpdateListener = java_new_inner(self, AndroidMediaPlayerOnBufferingUpdateListener, self)
-        self.mOnPreparedListener: OnPreparedListener = java_new_inner(self, AndroidMediaPlayerOnPreparedListener, self)
-        self.mOnErrorListener: OnErrorListener = java_new_inner(self, AndroidMediaPlayerOnErrorListener, self)
-        self.mOnCompletionListener: OnCompletionListener = java_new_inner(self, AndroidMediaPlayerOnCompletionListener, self)
+        self.mOnBufferingUpdateListener: OnBufferingUpdateListener = java_new_inner(self, AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnBufferingUpdateListener, self)
+        self.mOnPreparedListener: OnPreparedListener = java_new_inner(self, AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnPreparedListener, self)
+        self.mOnErrorListener: OnErrorListener = java_new_inner(self, AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnErrorListener, self)
+        self.mOnCompletionListener: OnCompletionListener = java_new_inner(self, AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnCompletionListener, self)
     
 
     def __init__(self, androidMediaPlayerWrapper: AndroidMediaPlayerWrapper) -> None:

@@ -35,7 +35,7 @@ class ScreenRelationalUtil:
         largestSize: float = width
         if largestSize < height:
             largestSize = height
-        scale: float = java_fdiv((largestSize), float(aWidth))
+        scale: float = ((largestSize) / float(aWidth) if float(aWidth) else java_fdiv((largestSize), float(aWidth)))
         return scale
     
 

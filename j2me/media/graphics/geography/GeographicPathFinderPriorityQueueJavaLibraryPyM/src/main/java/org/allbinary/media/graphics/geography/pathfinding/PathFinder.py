@@ -169,12 +169,14 @@ class PathFinder(GeographicPathFinderBase):
             neighbor: PathFindingNodeCost = None
             neighborInfo: PathFindingNodeCostInfo = None
             calculatedCost: int = 0
-            for column in range(current.geographicMapCellPosition.getColumn() - 1, current.geographicMapCellPosition.getColumn() + 2):
-                for row in range(current.geographicMapCellPosition.getRow() - 1, current.geographicMapCellPosition.getRow() + 2):
+            column = current.geographicMapCellPosition.getColumn() - 1
+            while column < current.geographicMapCellPosition.getColumn() + 2:
+                row = current.geographicMapCellPosition.getRow() - 1
+                while row < current.geographicMapCellPosition.getRow() + 2:
                     if column > 0 and row > 0 and column < allBinaryTiledLayer.getColumns() and row < allBinaryTiledLayer.getRows() and geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)):
                         neighbor = self.costArray[column][row]
                         if self.closedSet.contains(neighbor):
-                            continue
+                            row += 1; continue
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                         calculatedCost = (_jw if (_jw := neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         if calculatedCost < neighborInfo.totalCostP or not (self.openPriorityQueue.contains(neighbor)):
@@ -183,6 +185,8 @@ class PathFinder(GeographicPathFinderBase):
                             if not (self.openPriorityQueue.contains(neighbor)):
                                 if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition):
                                     self.openPriorityQueue.add(neighbor)
+                    row += 1
+                column += 1
         raise RuntimeError()
     
 
@@ -231,12 +235,14 @@ class PathFinder(GeographicPathFinderBase):
             neighbor: PathFindingNodeCost = None
             neighborInfo: PathFindingNodeCostInfo = None
             calculatedCost: int = 0
-            for column in range(current.geographicMapCellPosition.getColumn() - 1, current.geographicMapCellPosition.getColumn() + 2):
-                for row in range(current.geographicMapCellPosition.getRow() - 1, current.geographicMapCellPosition.getRow() + 2):
+            column = current.geographicMapCellPosition.getColumn() - 1
+            while column < current.geographicMapCellPosition.getColumn() + 2:
+                row = current.geographicMapCellPosition.getRow() - 1
+                while row < current.geographicMapCellPosition.getRow() + 2:
                     if column > 0 and row > 0 and column < allBinaryTiledLayer.getColumns() and row < allBinaryTiledLayer.getRows() and geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)):
                         neighbor = self.costArray[column][row]
                         if self.closedSet.contains(neighbor):
-                            continue
+                            row += 1; continue
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                         calculatedCost = (_jw if (_jw := neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x8000000000000000) & 0xFFFFFFFFFFFFFFFF) - 0x8000000000000000)
                         if calculatedCost < neighborInfo.totalCostP or not (self.openPriorityQueue.contains(neighbor)):
@@ -245,6 +251,8 @@ class PathFinder(GeographicPathFinderBase):
                             if not (self.openPriorityQueue.contains(neighbor)):
                                 if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition):
                                     self.openPriorityQueue.add(neighbor)
+                    row += 1
+                column += 1
             total = total + 1 if total != 2147483647 else -2147483648
             if total > 10:
                 return self.basicArrayListUtil.getImmutableInstance()

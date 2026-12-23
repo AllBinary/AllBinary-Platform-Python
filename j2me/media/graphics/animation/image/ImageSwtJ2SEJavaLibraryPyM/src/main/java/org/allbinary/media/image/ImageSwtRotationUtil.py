@@ -65,13 +65,13 @@ class ImageSwtRotationUtil:
     def rotateImage(self, originalSwtImage: Image, newSwtImage: Image, gc: GC, totalAngle: int) -> Image:
         from org.eclipse.swt.graphics.GC import GC
         from org.eclipse.swt.graphics.Image import Image
-        return self.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
+        return self.getRotatedImage2(originalSwtImage, newSwtImage, gc, float(totalAngle))
     
 
     def getRotatedImageSWT(self, bufferedImage: Image, newSwtImage: Image, gc: GC, totalAngle: int) -> Image:
         from org.eclipse.swt.graphics.GC import GC
         from org.eclipse.swt.graphics.Image import Image
-        return self.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
+        return self.getRotatedImage2(bufferedImage, newSwtImage, gc, float(totalAngle))
     
 
     def getRotatedImages(self, bufferedImage: Image, numberOfFrames: int, totalAngle: int) -> list[Image]:

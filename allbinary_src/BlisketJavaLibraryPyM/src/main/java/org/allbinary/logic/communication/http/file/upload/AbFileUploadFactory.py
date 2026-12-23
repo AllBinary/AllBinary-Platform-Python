@@ -54,7 +54,7 @@ class AbFileUploadFactory:
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             fileUpload: AbFileUpload = AbFileUpload(AbFileItemFactory())
-            iterator: FileItemIterator = fileUpload.getItemIterator(httpServletRequest)
+            iterator: FileItemIterator = getattr(fileUpload, "getItemIterator_jsig_HttpServletRequest", fileUpload.getItemIterator)(httpServletRequest)
             items: List = ArrayList()
             while java_predicate(iterator, "hasNext"):
                 fileItemStream: FileItemStream = iterator.next()

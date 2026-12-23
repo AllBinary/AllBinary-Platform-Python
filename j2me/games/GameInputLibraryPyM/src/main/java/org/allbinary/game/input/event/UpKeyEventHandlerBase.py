@@ -106,13 +106,15 @@ class UpKeyEventHandlerBase(BasicEventHandler):
         stringBuffer.append(java_super_call(super(), "toString"))
         stringBuffer.append(UpKeyEventHandlerBase.TOTAL_LISTENERS)
         stringBuffer.appendint(self.list_.size())
-        for index in range(0, self.list_.size()):
+        index = 0
+        while index < self.list_.size():
             try:
                 eventListenerInterface: EventListenerInterface = self.list_.get(index)
                 stringBuffer.append(UpKeyEventHandlerBase.LISTENER_LABEL)
                 stringBuffer.append(str(eventListenerInterface))
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
+            index += 1
         return str(stringBuffer)
 
     def __str__(self) -> str:

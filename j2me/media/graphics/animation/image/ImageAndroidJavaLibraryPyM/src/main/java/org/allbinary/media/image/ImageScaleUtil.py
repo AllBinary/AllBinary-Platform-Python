@@ -58,8 +58,8 @@ class ImageScaleUtil:
     def createImage3(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool, mutable: bool) -> Image:
         from javax.microedition.lcdui.Image import Image
         from org.allbinary.image.ImageCache import ImageCache
-        scaleX: float = java_fdiv(scaleNominatorX, scaleDenominatorX)
-        scaleY: float = java_fdiv(scaleNominatorY, scaleDenominatorY)
+        scaleX: float = (scaleNominatorX / scaleDenominatorX if scaleDenominatorX else java_fdiv(scaleNominatorX, scaleDenominatorX))
+        scaleY: float = (scaleNominatorY / scaleDenominatorY if scaleDenominatorY else java_fdiv(scaleNominatorY, scaleDenominatorY))
         return self.createImage(imageCache, originalImage, scaleX, scaleY, cached)
     
 

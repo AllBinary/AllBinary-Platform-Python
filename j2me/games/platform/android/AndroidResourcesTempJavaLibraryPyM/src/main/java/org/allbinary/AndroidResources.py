@@ -12,11 +12,11 @@ class AndroidResources:
 
     def _init_fields(self) -> None:
         from org.allbinary.game.testgamedemo.R import R
-        self.drawable: drawable = drawable()
-        self.id: id = id()
-        self.layout: layout = layout()
-        self.raw: raw = raw()
-        self.string: string = string()
+        self.drawable: drawable = R.drawable()
+        self.id: id = R.id()
+        self.layout: layout = R.layout()
+        self.raw: raw = R.raw()
+        self.string: string = R.string()
 
     def __init__(self) -> None:
         __class__._init_fields(self)

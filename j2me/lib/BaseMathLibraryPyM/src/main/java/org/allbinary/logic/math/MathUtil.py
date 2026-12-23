@@ -51,7 +51,7 @@ class MathUtil:
             return -1.0
         result: float = float(x)
         for index in range(0, self.ACCURACY):
-            result = (result + (java_fdiv(float(x), result))) / 2.0
+            result = (result + ((float(x) / result if result else java_fdiv(float(x), result)))) / 2.0
         return result
     
 

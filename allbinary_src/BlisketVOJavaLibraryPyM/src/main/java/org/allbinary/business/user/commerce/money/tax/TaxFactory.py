@@ -78,7 +78,8 @@ class TaxFactory:
         data: str = CryptFileReader(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.ENCRYPTED_EXTENSION).get(abPath)
         document: Document = DomDocumentHelper.create(data)
         taxNameNodeList: NodeList = document.getElementsByTagName(TaxData.NAME)
-        for index in range(0, taxNameNodeList.getLength()):
+        index = 0
+        while index < taxNameNodeList.getLength():
             node: Node = taxNameNodeList.item(index)
             nodeList: NodeList = node.getChildNodes()
             if nodeList is not None:
@@ -92,6 +93,7 @@ class TaxFactory:
             else:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX):
                     self.logUtil.putF("Tax Name Node Node Children", self, self.commonStrings.GET_INSTANCE)
+            index += 1
         return SimpleStateTaxModule()
 
     def getInstance(self=None, *args):

@@ -128,7 +128,7 @@ class ImageCache(ImageCacheBase):
         self.totalLoaded: int = 0
         self.progressEnded: bool = False
         self.hasAnyLazyAnimationFactories: bool = False
-        self.processor: Processor = java_new_inner(self, FirstProcessor)
+        self.processor: Processor = java_new_inner(self, ImageCache.FirstProcessor)
         self.endProcessor: Processor = Processor.getInstance()
         self.LOAD_IMAGE_FOR_ANIMATION: str = "Load Image Animation"
     

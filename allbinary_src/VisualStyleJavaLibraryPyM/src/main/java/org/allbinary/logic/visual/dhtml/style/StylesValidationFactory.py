@@ -60,17 +60,21 @@ class StylesValidationFactory:
             self.logUtil.putF("Style Present: " + (_js if (_js := XmlDocumentHelper.toString(document)) is not None else "null"), self, commonStrings.GET_INSTANCE)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("Styles Present: " + java_str(nodeList.getLength()), self, commonStrings.GET_INSTANCE)
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             stylesNode: Node = nodeList.item(index)
             styleNodeList: BasicArrayList = DomSearchHelper.getAllNodes(StyleData.getInstance().NAME, stylesNode.getChildNodes())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 self.logUtil.putF("Number Of Style Nodes Present: " + str(styleNodeList.size()), self, commonStrings.GET_INSTANCE)
-            for styleNodesIndex in range(0, styleNodeList.size()):
+            styleNodesIndex = 0
+            while styleNodesIndex < styleNodeList.size():
                 styleNode: Node = styleNodeList.get(styleNodesIndex)
                 cssElementStyleNodeList: BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, styleNode.getChildNodes())
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("Number Of Element Nodes Present: " + str(cssElementStyleNodeList.size()), self, commonStrings.GET_INSTANCE)
                 return CssElementsValidationFactory.getInstance(cssElementStyleNodeList)
+                styleNodesIndex += 1
+            index += 1
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF("No Style Present", self, commonStrings.GET_INSTANCE)
         return BasicArrayListD()

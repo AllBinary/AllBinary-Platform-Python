@@ -260,7 +260,7 @@ class CanvasJPanel(*java_bases(JPanel, MouseListener, MouseMotionListener, KeyLi
             newPoints.addPoints(basicArrayList)
             item.setPointsInterface(newPoints)
             angleDelta: int = RandomRotationFactory.getInstance().getNextRandomAngle(howMuch)
-            item.setAngle(angleDelta)
+            item.setAngle(float(angleDelta))
         self.repaint()
     
 

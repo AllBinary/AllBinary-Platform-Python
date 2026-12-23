@@ -105,8 +105,8 @@ class ImageUtil:
         height: float = bufferedImage.getHeight()
         d_newWidth: float = float(newWidth)
         d_newHeight: float = float(newHeight)
-        widthRatio: float = java_fdiv(d_newWidth, width)
-        heightRatio: float = java_fdiv(d_newHeight, height)
+        widthRatio: float = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio: float = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
         ratioX: float = 1.0
         ratioY: float = 1.0
         if scale:
@@ -129,8 +129,8 @@ class ImageUtil:
         height: float = bufferedImage.getHeight()
         d_newWidth: float = float(newWidth)
         d_newHeight: float = float(newHeight)
-        widthRatio: float = java_fdiv(d_newWidth, width)
-        heightRatio: float = java_fdiv(d_newHeight, height)
+        widthRatio: float = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio: float = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
         dx2: int = java_d2i((float(newWidth) - width))
         dy2: int = java_d2i((float(newHeight) - height))
         dx: int = java_idiv(dx2, 2)

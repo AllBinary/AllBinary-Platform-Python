@@ -17,7 +17,8 @@ class PathParser:
         from org.allbinary.util.BasicArrayListD import BasicArrayListD
         tokens: BasicArrayList = BasicArrayListD()
         sb: StringBuffer = StringBuffer()
-        for i in range(0, len(d)):
+        i = 0
+        while i < len(d):
             c: str = d[i]
             if c == ' ' or c == ',' or c == '\t' or c == '\n' or c == '\r':
                 if sb.length() > 0:
@@ -30,6 +31,7 @@ class PathParser:
                 tokens.add(java_str(c))
             else:
                 sb.append(c)
+            i += 1
         if sb.length() > 0:
             tokens.add(str(sb))
         res: list[str] = [None] * (tokens.size())

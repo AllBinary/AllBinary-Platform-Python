@@ -72,11 +72,13 @@ class DomNodeHelper:
         from org.w3c.dom.NodeList import NodeList
         stringBuffer: StringMaker = StringMaker()
         nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             nodeTextNode: Node = nodeList.item(index)
             if nodeTextNode.getNodeType() == Node.TEXT_NODE:
                 if nodeTextNode is not None:
                     stringBuffer.append(nodeTextNode.getNodeValue())
+            index += 1
         return str(stringBuffer)
 # from org.allbinary.logic.string.StringMaker import StringMaker
 # from org.allbinary.logic.string.StringUtil import StringUtil

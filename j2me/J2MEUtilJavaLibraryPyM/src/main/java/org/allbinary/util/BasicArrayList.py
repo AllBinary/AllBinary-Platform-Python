@@ -70,21 +70,25 @@ class BasicArrayList:
     def remove(self, anyType: object) -> bool:
         from jsinterop.annotations.JsMethod import JsMethod
         if anyType is None:
-            for index in range(0, self.currentIndex):
+            index = 0
+            while index < self.currentIndex:
                 if self.objectArray[index] is None:
                     numMoved: int = (_jw if (_jw := self.currentIndex - index - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if numMoved > 0:
                         __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.objectArray, index, numMoved)
                     self.objectArray[(setattr(self, "currentIndex", (_jv1 := self.currentIndex - 1 if self.currentIndex > -1073741823 else (self.currentIndex - 1 if self.currentIndex != -2147483648 else 2147483647))) or _jv1)] = None
                     return True
+                index += 1
         else:
-            for index in range(0, self.currentIndex):
+            index = 0
+            while index < self.currentIndex:
                 if anyType is self.objectArray[index] or java_equals(anyType, self.objectArray[index]):
                     numMoved: int = (_jw if (_jw := self.currentIndex - index - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if numMoved > 0:
                         __import__("java.lang.System", fromlist=["System"]).System.arraycopy(self.objectArray, (_jw if (_jw := index + 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.objectArray, index, numMoved)
                     self.objectArray[(setattr(self, "currentIndex", (_jv1 := self.currentIndex - 1 if self.currentIndex > -1073741823 else (self.currentIndex - 1 if self.currentIndex != -2147483648 else 2147483647))) or _jv1)] = None
                     return True
+                index += 1
         return False
     
 

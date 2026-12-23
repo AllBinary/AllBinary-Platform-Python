@@ -162,7 +162,7 @@ class JOGL10(GL10):
     
 
     def glDrawElements(self, mode: int, count: int, type_: int, indices: Buffer) -> None:
-        self.gl10.glDrawElements(mode, count, type_, indices)
+        getattr(self.gl10, "glDrawElements_jsig_int_int_int_Buffer", self.gl10.glDrawElements)(mode, count, type_, indices)
     
 
     def glEnable(self, cap: int) -> None:
@@ -382,7 +382,7 @@ class JOGL10(GL10):
     
 
     def glRotatex(self, angle: int, x: int, y: int, z: int) -> None:
-        self.gl10.glRotatef(angle, x, y, z)
+        self.gl10.glRotatef(float(angle), float(x), float(y), float(z))
     
 
     def glSampleCoverage(self, value: float, invert: bool) -> None:
@@ -394,7 +394,7 @@ class JOGL10(GL10):
     
 
     def glScalex(self, x: int, y: int, z: int) -> None:
-        self.gl10.glScalef(x, y, z)
+        self.gl10.glScalef(float(x), float(y), float(z))
     
 
     def glScissor(self, x: int, y: int, width: int, height: int) -> None:

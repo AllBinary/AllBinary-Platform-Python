@@ -74,9 +74,9 @@ class ImageAnalysis:
                 blueTotal += color.getBlue()
         totalPixels: int = imageAnalysisResults.getImageColorRangeResults().getTotalPixelsChecked()
         colorAverage: ColorAverage = imageAnalysisResults.getImageColorResults().getColorAverage()
-        colorAverage.setAvgRed(java_fdiv(float(redTotal), float(totalPixels)))
-        colorAverage.setAvgGreen(java_fdiv(float(greenTotal), float(totalPixels)))
-        colorAverage.setAvgBlue(java_fdiv(float(blueTotal), float(totalPixels)))
+        colorAverage.setAvgRed((float(redTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(redTotal), float(totalPixels))))
+        colorAverage.setAvgGreen((float(greenTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(greenTotal), float(totalPixels))))
+        colorAverage.setAvgBlue((float(blueTotal) / float(totalPixels) if float(totalPixels) else java_fdiv(float(blueTotal), float(totalPixels))))
         return imageAnalysisResults
 
     def process(self, *args):

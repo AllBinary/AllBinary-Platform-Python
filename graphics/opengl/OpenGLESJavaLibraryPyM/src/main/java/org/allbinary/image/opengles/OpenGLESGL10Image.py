@@ -59,12 +59,12 @@ class OpenGLESGL10Image(OpenGLESImage):
                 self.regionRectangleFloatArray[4] = self.regionRectangleFloatArray[1]
                 self.regionRectangleFloatArray[9] = self.regionRectangleFloatArray[3]
                 self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[7]
-                self.regionTextureRectangleFloatArray[0] = java_fdiv(x_src, float(imageWidth))
-                self.regionTextureRectangleFloatArray[1] = java_fdiv((y_src + float(height)), float(imageHeight))
-                self.regionTextureRectangleFloatArray[2] = java_fdiv((x_src + float(width)), float(imageWidth))
+                self.regionTextureRectangleFloatArray[0] = (x_src / float(imageWidth) if float(imageWidth) else java_fdiv(x_src, float(imageWidth)))
+                self.regionTextureRectangleFloatArray[1] = ((y_src + float(height)) / float(imageHeight) if float(imageHeight) else java_fdiv((y_src + float(height)), float(imageHeight)))
+                self.regionTextureRectangleFloatArray[2] = ((x_src + float(width)) / float(imageWidth) if float(imageWidth) else java_fdiv((x_src + float(width)), float(imageWidth)))
                 self.regionTextureRectangleFloatArray[3] = self.regionTextureRectangleFloatArray[1]
                 self.regionTextureRectangleFloatArray[4] = self.regionTextureRectangleFloatArray[0]
-                self.regionTextureRectangleFloatArray[5] = java_fdiv(y_src, float(imageHeight))
+                self.regionTextureRectangleFloatArray[5] = (y_src / float(imageHeight) if float(imageHeight) else java_fdiv(y_src, float(imageHeight)))
                 self.regionTextureRectangleFloatArray[6] = self.regionTextureRectangleFloatArray[2]
                 self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[5]
                 u_center: float = java_fdiv((self.regionTextureRectangleFloatArray[0] + self.regionTextureRectangleFloatArray[2]), 2.0)

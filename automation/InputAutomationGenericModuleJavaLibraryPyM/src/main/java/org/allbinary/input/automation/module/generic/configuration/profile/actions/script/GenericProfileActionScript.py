@@ -63,10 +63,12 @@ class GenericProfileActionScript(*java_bases(DefaultMutableTreeNode, ProfileActi
         actionScriptNode: Node = DomSearchHelper.getNode(GenericProfileActionData.SCRIPT, node.getChildNodes())
         if actionScriptNode is not None:
             nodeList: NodeList = actionScriptNode.getChildNodes()
-            for index in range(0, nodeList.getLength()):
+            index = 0
+            while index < nodeList.getLength():
                 actionConditionNode: Node = nodeList.item(index)
                 if actionConditionNode.getNodeType() == Node.ELEMENT_NODE:
                     self.addCondition(ProfileActionScriptConditionFactory.getInstance(actionConditionNode))
+                index += 1
         else:
             raise Exception("Profile Action Script Node Null")
     

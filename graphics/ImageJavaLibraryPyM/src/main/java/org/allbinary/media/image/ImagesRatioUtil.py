@@ -56,7 +56,7 @@ class ImagesRatioUtil:
             end = len(bufferedImageArray)
         for index in range(0, end):
             ratio += (java_fdiv(float(bufferedImageArray[index].getWidth()), bufferedImageArray[index].getHeight()))
-        return (java_fdiv(ratio, float(end)))
+        return ((ratio / float(end) if float(end) else java_fdiv(ratio, float(end))))
     
 
     # throws Exception
@@ -70,10 +70,10 @@ class ImagesRatioUtil:
             newWidth = java_d2i((float(bufferedImage.getHeight()) * ratio))
             point.x = java_divide((newWidth - bufferedImage.getWidth()), 2)
         else:
-            newHeight = java_d2i((java_fdiv(float(bufferedImage.getWidth()), ratio)))
+            newHeight = java_d2i(((float(bufferedImage.getWidth()) / ratio if ratio else java_fdiv(float(bufferedImage.getWidth()), ratio))))
             point.y = java_divide((newHeight - bufferedImage.getHeight()), 2)
         commonLabels: CommonLabels = CommonLabels.getInstance()
-        self.logUtil.putF((commonLabels.WIDTH_LABEL if commonLabels.WIDTH_LABEL is not None else "null") + java_str(bufferedImage.getWidth()) + " newWidth: " + str(newWidth) + (commonLabels.HEIGHT_LABEL if commonLabels.HEIGHT_LABEL is not None else "null") + java_str(bufferedImage.getHeight()) + " newHeight: " + str(newHeight) + " needed ratio: " + java_double_str((java_fdiv(float(newWidth), float(newHeight)))), self, "fudge")
+        self.logUtil.putF((commonLabels.WIDTH_LABEL if commonLabels.WIDTH_LABEL is not None else "null") + java_str(bufferedImage.getWidth()) + " newWidth: " + str(newWidth) + (commonLabels.HEIGHT_LABEL if commonLabels.HEIGHT_LABEL is not None else "null") + java_str(bufferedImage.getHeight()) + " newHeight: " + str(newHeight) + " needed ratio: " + java_double_str(((float(newWidth) / float(newHeight) if float(newHeight) else java_fdiv(float(newWidth), float(newHeight))))), self, "fudge")
         newBufferedImage: BufferedImage = self.imageUtil.create(newWidth, newHeight)
         g: Graphics2D = newBufferedImage.createGraphics()
         if point.x > 0:

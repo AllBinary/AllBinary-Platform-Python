@@ -138,13 +138,15 @@ class DownKeyEventHandlerBase(BasicEventHandler):
         stringBuffer.append(DownKeyEventHandlerBase.TOTAL_LISTENERS)
         stringBuffer.appendint(self.list_.size())
         eventListenerInterface: EventListenerInterface = None
-        for index in range(0, self.list_.size()):
+        index = 0
+        while index < self.list_.size():
             try:
                 eventListenerInterface = self.list_.get(index)
                 stringBuffer.append(DownKeyEventHandlerBase.LISTENER_LABEL)
                 stringBuffer.append(str(eventListenerInterface))
             except Exception as e:
                 self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
+            index += 1
         return str(stringBuffer)
 
     def __str__(self) -> str:

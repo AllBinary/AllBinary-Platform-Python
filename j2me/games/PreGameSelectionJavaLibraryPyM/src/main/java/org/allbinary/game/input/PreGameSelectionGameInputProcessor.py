@@ -82,7 +82,7 @@ class PreGameSelectionGameInputProcessor(*java_bases(Processor, GameInputProcess
         if "nextGameState" not in vars(self): self.nextGameState: GameState = None
         if "playerGameInput" not in vars(self): self.playerGameInput: PlayerGameInput = None
         if "lockedIndex" not in vars(self): self.lockedIndex: int = 0
-        self.abRunnable: ABRunnable = java_new_inner(self, PreGameSelectionRunnable, self)
+        self.abRunnable: ABRunnable = java_new_inner(self, PreGameSelectionGameInputProcessor.PreGameSelectionRunnable, self)
     
 
     def __init__(self, gameCanvas: AllBinaryGameCanvas, preGameSelectorPaintable: PreGameSelectorPaintable, nextGameState: GameState, lockedIndex: int) -> None:

@@ -72,7 +72,7 @@ class ImageJ2SERotationUtil:
         arc: float = (self.TWO_PIE) * float(totalAngle) / 360.0
         size: int = len(bufferedImageArray)
         for index in range(0, size):
-            radians: float = (java_fdiv(arc, float(size))) * float(index)
+            radians: float = ((arc / float(size) if float(size) else java_fdiv(arc, float(size)))) * float(index)
             bufferedImageArray[index] = self.getRotatedImageRadians(bufferedImage, radians)
         return bufferedImageArray
     

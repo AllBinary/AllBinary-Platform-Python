@@ -77,12 +77,14 @@ class GenericProfiles(*java_bases(DomNodeInterface, DomDocumentMappingInterface)
         from org.w3c.dom.Node import Node
         from org.w3c.dom.NodeList import NodeList
         nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             profileNameNode: Node = nodeList.item(index)
             if java_compare_to(profileNameNode.getNodeName(), GenericProfileData.NAME) == 0:
                 genericProfile: GenericProfile = GenericProfile(profileNameNode)
                 self.hashMap.put(genericProfile.getName(), genericProfile)
                 self.getDefaultListModelHelper().add(genericProfile.getName())
+            index += 1
     
 
     def getDefaultListModelHelper(self) -> DefaultListModelHelper:

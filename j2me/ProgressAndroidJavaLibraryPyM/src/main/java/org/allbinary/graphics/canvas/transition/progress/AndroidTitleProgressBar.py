@@ -118,10 +118,10 @@ class AndroidTitleProgressBar(ProgressCanvas):
 
     def _init_fields(self) -> None:
         from org.allbinary.android.activity.NullProgressActivity import NullProgressActivity
-        self.showTitleProgressBarRunnable: ShowTitleProgressBarRunnable = java_new_inner(self, ShowTitleProgressBarRunnable, self)
-        self.dismissTitleProgressBarRunnable: DismissTitleProgressBarRunnable = java_new_inner(self, DismissTitleProgressBarRunnable, self)
-        self.progressDialogPortionSetProgressRunnable: TitleProgressBarPortionSetProgressRunnable = java_new_inner(self, TitleProgressBarPortionSetProgressRunnable, self)
-        self.progressDialogSetProgressRunnable: TitleProgressBarSetProgressRunnable = java_new_inner(self, TitleProgressBarSetProgressRunnable, self)
+        self.showTitleProgressBarRunnable: ShowTitleProgressBarRunnable = java_new_inner(self, AndroidTitleProgressBar.ShowTitleProgressBarRunnable, self)
+        self.dismissTitleProgressBarRunnable: DismissTitleProgressBarRunnable = java_new_inner(self, AndroidTitleProgressBar.DismissTitleProgressBarRunnable, self)
+        self.progressDialogPortionSetProgressRunnable: TitleProgressBarPortionSetProgressRunnable = java_new_inner(self, AndroidTitleProgressBar.TitleProgressBarPortionSetProgressRunnable, self)
+        self.progressDialogSetProgressRunnable: TitleProgressBarSetProgressRunnable = java_new_inner(self, AndroidTitleProgressBar.TitleProgressBarSetProgressRunnable, self)
         self.progressActivity: ProgressActivityInterface = NullProgressActivity.NULL_PROGRESS_ACTIVITY
         self.portion: int = 0
     

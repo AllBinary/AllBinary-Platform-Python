@@ -119,8 +119,8 @@ class ImageUnifierJPanel(*java_bases(JPanel, ImageProcessorInputCompositeInterfa
                 width: float = bufferedImageArray[index].getWidth()
                 height: float = bufferedImageArray[index].getHeight()
                 newWidth: int = 52
-                oldRatio: float = java_fdiv(width, height)
-                newHeight: int = java_d2i((java_fdiv(float(newWidth), oldRatio)))
+                oldRatio: float = (width / height if height else java_fdiv(width, height))
+                newHeight: int = java_d2i(((float(newWidth) / oldRatio if oldRatio else java_fdiv(float(newWidth), oldRatio))))
                 iconBufferedImage: BufferedImage = ImageUtil.getInstance().createBufferedImage(bufferedImageArray[index], newWidth, newHeight, True)
                 self.icon.__setitem__(index, ImageIconUnique(iconBufferedImage, index))
                 defaultListModel.addElement(self.icon[index])

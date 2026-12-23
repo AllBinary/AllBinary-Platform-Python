@@ -269,11 +269,13 @@ class AbSqlRow(AbSqlColumn):
         stringBuffer.append(self.getTableName())
         stringBuffer.append(self.sqlStrings.VALUES)
         try:
-            for i in range(0, (_jw if (_jw := values.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            i = 0
+            while i < (_jw if (_jw := values.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 value: str = self.getValue(values.get(i))
                 value = Replace(self.sqlStrings.ESCAPE, self.sqlStrings.DOUBLE_ESCAPE).all(value)
                 stringBuffer.append(value)
                 stringBuffer.append(self.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
+                i += 1
             value: str = self.getValue(values.get((_jw if (_jw := values.size() - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             value = Replace(self.sqlStrings.ESCAPE, self.sqlStrings.DOUBLE_ESCAPE).all(value)
             stringBuffer.append(value)

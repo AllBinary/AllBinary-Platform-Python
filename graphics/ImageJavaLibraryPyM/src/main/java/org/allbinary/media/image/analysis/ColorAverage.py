@@ -29,9 +29,9 @@ class ColorAverage:
 
     def __init__(self) -> None:
         __class__._init_fields(self)
-        self.setAvgRed(0)
-        self.setAvgGreen(0)
-        self.setAvgBlue(0)
+        self.setAvgRed(0.0)
+        self.setAvgGreen(0.0)
+        self.setAvgBlue(0.0)
     
 
     def toString(self) -> str:

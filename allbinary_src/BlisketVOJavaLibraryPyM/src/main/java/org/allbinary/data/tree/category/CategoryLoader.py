@@ -195,11 +195,13 @@ class CategoryLoader(*java_bases(CategoryModifierTree, CategoryLoaderInterface))
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if categoryNodeList is not None:
-                for index in range(0, categoryNodeList.getLength()):
+                index = 0
+                while index < categoryNodeList.getLength():
                     categoryNode: Node = categoryNodeList.item(index)
                     if categoryNode is not None and java_compare_to(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0:
                         categoryInterface: CategoryInterface = self.categoryFactoryInterface.getInstance(parentCategoryInterface.getHierarchy().getRoot(), parentCategoryInterface, categoryNode)
                         parentCategoryInterface.addChild(categoryInterface)
+                    index += 1
             return parentCategoryInterface
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -231,11 +233,13 @@ class CategoryLoader(*java_bases(CategoryModifierTree, CategoryLoaderInterface))
         from org.allbinary.logic.communication.log.config.type.LogConfigTypes import LogConfigTypes
         try:
             if categoryNodeList is not None:
-                for index in range(0, categoryNodeList.getLength()):
+                index = 0
+                while index < categoryNodeList.getLength():
                     categoryNode: Node = categoryNodeList.item(index)
                     if categoryNode is not None and java_compare_to(categoryNode.getNodeName(), CategoryData.getInstance().NAME) == 0:
                         categoryPropertiesInterface: CategoryPropertiesInterface = CategoryProperties(categoryNode)
                         loadedCategoryInterface.addChildProperty(categoryPropertiesInterface)
+                    index += 1
             return loadedCategoryInterface
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):

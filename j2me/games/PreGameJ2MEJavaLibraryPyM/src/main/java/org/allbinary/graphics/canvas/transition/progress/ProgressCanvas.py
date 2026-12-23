@@ -199,7 +199,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, PaintableInterface, UpdateMyFon
         from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
         from org.allbinary.logic.string.StringMaker import StringMaker
         self.setText(str(StringMaker().append(text).append(str(SmallIntegerSingletonFactory.getInstance().getAt(index)))))
-        self.gauge.setValue(self.gauge.getValue() + java_fdiv(self.getMaxValue(), float(value)))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / float(value) if float(value) else java_fdiv(self.getMaxValue(), float(value))))
     
 
     def addPortion(self, value: int, text: str, index: int) -> None:
@@ -208,7 +208,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, PaintableInterface, UpdateMyFon
         from org.allbinary.logic.string.StringMaker import StringMaker
         self.setText(str(StringMaker().append(text).append(str(SmallIntegerSingletonFactory.getInstance().getAt(index)))))
         PreLogUtil.put(self.text, self, self.ADD_PORTION)
-        self.gauge.setValue(self.gauge.getValue() + java_fdiv(self.getMaxValue(), float(value)))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / float(value) if float(value) else java_fdiv(self.getMaxValue(), float(value))))
     
 
     def addNormalPortion(self, value: int, text: str) -> None:
@@ -216,7 +216,7 @@ class ProgressCanvas(*java_bases(RunnableCanvas, PaintableInterface, UpdateMyFon
         if self.text != text:
             PreLogUtil.put(text, self, self.ADD_PORTION)
         self.setText(text)
-        self.gauge.setValue(self.gauge.getValue() + java_fdiv(self.getMaxValue(), float(value)))
+        self.gauge.setValue(self.gauge.getValue() + (self.getMaxValue() / float(value) if float(value) else java_fdiv(self.getMaxValue(), float(value))))
     
 
     def setValue(self, value: int) -> None:

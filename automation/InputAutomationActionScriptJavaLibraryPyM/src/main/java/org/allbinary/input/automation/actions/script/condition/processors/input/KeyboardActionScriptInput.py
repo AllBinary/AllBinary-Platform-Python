@@ -74,7 +74,8 @@ class KeyboardActionScriptInput(*java_bases(BasicProfileActionScriptInput, Keybo
         if actionNode is not None:
             nodeList: NodeList = actionNode.getChildNodes()
             vector: BasicArrayList = BasicArrayListD()
-            for index in range(0, nodeList.getLength()):
+            index = 0
+            while index < nodeList.getLength():
                 childNode: Node = nodeList.item(index)
                 if childNode.getNodeName().startswith(KeyboardActionScriptInputData.KEY):
                     keyString: str = DomNodeHelper.getTextNodeValue(childNode)
@@ -90,6 +91,7 @@ class KeyboardActionScriptInput(*java_bases(BasicProfileActionScriptInput, Keybo
                     self.setRelease((str(value).lower() == "true"))
                 else:
                     raise Exception("Action Script Input Unknown Node")
+                index += 1
             self.setKeyArray(vector.toArrayType([None] * (vector.size())))
         else:
             raise Exception("Action Script Input Node Null")
@@ -224,8 +226,10 @@ class KeyboardActionScriptInput(*java_bases(BasicProfileActionScriptInput, Keybo
         from java.util.HashMap import HashMap
         from org.allbinary.logic.StdUtil import StdUtil
         hashMap: HashMap = StdUtil.getInstance().createHashMap()
-        for index in range(0, len(self.getKeyArray())):
+        index = 0
+        while index < len(self.getKeyArray()):
             hashMap.put((KeyboardActionScriptInputData.KEY if KeyboardActionScriptInputData.KEY is not None else "null") + str(index), java_str(self.getKeyArray()[index]))
+            index += 1
         hashMap.put(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS, java_str(self.getDelayBetweenKeys()))
         hashMap.put(KeyboardActionScriptInputData.PRESS, java_str(java_predicate(self, "isPress")))
         hashMap.put(KeyboardActionScriptInputData.RELEASE, java_str(java_predicate(self, "isRelease")))

@@ -175,13 +175,13 @@ class ImageCopyUtil:
                 openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
                 openGLWidth: int = openGLESImage.openGLBitmap.getWidth()
                 openGLHeight: int = openGLESImage.openGLBitmap.getHeight()
-                setattr(openGLESImageProperties, "scaleX", (setattr(openGLESImageProperties, "scaleX2", (_jv1 := (java_fdiv((float(width)), float(openGLWidth))))) or _jv1))
-                setattr(openGLESImageProperties, "scaleY", (setattr(openGLESImageProperties, "scaleY2", (_jv1 := (java_fdiv((float(height)), float(openGLHeight))))) or _jv1))
+                setattr(openGLESImageProperties, "scaleX", (setattr(openGLESImageProperties, "scaleX2", (_jv1 := (((float(width)) / float(openGLWidth) if float(openGLWidth) else java_fdiv((float(width)), float(openGLWidth)))))) or _jv1))
+                setattr(openGLESImageProperties, "scaleY", (setattr(openGLESImageProperties, "scaleY2", (_jv1 := (((float(height)) / float(openGLHeight) if float(openGLHeight) else java_fdiv((float(height)), float(openGLHeight)))))) or _jv1))
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
                 if originalImage.getHeight() % 2 != 0:
-                    openGLESImageProperties.scaleX2 += java_fdiv(1.0, float(openGLWidth))
-                    openGLESImageProperties.scaleY2 += java_fdiv(1.0, float(openGLHeight))
+                    openGLESImageProperties.scaleX2 += (1.0 / float(openGLWidth) if float(openGLWidth) else java_fdiv(1.0, float(openGLWidth)))
+                    openGLESImageProperties.scaleY2 += (1.0 / float(openGLHeight) if float(openGLHeight) else java_fdiv(1.0, float(openGLHeight)))
                 image = SwtOpenGLESImageBridge.asImage(openGLESImage)
             else:
                 image = originalImage

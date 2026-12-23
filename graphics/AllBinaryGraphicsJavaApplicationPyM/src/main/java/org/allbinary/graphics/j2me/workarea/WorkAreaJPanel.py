@@ -259,7 +259,7 @@ class WorkAreaJPanel(*java_bases(JPanel, WorkAreaJPanelInterface, MyCanvasEventL
         for index in range(1, increments):
             canvasJPanel: CanvasJPanel = self.getCurrentFrame()
             newCanvasJPanel: CanvasJPanel = canvasJPanel.duplicate()
-            newCanvasJPanel.setAngle((_jw if (_jw := incrementAngle * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            newCanvasJPanel.setAngle(float((_jw if (_jw := incrementAngle * index) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             self.initDuplicate(newCanvasJPanel)
     
 

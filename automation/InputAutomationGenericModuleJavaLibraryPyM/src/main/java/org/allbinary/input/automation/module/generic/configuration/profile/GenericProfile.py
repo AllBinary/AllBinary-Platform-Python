@@ -51,12 +51,14 @@ class GenericProfile:
         self.vector = BasicArrayListD()
         nodeList: NodeList = node.getChildNodes()
         self.logUtil.putF("Name: " + (_js if (_js := self.getName()) is not None else "null") + " Child Nodes: " + java_str(nodeList.getLength()), self, "Contructor")
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             profileNode: Node = nodeList.item(index)
             if java_compare_to(profileNode.getNodeName(), GenericProfileDataWorkerData.NAME) == 0:
                 genericProfileDataWorkerType: GenericProfileDataWorkerType = GenericProfileDataWorkerType.getInstance(profileNode)
                 self.logUtil.putF("Adding GenericProfileDataWorkerType: " + (_js if (_js := str(genericProfileDataWorkerType)) is not None else "null"), self, "Contructor")
                 self.vector.add(genericProfileDataWorkerType)
+            index += 1
     
 
     def _constructor1_2(self, name: str) -> None:

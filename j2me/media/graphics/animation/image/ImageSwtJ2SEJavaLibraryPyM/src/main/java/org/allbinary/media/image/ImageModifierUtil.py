@@ -107,9 +107,9 @@ class ImageModifierUtil:
             swtImage: SwtImmutableImage = image
             newBufferedImage = swtImage.getImage()
         MAX: float = 255.0
-        r: float = java_fdiv((float(basicColor.red)), MAX)
-        g: float = java_fdiv((float(basicColor.green)), MAX)
-        b: float = java_fdiv((float(basicColor.blue)), MAX)
+        r: float = ((float(basicColor.red)) / MAX if MAX else java_fdiv((float(basicColor.red)), MAX))
+        g: float = ((float(basicColor.green)) / MAX if MAX else java_fdiv((float(basicColor.green)), MAX))
+        b: float = ((float(basicColor.blue)) / MAX if MAX else java_fdiv((float(basicColor.blue)), MAX))
         rx: int = 0
         gx: int = 0
         bx: int = 0

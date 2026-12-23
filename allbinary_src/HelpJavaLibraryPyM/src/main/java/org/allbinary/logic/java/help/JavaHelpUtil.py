@@ -78,7 +78,7 @@ class JavaHelpUtil:
             helpBroker: HelpBroker = helpSet.createHelpBroker()
             helpBroker.setLocation(self.point)
             helpBroker.setSize(self.dimension)
-            DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
+            CSH.DisplayHelpFromSource(helpBroker).actionPerformed(self.contextSensitiveHelpActionEvent)
             self.logUtil.putF("CSH Action", JavaHelpUtil.getInstance(), "show")
         except Exception as e:
             self.logUtil.put(self.commonStrings.EXCEPTION, JavaHelpUtil.getInstance(), "show", e)

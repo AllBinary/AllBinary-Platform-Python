@@ -109,7 +109,7 @@ class XslHelper:
             return self.templates
 
     def _init_fields(self) -> None:
-        self.processor: Processor = Processor.JAXP
+        self.processor: Processor = XslHelper.Processor.JAXP
     
 
     def getProcessor(self) -> Processor:
@@ -253,7 +253,7 @@ def _XslHelper_Processor_GAE() -> object:
 lazy_static(XslHelper.Processor, "GAE", _XslHelper_Processor_GAE)
 
 def _XslHelper_Processor_JAXP() -> object:
-    return Processor("JAXP", JavaLambda(TransformerFactory.newInstance))
+    return XslHelper.Processor("JAXP", JavaLambda(TransformerFactory.newInstance))
 
 lazy_static(XslHelper.Processor, "JAXP", _XslHelper_Processor_JAXP)
 
@@ -273,7 +273,7 @@ def _XslHelper_Processor_XALAN() -> object:
 lazy_static(XslHelper.Processor, "XALAN", _XslHelper_Processor_XALAN)
 
 def _XslHelper_Processor_QUIXSLT() -> object:
-    return Processor("QUIXSLT", JavaLambda(Processor.newQuiXsltFactory))
+    return XslHelper.Processor("QUIXSLT", JavaLambda(XslHelper.Processor.newQuiXsltFactory))
 
 lazy_static(XslHelper.Processor, "QUIXSLT", _XslHelper_Processor_QUIXSLT)
 

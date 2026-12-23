@@ -114,7 +114,8 @@ class PaymentTypeUtil:
             data: str = CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath)
             document: Document = DomDocumentHelper.create(data)
             nodeList: NodeList = document.getElementsByTagName(PaymentGatewaysData.NAME)
-            for index in range(0, nodeList.getLength()):
+            index = 0
+            while index < nodeList.getLength():
                 node: Node = nodeList.item(index)
                 defaultPaymentGatewayNode: Node = DomSearchHelper.getNode(EntryData.getInstance().DEFAULT, node.getChildNodes())
                 defaultPaymentGatewayNodeValue: str = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
@@ -122,6 +123,7 @@ class PaymentTypeUtil:
                     self.logUtil.putF("DefaultPaymentGatewayNodeValue: " + (defaultPaymentGatewayNodeValue if defaultPaymentGatewayNodeValue is not None else "null"), self, "initDefault")
                 if not (StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue)):
                     self.defaultName = defaultPaymentGatewayNodeValue
+                index += 1
     
 
     # throws Exception

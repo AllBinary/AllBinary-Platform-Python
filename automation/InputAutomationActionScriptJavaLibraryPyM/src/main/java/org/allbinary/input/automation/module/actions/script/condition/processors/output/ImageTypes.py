@@ -44,13 +44,15 @@ class ImageTypes:
         from org.w3c.dom.NodeList import NodeList
         __class__._init_fields(self)
         nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             childNode: Node = nodeList.item(index)
             if java_compare_to(childNode.getNodeName(), ImageActionScriptOutputData.TYPE) == 0:
                 nextImageTypeString: str = DomNodeHelper.getTextNodeValue(childNode)
                 self.getVector().add(InputImageType.getInstance(nextImageTypeString))
             else:
                 raise Exception("ImageTypes Unknown Node")
+            index += 1
     
 
     @staticmethod

@@ -64,10 +64,10 @@ class AnimationFactorySpriteScaleUtil:
                     height2: int = self.j2seMath.round(float((scaleHeight)) - 0.5)
                     multiplesOf16Width: int = java_idiv(width2, 16)
                     by16Width: int = (_jw if (_jw := multiplesOf16Width * 16) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                    scaleX = java_fdiv((float(by16Width)), float(width))
+                    scaleX = ((float(by16Width)) / float(width) if float(width) else java_fdiv((float(by16Width)), float(width)))
                     multiplesOf16Height: int = java_idiv(height2, 16)
                     by16Height: int = (_jw if (_jw := multiplesOf16Height * 16) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-                    scaleY = java_fdiv((float(by16Height)), float(height))
+                    scaleY = ((float(by16Height)) / float(height) if float(height) else java_fdiv((float(by16Height)), float(height)))
                     if scaleWidth < width:
                         scaleX = scaleX * 2.35
                     if scaleHeight < height:

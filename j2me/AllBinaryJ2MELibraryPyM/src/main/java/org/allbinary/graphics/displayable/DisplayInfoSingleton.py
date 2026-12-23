@@ -135,8 +135,8 @@ class DisplayInfoSingleton:
         if java_predicate(operatingSystemInterface, "isScalable"):
             if self.isPortraitWH(aLastWidth, aLastHeight):
                 if float(aLastHeight) > self.scaleLargestTo:
-                    self.displayRatio = java_fdiv(self.scaleLargestTo, float(aLastHeight))
-                    self.ratio = java_fdiv(float(aLastHeight), self.scaleLargestTo)
+                    self.displayRatio = (self.scaleLargestTo / float(aLastHeight) if float(aLastHeight) else java_fdiv(self.scaleLargestTo, float(aLastHeight)))
+                    self.ratio = (float(aLastHeight) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastHeight), self.scaleLargestTo))
                     stringMaker.delete(0, stringMaker.length())
                     self.logUtil.putF(str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))
@@ -147,8 +147,8 @@ class DisplayInfoSingleton:
                     self.scalableListener.scale(self.ratio)
             else:
                 if float(aLastWidth) > self.scaleLargestTo:
-                    self.displayRatio = java_fdiv(self.scaleLargestTo, float(aLastWidth))
-                    self.ratio = java_fdiv(float(aLastWidth), self.scaleLargestTo)
+                    self.displayRatio = (self.scaleLargestTo / float(aLastWidth) if float(aLastWidth) else java_fdiv(self.scaleLargestTo, float(aLastWidth)))
+                    self.ratio = (float(aLastWidth) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastWidth), self.scaleLargestTo))
                     stringMaker.delete(0, stringMaker.length())
                     self.logUtil.putF(str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))
@@ -246,8 +246,8 @@ class DisplayInfoSingleton:
                 if java_predicate(operatingSystemInterface, "isScalable"):
                     if self.isPortraitWH(aLastWidth, aLastHeight):
                         if float(aLastHeight) > self.scaleLargestTo:
-                            self.displayRatio = java_fdiv(self.scaleLargestTo, float(aLastHeight))
-                            self.ratio = java_fdiv(float(aLastHeight), self.scaleLargestTo)
+                            self.displayRatio = (self.scaleLargestTo / float(aLastHeight) if float(aLastHeight) else java_fdiv(self.scaleLargestTo, float(aLastHeight)))
+                            self.ratio = (float(aLastHeight) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastHeight), self.scaleLargestTo))
                             stringMaker.delete(0, stringMaker.length())
                             self.logUtil.putF(str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat(self.displayRatio)), self, self.commonStrings.UPDATE)
                             aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))
@@ -258,8 +258,8 @@ class DisplayInfoSingleton:
                             self.scalableListener.scale(self.ratio)
                     else:
                         if float(aLastWidth) > self.scaleLargestTo:
-                            self.displayRatio = java_fdiv(self.scaleLargestTo, float(aLastWidth))
-                            self.ratio = java_fdiv(float(aLastWidth), self.scaleLargestTo)
+                            self.displayRatio = (self.scaleLargestTo / float(aLastWidth) if float(aLastWidth) else java_fdiv(self.scaleLargestTo, float(aLastWidth)))
+                            self.ratio = (float(aLastWidth) / self.scaleLargestTo if self.scaleLargestTo else java_fdiv(float(aLastWidth), self.scaleLargestTo))
                             stringMaker.delete(0, stringMaker.length())
                             self.logUtil.putF(str(stringMaker.append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat(self.displayRatio)), self, self.commonStrings.UPDATE)
                             aLastWidth = java_d2i((float(aLastWidth) * self.displayRatio))

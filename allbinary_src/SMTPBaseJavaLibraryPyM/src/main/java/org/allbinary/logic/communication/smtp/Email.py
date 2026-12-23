@@ -179,9 +179,11 @@ class Email(EmailInterface):
             hashMap.put(EmailData.SUBJECT, self.msg.getSubject())
             mimeMultipart: MimeMultipart = self.msg.getContent()
             if mimeMultipart is not None:
-                for index in range(0, mimeMultipart.getCount()):
+                index = 0
+                while index < mimeMultipart.getCount():
                     content: str = mimeMultipart.getBodyPart(index).getContent()
                     hashMap.put(EmailData.CONTENT, content)
+                    index += 1
             return hashMap
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR):

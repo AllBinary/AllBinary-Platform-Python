@@ -85,7 +85,7 @@ class MapSelectionGameInputProcessor(*java_bases(Processor, GameInputProcessorIn
         self.inputTimeHelper: TimeDelayHelper = TimeDelayHelper(650)
         if "playerGameInput" not in vars(self): self.playerGameInput: PlayerGameInput = None
         if "lockedIndex" not in vars(self): self.lockedIndex: int = 0
-        self.abRunnable: ABRunnable = java_new_inner(self, MapSelectionRunnable, self)
+        self.abRunnable: ABRunnable = java_new_inner(self, MapSelectionGameInputProcessor.MapSelectionRunnable, self)
     
 
     def __init__(self, gameCanvas: AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable: PreGameSelectorPaintable, lockedIndex: int) -> None:

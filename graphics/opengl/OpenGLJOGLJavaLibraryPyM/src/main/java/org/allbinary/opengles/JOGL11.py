@@ -101,7 +101,7 @@ class JOGL11(*java_bases(JOGL10, GL11)):
     
 
     def glDrawElements(self, mode: int, count: int, type_: int, offset: int) -> None:
-        self.gl11.glDrawElements(mode, count, type_, offset)
+        getattr(self.gl11, "glDrawElements_jsig_int_int_int_long", self.gl11.glDrawElements)(mode, count, type_, offset)
     
 
     def glGenBuffers_j3(self, n: int, buffers: list[int], offset: int) -> None:

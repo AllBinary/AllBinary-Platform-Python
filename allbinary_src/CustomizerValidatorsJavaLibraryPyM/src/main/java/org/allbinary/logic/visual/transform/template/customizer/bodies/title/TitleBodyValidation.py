@@ -83,7 +83,8 @@ class TitleBodyValidation(*java_bases(Validation, DomNodeInterface)):
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             self.logUtil.putF(self.commonStrings.CONSTRUCTOR, self, "Constructor(document)")
         nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             aBodyNode: Node = nodeList.item(index)
             aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode.getChildNodes())
             self.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
@@ -92,6 +93,7 @@ class TitleBodyValidation(*java_bases(Validation, DomNodeInterface)):
             if index > 1:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     self.logUtil.putF("To Many Body Nodes", self, self.commonStrings.CONSTRUCTOR)
+            index += 1
     
 
     def _constructor1_2(self, hashMap: HashMap) -> None:

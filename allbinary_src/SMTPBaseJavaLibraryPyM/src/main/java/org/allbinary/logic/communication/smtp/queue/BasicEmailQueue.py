@@ -62,7 +62,7 @@ class BasicEmailQueue(*java_bases(BasicQueue, EmailQueueInterface)):
 
     def _offer_unlocked(self, emailInterface: EmailInterface) -> bool:
         from org.allbinary.logic.communication.smtp.EmailInterface import EmailInterface
-        self.offer(emailInterface)
+        getattr(self, "offer_jsig_object", self.offer)(emailInterface)
         self.post(emailInterface)
         return True
     

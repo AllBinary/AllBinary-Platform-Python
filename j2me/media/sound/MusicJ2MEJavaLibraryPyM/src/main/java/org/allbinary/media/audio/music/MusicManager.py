@@ -47,7 +47,7 @@ class MusicManager:
         self.gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
         self.playerStateUtil: PlayerStateUtil = PlayerStateUtil.getInstance()
         self.timeDelayHelper: TimeDelayHelper = TimeDelayHelper(0)
-        self.playerListener: PlayerListener = java_new_inner(self, MusicManagerPlayerListener, self)
+        self.playerListener: PlayerListener = java_new_inner(self, MusicManager.MusicManagerPlayerListener, self)
         self.PLAY: str = "Play "
         self.SONG: str = " for: "
         self.NEXT_SONG: str = java_str(CommonLabels.getInstance().NEXT) + " Song: "

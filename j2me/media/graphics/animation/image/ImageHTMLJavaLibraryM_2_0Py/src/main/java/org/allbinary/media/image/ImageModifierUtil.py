@@ -120,7 +120,7 @@ class ImageModifierUtil:
         canvas: CoreCanvas = self.playnUtil.getCanvas(canvasImage)
         canvas.clear()
         canvas.setAlpha(alpha)
-        canvas.draw(originalPlaynImage, 0, 0)
+        canvas.draw(originalPlaynImage, 0.0, 0.0)
     
 
     def setAlpha3(self, image: Image, alpha: float) -> None:

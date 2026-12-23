@@ -69,7 +69,7 @@ class ImageJ2MEScaleUtil:
         htmlImage: PlaynMutableImage = scaledImage
         scaledPlayNImage: ImageImpl = htmlImage.getImage()
         canvas: CoreCanvas = (PlayN.getInstance().graphics()).get(scaledPlayNImage)
-        canvas.drawScale(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight())
+        canvas.drawScale(originalPlayNImage, 0.0, 0.0, scaledImage.getWidth(), scaledImage.getHeight(), 0.0, 0.0, image.getWidth(), image.getHeight())
         return scaledImage
 # from javax.microedition.lcdui.Image import Image
 # from org.allbinary.logic.communication.log.LogUtil import LogUtil

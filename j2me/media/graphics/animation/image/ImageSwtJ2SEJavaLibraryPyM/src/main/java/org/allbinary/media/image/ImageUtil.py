@@ -126,8 +126,8 @@ class ImageUtil:
         height: float = float(imageData.height)
         d_newWidth: float = float(newWidth)
         d_newHeight: float = float(newHeight)
-        widthRatio: float = java_fdiv(d_newWidth, width)
-        heightRatio: float = java_fdiv(d_newHeight, height)
+        widthRatio: float = (d_newWidth / width if width else java_fdiv(d_newWidth, width))
+        heightRatio: float = (d_newHeight / height if height else java_fdiv(d_newHeight, height))
         ratioX: float = 1.0
         ratioY: float = 1.0
         if scale:
@@ -175,7 +175,7 @@ class ImageUtil:
                 from org.eclipse.swt.graphics.Transform import Transform
                 gc: GC = event.gc
                 affineTransform: Transform = Transform(gc.getDevice())
-                affineTransform.translate(dx, dy)
+                affineTransform.translate(float(dx), float(dy))
                 gc.setAntialias(SWT.ON)
                 gc.setInterpolation(SWT.HIGH)
                 gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height)

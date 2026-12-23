@@ -59,7 +59,7 @@ class CollidableUnitBehavior(CollidableRTSBehavior):
     def _init_fields(self) -> None:
         from org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil import LayerPartialCellPositionsUtil
         self.layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
-        self.simpleSteeringVisitor: SimpleSteeringVisitor = java_new_inner(self, SimpleSteeringVisitor)
+        self.simpleSteeringVisitor: SimpleSteeringVisitor = java_new_inner(self, CollidableUnitBehavior.SimpleSteeringVisitor)
     
 
     def __init__(self, collidable: bool) -> None:

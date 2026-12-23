@@ -116,7 +116,8 @@ class SimpleStateTaxModule(TaxModuleInterface):
             country: str = self.streetAddress.getCountry()
             rootNode: Node = self.document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
             nodeList: NodeList = self.document.getElementsByTagName(TaxData.NAME)
-            for index in range(0, nodeList.getLength()):
+            index = 0
+            while index < nodeList.getLength():
                 node: Node = nodeList.item(index)
                 taxNodeChildren: NodeList = node.getChildNodes()
                 streetAddressNode: Node = DomSearchHelper.getNode(StreetAddressData.NAME, taxNodeChildren)
@@ -137,6 +138,7 @@ class SimpleStateTaxModule(TaxModuleInterface):
                     state: str = self.streetAddress.getState()
                     if state is not None:
                         return True
+                index += 1
             return False
         except Exception as e:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

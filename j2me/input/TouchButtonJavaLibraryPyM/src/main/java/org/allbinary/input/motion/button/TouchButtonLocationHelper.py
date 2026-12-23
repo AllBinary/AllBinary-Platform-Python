@@ -38,8 +38,8 @@ class TouchButtonLocationHelper:
         __class__._init_fields(self)
         buttonSize: int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE
         displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.totalColumns = java_round(java_fdiv(float(displayInfo.getLastWidth()), float(buttonSize)), 32)
-        self.totalRows = java_round(java_fdiv(float(displayInfo.getLastHeight()), float(buttonSize)), 32)
+        self.totalColumns = java_round((float(displayInfo.getLastWidth()) / float(buttonSize) if float(buttonSize) else java_fdiv(float(displayInfo.getLastWidth()), float(buttonSize))), 32)
+        self.totalRows = java_round((float(displayInfo.getLastHeight()) / float(buttonSize) if float(buttonSize) else java_fdiv(float(displayInfo.getLastHeight()), float(buttonSize))), 32)
         self.columnsRemainder = displayInfo.getLastWidth() % buttonSize
         self.columnsRemainderHalf = (int(self.columnsRemainder) >> (int(1) & 31))
         self.rowsRemainder = displayInfo.getLastHeight() % buttonSize

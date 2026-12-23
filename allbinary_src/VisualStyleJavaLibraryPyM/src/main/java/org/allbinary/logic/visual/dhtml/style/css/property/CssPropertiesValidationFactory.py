@@ -37,11 +37,13 @@ class CssPropertiesValidationFactory:
         from org.w3c.dom.Node import Node
         from org.w3c.dom.NodeList import NodeList
         propertiesVector: BasicArrayList = BasicArrayListD()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             node: Node = nodeList.item(index)
             if java_compare_to(node.getNodeName(), CssPropertyData.getInstance().NAME) == 0:
                 cssPropertyValidationInterface: ValidationInterface = CssPropertyValidationFactory.getInstance(node)
                 propertiesVector.add(cssPropertyValidationInterface)
+            index += 1
         return propertiesVector
     
 

@@ -304,7 +304,7 @@ class WorkAreaJTreeJPanel(JPanel):
     def rotateJMenuItemMousePressed(self, evt: MouseEvent) -> None:
         try:
             treePath: TreePath = self.workAreaJTree.getSelectionPath()
-            self.rotate(treePath, 45)
+            self.rotate(treePath, 45.0)
             self.updateTree()
             self.expand()
             self.repaint()

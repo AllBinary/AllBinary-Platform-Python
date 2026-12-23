@@ -73,7 +73,8 @@ class UniqueTokens:
                 keywords: str = stringVector.get(index)
                 tokenizer: Tokenizer = Tokenizer(commonSeps.COMMA)
                 keywordVector: BasicArrayList = tokenizer.getTokensFromString(keywords, BasicArrayListD())
-                for forIndex in range(0, keywordVector.size()):
+                forIndex = 0
+                while forIndex < keywordVector.size():
                     cleanString: str = keywordVector.get(forIndex)
                     cleanString = cleanString.strip()
                     if cleanString.find('-') != -1:
@@ -82,10 +83,13 @@ class UniqueTokens:
                     if cleanString.find(' ') != -1:
                         spaceTokenizer: Tokenizer = Tokenizer(commonSeps.SPACE)
                         subKeywordVector: BasicArrayList = spaceTokenizer.getTokensFromString(cleanString, BasicArrayListD())
-                        for spaceIndex in range(0, subKeywordVector.size()):
+                        spaceIndex = 0
+                        while spaceIndex < subKeywordVector.size():
                             subCleanString: str = subKeywordVector.get(spaceIndex)
                             if not (self.isSpecialCharacter(subCleanString)) and not (self.numberOnly(subCleanString)):
                                 hashSet.add(subCleanString)
+                            spaceIndex += 1
+                    forIndex += 1
                 index = index + 1 if index != 2147483647 else -2147483648
             return hashSet
         except Exception as e:

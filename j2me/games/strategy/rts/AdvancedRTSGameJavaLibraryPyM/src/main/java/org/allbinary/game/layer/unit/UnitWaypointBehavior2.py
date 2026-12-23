@@ -114,7 +114,7 @@ class UnitWaypointBehavior2(UnitWaypointBehavior):
         if "waitingOnTargetPath" not in vars(self): self.waitingOnTargetPath: bool = False
         if "waitingOnWaypointPath" not in vars(self): self.waitingOnWaypointPath: bool = False
         self.targetWithoutCachedPathLayerInterface: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
-        self.buildingSteeringVisitor: BuildingSteeringVisitor = java_new_inner(self, BuildingSteeringVisitor)
+        self.buildingSteeringVisitor: BuildingSteeringVisitor = java_new_inner(self, UnitWaypointBehavior2.BuildingSteeringVisitor)
     
 
     def __init__(self, ownerAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: AdvancedRTSGameLayer) -> None:

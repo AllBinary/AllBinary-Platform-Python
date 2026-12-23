@@ -103,9 +103,9 @@ class MultipassWaypointPathRunnable(WaypointPathRunnableBase):
         self.done: bool = False
         self.list_: BasicArrayList = self.basicArrayListUtil.getImmutableInstance()
         self.pathFindingInfo: object = NullUtil.getInstance().NULL_OBJECT
-        self.FIRST_RUNNABLE: object = java_new_inner(self, FirstRunnable, self)
-        self.SECOND_RUNNABLE: object = java_new_inner(self, SecondRunnable, self)
-        self.END_RUNNABLE: object = java_new_inner(self, EndRunnable, self)
+        self.FIRST_RUNNABLE: object = java_new_inner(self, MultipassWaypointPathRunnable.FirstRunnable, self)
+        self.SECOND_RUNNABLE: object = java_new_inner(self, MultipassWaypointPathRunnable.SecondRunnable, self)
+        self.END_RUNNABLE: object = java_new_inner(self, MultipassWaypointPathRunnable.EndRunnable, self)
         _java_listener_owner = self
         class _JavaListenerN66915(ARunnable):
                 

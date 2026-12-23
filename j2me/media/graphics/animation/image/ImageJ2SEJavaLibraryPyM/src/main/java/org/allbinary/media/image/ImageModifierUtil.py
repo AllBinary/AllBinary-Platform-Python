@@ -73,9 +73,9 @@ class ImageModifierUtil:
         from org.allbinary.graphics.color.BasicColor import BasicColor
         newBufferedImage: BufferedImage = self.imageUtil.getBufferedImage(image)
         MAX: float = 255.0
-        r: float = java_fdiv((float(basicColor.red)), MAX)
-        g: float = java_fdiv((float(basicColor.green)), MAX)
-        b: float = java_fdiv((float(basicColor.blue)), MAX)
+        r: float = ((float(basicColor.red)) / MAX if MAX else java_fdiv((float(basicColor.red)), MAX))
+        g: float = ((float(basicColor.green)) / MAX if MAX else java_fdiv((float(basicColor.green)), MAX))
+        b: float = ((float(basicColor.blue)) / MAX if MAX else java_fdiv((float(basicColor.blue)), MAX))
         width: int = image.getWidth()
         height: int = image.getHeight()
         colorModel: ColorModel = None

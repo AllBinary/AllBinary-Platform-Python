@@ -51,8 +51,8 @@ class ImageScaleUtil:
         from org.allbinary.image.ImageCache import ImageCache
         width: int = originalImage.getWidth()
         height: int = originalImage.getHeight()
-        scaleX: float = java_fdiv(scaleNominatorX, scaleDenominatorX)
-        scaleY: float = java_fdiv(scaleNominatorY, scaleDenominatorY)
+        scaleX: float = (scaleNominatorX / scaleDenominatorX if scaleDenominatorX else java_fdiv(scaleNominatorX, scaleDenominatorX))
+        scaleY: float = (scaleNominatorY / scaleDenominatorY if scaleDenominatorY else java_fdiv(scaleNominatorY, scaleDenominatorY))
         image: Image = None
         if cached:
             image = imageCache.get(__import__("java.lang.JavaRuntimeStatic", fromlist=["java_class_name"]).java_class_name(type(self)), java_d2i((float(width) * scaleX)), java_d2i((float(height) * scaleY)))

@@ -65,9 +65,11 @@ class InputAutomationModuleConfigurations:
         if nodeList.getLength() > 0:
             nameNodeList: NodeList = document.getElementsByTagName(InputAutomationModuleData.NAME)
             self.logUtil.putF("Number Of Module(s) Specified: " + java_str(nameNodeList.getLength()), self, "Contructor")
-            for index in range(0, nameNodeList.getLength()):
+            index = 0
+            while index < nameNodeList.getLength():
                 node: Node = nameNodeList.item(index)
                 self.add(InputAutomationModuleConfiguration(abeClientInformation, node))
+                index += 1
     
 
     def _constructor2_2(self, abeClientInformation: AbeClientInformationInterface, document: Document) -> None:
@@ -82,9 +84,11 @@ class InputAutomationModuleConfigurations:
         self.setHashMap(HashMap())
         nameNodeList: NodeList = document.getElementsByTagName(InputAutomationModuleData.NAME)
         self.logUtil.putF("Number Of Module(s) Specified: " + java_str(nameNodeList.getLength()), self, "Contructor")
-        for index in range(0, nameNodeList.getLength()):
+        index = 0
+        while index < nameNodeList.getLength():
             node: Node = nameNodeList.item(index)
             self.add(InputAutomationModuleConfiguration(abeClientInformation, node))
+            index += 1
     
 
     def _constructor1(self, inputAutomationModuleConfigurationList: List[InputAutomationModuleConfiguration]) -> None:

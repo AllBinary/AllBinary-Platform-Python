@@ -51,6 +51,10 @@ def _NullShaderComposite_instance() -> object:
     from javax.microedition.khronos.opengles.GL10 import GL10
     from org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
     from org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
+    class _JavaListenerN65746(NullShaderComposite):
+        def init(self, gl: GL10) -> None:
+            from javax.microedition.khronos.opengles.GL10 import GL10
+            pass
     return _JavaListenerN65746(OpenGLCapabilities.getInstance().VERSION_2_0, [Shader(), Shader()], CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())
             
 

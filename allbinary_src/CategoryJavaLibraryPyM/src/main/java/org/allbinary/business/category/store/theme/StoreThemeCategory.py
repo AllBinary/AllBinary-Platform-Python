@@ -114,10 +114,12 @@ class StoreThemeCategory(*java_bases(Category, StoreThemeCategoryInterface)):
         from org.w3c.dom.NodeList import NodeList
         themesNode: Node = DomSearchHelper.getNode(ThemesData.getInstance().NAME, node.getChildNodes())
         nodeList: NodeList = themesNode.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             themeNode: Node = nodeList.item(index)
             if java_compare_to(themeNode.getNodeName(), ThemeData.getInstance().NAME) == 0:
                 self.themeVector.add(ThemeValidation(self, themeNode))
+            index += 1
     
 
     def addTheme(self, themeValidation: ThemeValidation) -> None:

@@ -58,7 +58,8 @@ class BasicProfileActionScriptCondition(*java_bases(ProfileActionScriptItem, Pro
         __class__._init_fields(self)
         self.init()
         nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             actionItemNode: Node = nodeList.item(index)
             if actionItemNode.getNodeType() == Node.ELEMENT_NODE:
                 if java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptConditionData.NAME) == 0:
@@ -67,6 +68,7 @@ class BasicProfileActionScriptCondition(*java_bases(ProfileActionScriptItem, Pro
                     self.addProcessor(ProfileActionScriptInputFactory.getInstance(actionItemNode))
                 elif java_compare_to(actionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0:
                     self.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode))
+            index += 1
     
 
     # throws Exception
@@ -78,12 +80,14 @@ class BasicProfileActionScriptCondition(*java_bases(ProfileActionScriptItem, Pro
         from org.w3c.dom.Node import Node
         from org.w3c.dom.NodeList import NodeList
         nodeList: NodeList = node.getChildNodes()
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             processorActionItemNode: Node = nodeList.item(index)
             if java_compare_to(processorActionItemNode.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0:
                 self.addProcessor(ProfileActionScriptInputFactory.getInstance(processorActionItemNode))
             elif java_compare_to(processorActionItemNode.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0:
                 self.addProcessor(ProfileActionScriptOutputFactory.getInstance(processorActionItemNode))
+            index += 1
     
 
     def _constructor1(self, label: str) -> None:

@@ -85,10 +85,12 @@ class MeteredGameObject(MeteredGameObjectInterface):
         commonSeps: CommonSeps = CommonSeps.getInstance()
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(self.RATIOS_LABEL)
-        for index in range(0, len(self.getRatios())):
+        index = 0
+        while index < len(self.getRatios()):
             stringBuffer.append(str(self.getRatios()[index]))
             if index < (_jw if (_jw := len(self.getRatios()) - 1) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000):
                 stringBuffer.append(commonSeps.COMMA_SEP)
+            index += 1
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(self.IS_GOOD_LABEL)
         stringBuffer.appendboolean(java_predicate(self, "isGood"))

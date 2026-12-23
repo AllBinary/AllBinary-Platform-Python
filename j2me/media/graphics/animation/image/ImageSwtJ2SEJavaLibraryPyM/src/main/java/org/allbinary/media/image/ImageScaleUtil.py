@@ -61,8 +61,8 @@ class ImageScaleUtil:
             return originalImage
         width: int = originalImage.getWidth()
         height: int = originalImage.getHeight()
-        scaleX: float = java_fdiv(scaleNominatorX, scaleDenominatorX)
-        scaleY: float = java_fdiv(scaleNominatorY, scaleDenominatorY)
+        scaleX: float = (scaleNominatorX / scaleDenominatorX if scaleDenominatorX else java_fdiv(scaleNominatorX, scaleDenominatorX))
+        scaleY: float = (scaleNominatorY / scaleDenominatorY if scaleDenominatorY else java_fdiv(scaleNominatorY, scaleDenominatorY))
         scaledImage: Image = self.imageCopyUtil.createImageWH(originalImage, java_d2i((scaleX * float(width))), java_d2i((scaleY * float(height))), mutable)
         return scaledImage
     

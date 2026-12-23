@@ -82,7 +82,8 @@ class ShippingMethodsFactory:
         self.document = DomDocumentHelper.create(data)
         self.shippingVector = BasicArrayListD()
         nodeList: NodeList = self.document.getElementsByTagName(ShippingMethodsData.NAME)
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             node: Node = nodeList.item(index)
             shippingMethodNodeChildren: NodeList = node.getChildNodes()
             shippingMethodNameNode: Node = DomSearchHelper.getNode(ShippingMethodData.NAME, shippingMethodNodeChildren)
@@ -94,6 +95,7 @@ class ShippingMethodsFactory:
             defaultShippingMethodNameNodeValue: str = DomNodeHelper.getTextNodeValue(defaultShippingMethodNameNode)
             if defaultShippingMethodNameNodeValue is not None and java_compare_to(defaultShippingMethodNameNodeValue, ShippingMethodData.DEFAULT) == 0:
                 self.defaultShippingMethodInterface = shippingMethodInterface
+            index += 1
         if self.shippingVector.size() < 1:
             self.defaultShippingMethodInterface = BasicWeightShippingModuleView()
             self.shippingVector.add(self.defaultShippingMethodInterface)

@@ -45,7 +45,7 @@ class HealthBarThreedAnimation(HealthBarAnimation):
         __class__._init_fields(self)
         self.basicColor = self.basicColorFactory.GREEN
         self.colorP = int(self.basicColor)
-        self.rectangle = Rectangle(0, 0, 1, 1, self.basicColor)
+        self.rectangle = Rectangle(0.0, 0.0, 1, 1, self.basicColor)
         self.rectangle.setDoubleSidedEnabled(True)
         self.rectangle.setNormalsEnabled(False)
         self.rectangle.setTexturesEnabled(False)

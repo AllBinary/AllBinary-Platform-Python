@@ -143,7 +143,8 @@ class GenericProfileActions(*java_bases(DomNodeInterface, DomDocumentMappingInte
         from org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction import GenericProfileAction
         from org.w3c.dom.Node import Node
         from org.w3c.dom.NodeList import NodeList
-        for index in range(0, nodeList.getLength()):
+        index = 0
+        while index < nodeList.getLength():
             actionNode: Node = nodeList.item(index)
             if actionNode is not None:
                 genericConfigurationProfileAction: GenericProfileAction = GenericProfileAction(self.getGenericProfileActionsJPanel().getGenericProfileActionJPanel(), actionNode)
@@ -151,6 +152,7 @@ class GenericProfileActions(*java_bases(DomNodeInterface, DomDocumentMappingInte
                 self.getDefaultListModelHelper().add(genericConfigurationProfileAction.getName())
             else:
                 raise Exception((GenericProfileActionData.NAME if GenericProfileActionData.NAME is not None else "null") + " Node Null")
+            index += 1
     
 
     def getDefaultListModelHelper(self) -> DefaultListModelHelper:
