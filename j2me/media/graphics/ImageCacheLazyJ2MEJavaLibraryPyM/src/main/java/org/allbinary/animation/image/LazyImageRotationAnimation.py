@@ -104,7 +104,7 @@ class LazyImageRotationAnimation(RotationAnimation):
                 from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 try:
-                    ImageCacheFactory.getInstance().insertFirst(self)
+                    ImageCacheFactory.getInstance().insertFirst(self._java_outer)
                     self.lazyImageRotationAnimation.animation = self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
                 except Exception as e:
                     logUtil: LogUtil = LogUtil.getInstance()
@@ -116,7 +116,7 @@ class LazyImageRotationAnimation(RotationAnimation):
                 from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
                 from org.allbinary.logic.communication.log.LogUtil import LogUtil
                 try:
-                    ImageCacheFactory.getInstance().insertFirst(self)
+                    ImageCacheFactory.getInstance().insertFirst(self._java_outer)
                     self.lazyImageRotationAnimation.animation = self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
                 except Exception as e:
                     logUtil: LogUtil = LogUtil.getInstance()
